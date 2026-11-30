@@ -9,7 +9,7 @@ Das Skriptum wird ständig erweitert und verbessert. Input ist willkommen.
 Ich freue mich über alle Fehlerkorrekturen und Verbesserungsvorschläge, die mich erreichen. Am einfachsten ist dies via Mail oder über die [GitHub Issues](https://github.com/lg-eng/MTRS-Skript/issues).
   
 ## Mitwirken
-Wer am Skriptum mitarbeiten möchte, kann mich gerne kontaktieren. Meine Kontaktdaten sind auf der Homepage der HTL-Anichstrasse zu finden.
+Wer am Skriptum mitarbeiten möchte, kann mich gerne kontaktieren. Meine Kontaktdaten sind auf der Homepage der HTL-Anichstraße zu finden.
   
 <strong>Viel Vergnügen mit MTRS und dem interaktiven Quarto Book! </strong>
 

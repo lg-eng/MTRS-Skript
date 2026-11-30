@@ -53,7 +53,8 @@ QBookHelpers.print_equation(Gt(f_a, 2*f_g), label='eq-abtasttheorem')
 ```
 
 - **Abtasttheorem (Shannon/Nyquist):** Ein ideal bandbegrenztes Signal kann
-  bei idealer Rekonstruktion aus Abtastwerten rekonstruiert werden, wenn die
+  bei idealer Rekonstruktion aus seinen Abtastwerten vollständig rekonstruiert
+  werden, wenn die
   Abtastfrequenz größer als die doppelte höchste Signalfrequenz ist
   ($f_a>2f_g$). Bei $f_a=2f_g$ kann beispielsweise ein Sinus nur in seinen
   Nulldurchgängen abgetastet werden. Praktische Anwendungen benötigen
@@ -222,12 +223,13 @@ QBookHelpers.print_values([dU_v, dQ_v])
 - Bei Ungereimtheiten in der Kennlinie spricht man von **Differenzlinearität**
   (Stufen ungleich groß) bzw. **Integrallinearität** (Kennlinie krumm).
 
-## Ausblick
+## Praktische Wandlerschaltungen {#sec-mt-wandlerschaltungen}
 
-Im Buch folgen die praktischen Schaltungen: DAW-Schaltungen (R-2R-Netzwerk,
-interpolierender DAW, PWM) und ADW-Schaltungen (Sukzessive Approximation,
-Sigma-Delta, Rampenverfahren, Parallelwandler).
+Die folgenden Abschnitte behandeln die praktische Umsetzung der beiden
+Wandlungsrichtungen. Die DAW-Schaltungen setzen einen digitalen Code um;
+die ADW-Schaltungen entscheiden den dazugehörigen analogen Messwert.
 
-> **Platzhalter — Wandler-Baustein:** Foto eines Standard-ADW
-> (z. B. ADC0804) neben dem Blockschaltbild-Symbol, um Kenngrößen
-> (Auflösung, Konversionsrate) mit realen Datenblattangaben zu verknüpfen.
+{{< include 01.07_DAW_Schaltungen.qmd >}}
+
+{{< include 01.08_ADW_Schaltungen.qmd >}}
+

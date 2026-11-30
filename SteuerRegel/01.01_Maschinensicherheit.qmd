@@ -1,0 +1,93 @@
+# Maschinensicherheit {#sec-maschinensicherheit}
+{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+
+Maschinensicherheit schützt Personen vor Verletzungen durch Maschinen – beim
+Bedienen ebenso wie beim Einrichten, Reinigen und Warten. Dazu werden
+Gefährdungen erkannt, Risiken beurteilt und passende Schutzmaßnahmen umgesetzt.
+Ziel ist eine ausreichende Risikominderung über den gesamten Lebenszyklus der
+Maschine, nicht die Behauptung, eine Maschine sei völlig risikofrei
+([ISO 12100](https://www.iso.org/standard/51528.html)).
+
+## Risiko beurteilen und vermindern {#sec-maschinensicherheit-risikobeurteilung}
+
+Die Risikobeurteilung betrachtet mögliche Gefährdungen, etwa Quetschen,
+Schneiden, elektrischen Schlag oder unerwarteten Anlauf. Sie berücksichtigt
+auch, wie schwer eine mögliche Verletzung wäre und wie wahrscheinlich die
+Gefährdung wirksam wird. Schutzmaßnahmen folgen grundsätzlich dieser Reihenfolge:
+
+1. Gefährdung konstruktiv vermeiden oder verringern.
+2. Gefahrenbereiche mit Schutzeinrichtungen sichern, etwa verriegelten
+   Schutztüren oder Lichtvorhängen.
+3. Über verbleibende Risiken informieren und sichere Arbeitsweisen festlegen.
+
+Not-Halt-Einrichtungen ergänzen Schutzmaßnahmen, ersetzen aber keine
+erforderliche trennende Schutzeinrichtung. Eine normale SPS ist nicht
+automatisch für Sicherheitsfunktionen geeignet.
+
+## Risikomatrix nach Nohl {#sec-risikomatrix-nohl}
+
+Die Nohl-Matrix ordnet ein Risiko anhand der **möglichen Schadensschwere** und
+der **Wahrscheinlichkeit, dass die Gefährdung wirksam wird**, ein. Beide Größen
+werden in vier Stufen bewertet. Die Risikokennzahl wird in der Matrix abgelesen,
+nicht durch Multiplikation berechnet:
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-risikomatrix-nohl
+#| fig-cap: 'Risikomatrix nach Nohl: Die Kennzahl wird am Schnittpunkt von Schadensschwere und Wahrscheinlichkeit abgelesen.'
+#| fig-alt: 'Vier mal vier Felder: Die Kennzahlen steigen von 1 bis 4 in der ersten Zeile bis 4 bis 7 in der vierten Zeile. 1 bis 2 bedeuten geringes, 3 bis 4 mittleres und 5 bis 7 hohes Risiko.'
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.colors import ListedColormap, BoundaryNorm
+
+kennzahlen = np.add.outer(np.arange(1, 5), np.arange(1, 5)) - 1
+farben = ListedColormap(['#bde3bf', '#ffe49a', '#f4aaaa'])
+stufen = BoundaryNorm([0.5, 2.5, 4.5, 7.5], farben.N)
+
+fig, ax = plt.subplots(figsize=(9, 4.8))
+ax.imshow(kennzahlen, cmap=farben, norm=stufen, aspect='auto')
+ax.set_xticks(range(4), ['Sehr gering\n(1)', 'Gering\n(2)', 'Mittel\n(3)', 'Hoch\n(4)'])
+ax.set_yticks(range(4), ['Leicht (1)', 'Mittel (2)', 'Schwer (3)', 'Tod oder\nKatastrophe (4)'])
+ax.xaxis.tick_top()
+ax.xaxis.set_label_position('top')
+ax.set_xlabel('Wahrscheinlichkeit des Wirksamwerdens', labelpad=12)
+ax.set_ylabel('Mögliche Schadensschwere', labelpad=10)
+ax.tick_params(length=0, pad=8)
+ax.set_xticks(np.arange(-0.5, 4, 1), minor=True)
+ax.set_yticks(np.arange(-0.5, 4, 1), minor=True)
+ax.grid(which='minor', color='white', linewidth=2)
+for zeile in range(4):
+    for spalte in range(4):
+        ax.text(spalte, zeile, kennzahlen[zeile, spalte],
+                ha='center', va='center', fontsize=17, fontweight='bold')
+fig.tight_layout()
+plt.show()
+```
+
+- **1–2:** geringes Risiko
+- **3–4:** mittleres Risiko; Maßnahmen prüfen und festlegen
+- **5–7:** hohes Risiko; dringender Handlungsbedarf
+
+**Beispiel:** Bei einer schweren Verletzung und mittlerer Wahrscheinlichkeit
+ergibt sich am Schnittpunkt die Kennzahl **5**: hohes Risiko.
+
+Die Matrix hilft, Gefährdungen zu vergleichen und Maßnahmen zu priorisieren.
+Sie ist eine vereinfachte Beurteilungshilfe: Die konkrete Risikominderung muss
+für die Maschine und ihre Betriebsbedingungen begründet werden. Insbesondere
+bestimmt die Nohl-Matrix nicht allein den erforderlichen Performance Level einer
+Sicherheitsfunktion ([DGUV/IFA: Risikomatrix nach Nohl](https://www.dguv.de/medien/ifa/de/pra/container/pdf/risikomatrix-nohl.pdf)).
+
+## Sicherheitseinrichtungen und Begriffe {#sec-maschinensicherheit-einrichtungen}
+
+- **Schutztür mit Verriegelung:** verhindert den Zugang zum Gefahrenbereich
+  während gefährlicher Bewegungen.
+- **Lichtvorhang:** stoppt oder verhindert gefährliche Bewegungen, wenn jemand
+  den überwachten Bereich betritt.
+- **Redundanz:** mehrere unabhängige Kanäle können helfen, einen einzelnen
+  Fehler abzufangen; sie allein garantiert keine Sicherheit.
+- **Fail-Safe:** Bei einem Fehler geht das System in einen sicheren Zustand,
+  zum Beispiel in den Stillstand.
+- **Eigensicherheit:** eigener Fachbegriff aus dem Explosionsschutz; elektrische
+  Energie wird so begrenzt, dass sie eine explosionsfähige Atmosphäre nicht
+  zünden kann. Das ist nicht dasselbe wie Fail-Safe.

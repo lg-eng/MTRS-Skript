@@ -507,5 +507,5 @@ The plots above compare Input and Output signals over time for:
 All three datasets are plotted together on the same time axis to show how well the measurements and Spice simulation match the theoretical transfer function behavior of the series CLR circuit with output across R.
 
 ---
-*HTL Anichstrasse - Messtechnik und Regelungssysteme*  
+*HTL Anichstraße - Messtechnik und Regelungssysteme*  
 *RLC Circuit Analysis*

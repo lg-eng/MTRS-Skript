@@ -1,0 +1,245 @@
+## ADW-Schaltungen {#sec-mt-adw-schaltungen}
+
+**Verwendete Symbole:**
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_s = MySymbol('n', description='Auflösung des ADW in Bit')
+U_in_s = MySymbol(r'U_{in}', description='analoge Eingangsspannung', unit=u.volt)
+U_ref_s = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
+t_c_s = MySymbol(r't_{c}', description='Umwandlungsdauer', unit=u.second)
+f_c_s = MySymbol(r'f_{c}', description='Konversionsrate', unit=u.hertz)
+QBookHelpers.print_description([n_s, U_in_s, U_ref_s, t_c_s, f_c_s])
+```
+
+Ein Analog-Digital-Wandler vergleicht den abgetasteten Eingangswert mit
+Referenzstufen und erzeugt einen digitalen Code. Die Bauarten unterscheiden sich
+vor allem in Umwandlungsdauer, Schaltungsaufwand und Genauigkeit.
+
+## Messende Verfahren
+
+Beim Vergleichsverfahren wird der Eingangswert wiederholt mit einer bekannten
+Spannung verglichen. Die Konversionsdauer steigt je nach Verfahren mit der
+Auflösung oder bleibt für alle Eingangswerte gleich.
+
+```{python}
+#| echo: true
+#| code-fold: true
+n = MySymbol('n', description='Auflösung in Bit')
+t_clk = MySymbol(r'T_{clk}', description='Taktperiode', unit=u.second)
+t_sar = MySymbol(r't_{SAR}', description='Umwandlungsdauer bei der sukzessiven Approximation', unit=u.second)
+f_c = MySymbol(r'f_{c}', description='Konversionsrate', unit=u.hertz)
+t_c = MySymbol(r't_{c}', description='Umwandlungsdauer', unit=u.second)
+QBookHelpers.print_description([n, t_clk, t_sar, f_c, t_c])
+QBookHelpers.print_equation(Eq(t_sar, n*t_clk),
+                           label='eq-sar-umwandlungsdauer')
+QBookHelpers.print_equation(Eq(f_c, 1/t_c),
+                           label='eq-konversionsrate')
+```
+
+Für $n=12$ Bit und $T_{clk}=100\,\mathrm{ns}$ ergibt der SAR-Algorithmus:
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_v = MySymbol('n', description='Auflösung in Bit', value=12)
+T_clk_v = MySymbol(r'T_{clk}', description='Taktperiode', unit=u.second, value=100e-9)
+t_sar_v = MySymbol(r't_{SAR}', description='Umwandlungsdauer', unit=u.second,
+                   value=12*100e-9)
+f_c_v = MySymbol(r'f_{c}', description='Konversionsrate', unit=u.hertz,
+                 value=1/(12*100e-9))
+QBookHelpers.print_values([n_v, T_clk_v, t_sar_v, f_c_v])
+```
+
+## sukzessive Approximation
+
+Ein SAR-Wandler (Successive Approximation Register) tastet den Eingang ab und
+setzt probeweise das höchstwertige Bit. Anschließend wird geprüft, ob das
+Vergleichsergebnis zu hoch oder zu niedrig ist. Bei Zustimmung wird das aktuelle
+Bit behalten, bei Ablehnung zurückgesetzt. Erst danach wird das nächste Bit
+probeweise gesetzt. Die Schritte wiederholen sich, bis alle Bits entschieden sind.
+
+![Funktionsschaltung eines SAR-ADW mit Komparator, Approximationslogik und DAW (EditingPencil, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Successive-approximation_ADC_example_working_value_1.svg))](images/Successive-approximation_ADC_example_working_value_1_CC0.svg){#fig-sar-schaltung width=420px}
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-sar
+#| fig-cap: 'Bitentscheidungen eines 4-Bit-SAR-Wandlers für eine Eingangsspannung von 7,3 V bei 10 V Referenzspannung.'
+u_in = 7.3
+u_ref = 10
+n_sar = 4
+stufen = 2**n_sar
+
+code = 0
+decision = []
+u_test_values = []
+for bit_index in range(n_sar):
+    candidate = code | (1 << (n_sar - 1 - bit_index))
+    u_test = u_ref*candidate/stufen
+    accepted = u_test <= u_in
+    if accepted:
+        code = candidate
+    decision.append(accepted)
+    u_test_values.append(u_test)
+
+fig, ax = plt.subplots()
+ax.step(np.arange(1, n_sar+1), u_test_values, where='mid',
+        marker='o', color='navy', label='Vergleichsspannung')
+ax.axhline(u_in, color='crimson', ls='--', label='$U_{in}$')
+for i, (u_test, accepted) in enumerate(zip(u_test_values, decision), 1):
+    ax.text(i, u_test + 0.25, '1' if accepted else '0',
+            ha='center', color='darkgreen' if accepted else 'darkred')
+ax.set_xlabel('Vergleichsschritt')
+ax.set_ylabel('Spannung in V')
+ax.set_xticks(np.arange(1, n_sar+1))
+ax.set_ylim(0, 10.5)
+ax.grid(True)
+ax.legend()
+plt.show()
+```
+
+- Vorteil: hoher Kompromiss aus Genauigkeit, Geschwindigkeit und Aufwand.
+- Nachteil: der DAW-, Vergleichs- und Referenzteil bestimmt die Genauigkeit.
+- Einsatz: Datenlogger, Messverstärker, Mikrocontroller-Peripherie.
+
+## Rampenverfahren
+
+Beim Rampenverfahren wird die Eingangsspannung mit einer linearen Rampe
+verglichen. Ein Zähler zählt, bis die Rampe den Eingangswert erreicht oder
+überschreitet; sein Zählstand entspricht dem digitalen Messwert.
+
+![Kondensatorspannung beim Doppelrampen-ADW (Sigmundg, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DobbeltrampeADkurve.png))](images/DobbeltrampeADkurve_CC0.png){#fig-rampenverfahren-schaltung width=700px}
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_rampe = MySymbol('n', description='Auflösung in Bit')
+t_rampe = MySymbol(r't_{Rampe}', description='Umwandlungszeit', unit=u.second)
+U_ref_rampe = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
+U_in_rampe = MySymbol(r'U_{in}', description='Eingangsspannung', unit=u.volt)
+QBookHelpers.print_description([n_rampe, t_rampe, U_ref_rampe, U_in_rampe])
+QBookHelpers.print_equation(Eq(t_rampe, U_in_rampe/U_ref_rampe*2**n_rampe*t_clk),
+                           label='eq-rampenzeit')
+```
+
+- Die Umwandlungszeit hängt direkt vom Eingangswert ab.
+- Vorteil: einfache digitale Zähl- und Vergleichslogik.
+- Nachteil: geringe Geschwindigkeit und störanfällige Messung bei variablen
+  Eingangswerten.
+
+## Parallelwandler
+
+Ein Parallelwandler oder Flash-Wandler vergleicht den Eingang gleichzeitig mit
+allen Stufen eines Widerstandsnetzwerks. Ein Prioritätskodierer erzeugt den
+Code.
+
+Die folgende Abbildung zeigt den Aufbau als Stufen- und Prioritätsvergleich.
+Der gewählte Eingangswert wird mit jeder Referenzschwelle verglichen.
+
+Für $n$ Bit werden ideal $2^{n}-1$ Vergleichsstufen benötigt:
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_flash = MySymbol('n', description='Auflösung in Bit')
+M_flash = MySymbol('M', description='Anzahl der Vergleichsstufen')
+QBookHelpers.print_description([n_flash, M_flash])
+QBookHelpers.print_equation(Eq(M_flash, 2**n_flash-1),
+                           label='eq-flash-vergleicher')
+```
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-flash
+#| fig-cap: 'Vergleichsstufen und Ausgangscode eines idealisierten 3-Bit-Parallelwandlers.'
+n_flash_plot = 3
+u_ref_plot = 8
+thresholds = np.arange(1, 2**n_flash_plot)*u_ref_plot/(2**n_flash_plot)
+u_input = 5.2
+code_flash = int(np.sum(u_input >= thresholds))
+
+fig, ax = plt.subplots()
+for i, threshold in enumerate(thresholds, 1):
+    ax.axhline(threshold, color='gray', lw=1)
+    ax.text(0.05, threshold+0.08, f'$V_{i}$', fontsize=8)
+ax.axhspan(0, u_input, color='tab:blue', alpha=0.12)
+ax.axhline(u_input, color='crimson', lw=2, label=f'$U_{{in}}={u_input:g}$ V')
+ax.plot([0, 1], [u_input, u_input], color='crimson')
+ax.text(0.75, u_ref_plot*0.96,
+        f'Code = {code_flash:03b}',
+        ha='right', va='top', color='navy',
+        bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+ax.set_xlim(0, 1)
+ax.set_xticks([])
+ax.set_ylim(0, u_ref_plot)
+ax.set_ylabel('Spannung in V')
+ax.grid(False)
+ax.legend(loc='lower left')
+plt.show()
+```
+
+- Vorteil: sehr kurze Umwandlungsdauer, weil alle Vergleiche parallel laufen.
+- Nachteil: exponentiell steigender Bauteilaufwand.
+- Einsatz: schnelle Oszilloskope, Kommunikationssysteme und Videoaufnehmer.
+
+## Sigma-Delta-Wandler
+
+Ein Sigma-Delta-Wandler misst nicht in einem einzelnen Vergleichsentscheid,
+sondern über eine Modulation: Eingangs- und Rückkopplungssignal werden
+integriert, ein 1-Bit-Quantisierer entscheidet dauernd.
+
+![Blockschaltbild eines Sigma-Delta-Wandlers (Em3rgent0rdr, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Delta-Sigma_Modulation_ADC_and_DAC.svg))](images/Delta-Sigma_Modulation_ADC_and_DAC_CC0.svg){#fig-sigma-delta-schaltung width=700px}
+
+```{python}
+#| echo: true
+#| code-fold: true
+M_s = MySymbol('M', description='Überabtastungsfaktor')
+f_s = MySymbol(r'f_{s}', description='Abtastfrequenz', unit=u.hertz)
+f_b = MySymbol(r'f_{B}', description='Signalbandbreite', unit=u.hertz)
+QBookHelpers.print_description([M_s, f_s, f_b])
+QBookHelpers.print_equation(Eq(f_s, M_s*2*f_b),
+                           label='eq-sigma-delta-abtastung')
+```
+
+Die Überabtastung bewegt Quantisierungsrauschen in höhere Frequenzbereiche.
+Ein nachgeschalteter Digitalfilter entfernt diesen Anteil und erhöht zugleich
+die Auflösung.
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-sigma-delta
+#| fig-cap: 'Quantisierungsdichte eines Sigma-Delta-Wandlers im Basisband nach Tiefpassfilterung.'
+f_norm = np.linspace(0, 1, 500)
+noise_1 = f_norm**0
+noise_2 = f_norm**2
+noise_4 = f_norm**4
+
+fig, ax = plt.subplots()
+ax.plot(f_norm, noise_1, color='gray', ls=':', label='1. Ordnung')
+ax.plot(f_norm, noise_2, color='tab:blue', label='2. Ordnung')
+ax.plot(f_norm, noise_4, color='tab:red', label='höhere Ordnung')
+ax.axvspan(0, 0.10, color='tab:green', alpha=0.12, label='Nutznutzband')
+ax.set_xlabel('normierte Frequenz')
+ax.set_ylabel('normierte Rauschdichte')
+ax.set_ylim(0, 1.05)
+ax.grid(True)
+ax.legend(fontsize=9)
+plt.show()
+```
+
+- Vorteil: sehr hohe Auflösung bei niedriger Analogschaltungskomplexität.
+- Nachteil: hohe digitale Verarbeitung und begrenzte Umwandlungsbandbreite.
+- Einsatz: Präzisionsmessung, Audio, Sensor-Signalaufbereitung.
+
+## Auswahl der ADW-Bauart
+
+| Bauart | Umwandlung | Vorteil | Nachteil |
+|---|---|---|---|
+| Rampenverfahren | Eingangswert gegen lineare Rampe | einfache Logik | langsam, zeitabhängig |
+| sukzessive Approximation | $n$ bitweise Vergleiche | guter Mittelweg | etwa $n$ Vergleichszeiten |
+| Parallelwandler | alle Stufen gleichzeitig | sehr schnell | exponentiell viele Vergleicher |
+| Sigma-Delta | Überabtastung und Tiefpassfilter | hohe Auflösung | hohe digitale Filterung, geringe Bandbreite |

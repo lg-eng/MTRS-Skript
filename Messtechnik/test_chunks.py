@@ -26,6 +26,11 @@ FILES = [
     "01.04_Kennwerte.qmd",
     "01.05_Frequenz_und_Periode.qmd",
     "01.06_ADW_DAW.qmd",
+    "01.07_DAW_Schaltungen.qmd",
+    "01.08_ADW_Schaltungen.qmd",
+    "../Antriebstechnik/02.01_Antriebstechnik_I.qmd",
+    "../Antriebstechnik/02.02_Antriebstechnik_II.qmd",
+    "../SteuerRegel/01.01_Maschinensicherheit.qmd",
     "../Anhang/xx_Weiterfuehrende_Themen.qmd",
 ]
 

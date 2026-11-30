@@ -266,8 +266,8 @@ QBookHelpers.print_values([f_p], label='eq-frequenzmessung-num')
 
 - Der Zähler kann nur ganzzahlige Impulse erfassen, und das Tor öffnet und
   schließt unabhängig von der Phase des Messsignals: Der Randimpuls zählt
-  gerade noch mit oder gerade nicht mehr — der Zählstand $\pm 1$ Impuls ist
-  daher um höchstens $\pm 1$ Impuls unsicher. Bei $N = 1000$ Impulsen
+  gerade noch mit oder gerade nicht mehr — der Zählstand ist daher um höchstens
+  $\pm 1$ Impuls unsicher. Bei $N = 1000$ Impulsen
   in $1\,\mathrm{s}$ bedeutet das eine relative Messabweichung von
   $\pm 0{,}1\,\%$ (Quantisierung, Typ-B-Bewertung nach [@jcgm100_2008]).
 - Durch Verlängerung der Torzeit sinkt die relative Messabweichung, dafür
@@ -386,9 +386,6 @@ aus @sec-mt-frequenzmessung und @sec-mt-periodenmessung.
   übersichtlich auch im Wikipedia-Artikel
   [Frequenzzähler](https://de.wikipedia.org/wiki/Frequenzz%C3%A4hler)).
 
-> **Platzhalter — Messgerätefoto:** Frequenzzähler/Oszillator-Baugruppe mit
-> sichtbarem Taktquarz und Zähler-IC, um den Messaufbau (@fig-block-freq) mit
-> realer Schaltungstechnik zu verbinden.
 
 ## Simulator: Frequenz- und Periodenmessung {#sec-mt-frequenz-simulator}
 

@@ -1,0 +1,201 @@
+## DAW-Schaltungen {#sec-mt-daw-schaltungen}
+
+{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+
+**Verwendete Symbole:**
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_s = MySymbol('n', description='Auflösung des DAW in Bit')
+N_s = MySymbol('N', description='Anzahl der Stufen')
+U_soll_s = MySymbol(r'U_{Soll}', description='Ausgangsspannung des DAW', unit=u.volt)
+U_ref_s = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
+D_s = MySymbol('D', description='Tastgrad (Duty Cycle)')
+QBookHelpers.print_description([n_s, N_s, U_soll_s, U_ref_s, D_s])
+```
+
+Ein Digital-Analog-Wandler setzt einen digitalen Zahlenwert in eine analoge
+Ausgangsspannung um. Die digitale Information ist zeitdiskret und quantisiert;
+das Ausgangssignal ist nach dem Abtast-Halteglied treppenförmig.
+
+## Gewichteter Widerstands-DAW
+
+Bei einem gewichteten Widerstandsnetzwerk erhält jede Eingangsleitung einen
+Leitwert entsprechend dem Stellenwert des Bits:
+
+| Bitstelle | Gewicht |
+|---|---:|
+| höchstwertiges Bit | $2^{n-1}$ |
+| nächstes Bit | $2^{n-2}$ |
+| niedrigstwertiges Bit | $1$ |
+
+Die Ausgangsspannung eines idealen Wandlernetzes folgt aus dem normierten
+Digitalcode:
+
+```{python}
+#| echo: true
+#| code-fold: true
+n = MySymbol('n', description='Auflösung in Bit')
+N = MySymbol('N', description='Anzahl der Stufen')
+U_ref = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
+U_soll = MySymbol(r'U_{Soll}', description='Ausgangsspannung', unit=u.volt)
+k = MySymbol('k', description='Digitalcode', )
+QBookHelpers.print_description([n, N, U_ref, U_soll, k])
+QBookHelpers.print_equation(Eq(N, 2**n), label='eq-daw-stufen')
+QBookHelpers.print_equation(Eq(U_soll, U_ref*k/N), label='eq-daw-ausgang')
+```
+
+Mit $n=3$, $N=8$ und $U_{Ref}=5\,\mathrm{V}$ ergibt sich für den Code
+$k=5$:
+
+```{python}
+#| echo: true
+#| code-fold: true
+U_ref_v = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt, value=5)
+k_v = MySymbol('k', description='Digitalcode', value=5)
+N_v = MySymbol('N', description='Anzahl der Stufen', value=8)
+U_soll_v = MySymbol(r'U_{Soll}', description='Ausgangsspannung', unit=u.volt,
+                    value=5*5/8)
+QBookHelpers.print_values([U_ref_v, k_v, N_v, U_soll_v])
+```
+
+- Der gewichtete Aufbau benötigt für hohe Auflösungen sehr unterschiedliche
+  Widerstandswerte.
+- Genauigkeitsanforderungen wachsen mit der höchsten Auflösung; schon der
+  Widerstand des höchstwertigen Zweiges muss sehr exakt sein.
+- Die Bauart ist einfach zu verstehen, wird für höhere Bitzahlen aber weniger
+  praktisch.
+
+## R-2R-Netzwerk
+
+Das R-2R-Netzwerk verwendet nur die Widerstandswerte $R$ und $2R$. Dadurch
+werden Fertigung und Abgleich bei integrierten DAW einfacher.
+
+![R-2R-Netzwerk mit vier Bit-Eingängen und europäischen Schaltzeichen (eigene Darstellung, CC BY 4.0)](images/R2R_DAW.drawio.svg){#fig-r2r-schaltung width=720px}
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-r2r
+#| fig-cap: 'Prinzip des R-2R-Netzwerks: Drei gewichtete Bits erzeugen acht Ausgangsstufen.'
+codes = np.arange(8)
+u_out = 5*codes/8
+
+plt.plot(codes, u_out, 'o-', color='navy')
+plt.xticks(codes, [format(code, '03b') for code in codes])
+plt.xlabel('3-Bit-Code')
+plt.ylabel('Ausgangsspannung in V')
+plt.title('Ideale DAW-Kennlinie')
+plt.grid(True)
+plt.ylim(-0.2, 5.2)
+plt.show()
+```
+
+Jeder Stufenschritt entspricht einem 1-LSB-Wert:
+
+```{python}
+#| echo: true
+#| code-fold: true
+U_ref_r2r = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
+n_r2r = MySymbol('n', description='Auflösung in Bit')
+dU_r2r = MySymbol(r'\Delta U', description='Stufenspannung (1 LSB)', unit=u.volt)
+QBookHelpers.print_description([U_ref_r2r, n_r2r, dU_r2r])
+QBookHelpers.print_equation(Eq(dU_r2r, U_ref_r2r/2**n_r2r),
+                           label='eq-r2r-lsb')
+```
+
+- Alle Knoten sind nur mit $R$ oder $2R$ verbunden.
+- Das Netzwerk lässt sich gut integrieren und durch Umschalten der
+  Referenzzweige ausführen.
+- Stromquellen-, Referenz- und Operationsverstärkerfehler beeinflussen die
+  Gesamtgenauigkeit.
+
+## Interpolierender DAW
+
+Ein interpolierender DAW setzt die grobe Auflösung aus Widerstands- oder
+Stromquellenstufen um und steigert die Feinauflösung durch einen zweiten
+Wandlerabschnitt.
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_grob = MySymbol(r'n_{grob}', description='grobe Auflösung in Bit')
+n_fein = MySymbol(r'n_{fein}', description='feine Auflösung in Bit')
+n_interp = MySymbol(r'n_{ges}', description='Gesamtauflösung in Bit')
+QBookHelpers.print_description([n_grob, n_fein, n_interp])
+QBookHelpers.print_equation(Eq(n_interp, n_grob+n_fein),
+                           label='eq-interpolierende-auflösung')
+```
+
+Ein 6-Bit-Grobsegment und ein 4-Bit-Feinsegment ergeben daher:
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_grob_v = MySymbol(r'n_{grob}', description='grobe Auflösung in Bit', value=6)
+n_fein_v = MySymbol(r'n_{fein}', description='feine Auflösung in Bit', value=4)
+n_interp_v = MySymbol(r'n_{ges}', description='Gesamtauflösung in Bit', value=10)
+QBookHelpers.print_values([n_grob_v, n_fein_v, n_interp_v])
+```
+
+Der Vorteil entsteht durch die Trennung von grober und feiner Stufung:
+weniger parallel geschaltete Bauelemente bei gleicher Gesamtauflösung.
+
+## PWM als Digital-Analog-Wandlung
+
+Bei einer pulsweitenmodulierten Ausgangsspannung wird eine Rechteckspannung
+mit konstanter Periodendauer $T$ erzeugt. Der Tastgrad $D$ bestimmt den
+zeitlichen Mittelwert:
+
+```{python}
+#| echo: true
+#| code-fold: true
+T_pwm = MySymbol('T', description='PWM-Periode', unit=u.second)
+t_ein = MySymbol(r't_{ein}', description='Einschaltdauer', unit=u.second)
+D_pwm = MySymbol('D', description='Tastgrad')
+U_pwm = MySymbol(r'\bar{U}', description='gemittelter Ausgang', unit=u.volt)
+U_v = MySymbol(r'U_{0}', description='Pegel der eingeschalteten Spannung', unit=u.volt)
+QBookHelpers.print_description([T_pwm, t_ein, D_pwm, U_pwm, U_v])
+QBookHelpers.print_equation(Eq(D_pwm, t_ein/T_pwm),
+                           label='eq-pwm-tastgrad')
+QBookHelpers.print_equation(Eq(U_pwm, D_pwm*U_v),
+                           label='eq-pwm-mittelwert')
+```
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-pwm
+#| fig-cap: 'PWM-Signale mit 25, 50 und 75 Prozent Tastgrad.'
+T_pwm_plot = 1
+t = np.linspace(0, 3*T_pwm_plot, 3000)
+
+fig, axes = plt.subplots(3, 1, figsize=(8, 5), sharex=True)
+for ax, D in zip(axes, (0.25, 0.50, 0.75)):
+    duty = np.mod(t, T_pwm_plot) < D*T_pwm_plot
+    ax.plot(t, duty, drawstyle='steps-post', lw=1.5)
+    ax.set_ylim(-0.2, 1.2)
+    ax.set_yticks([])
+    ax.set_ylabel(f'$D={D:.2f}$', rotation=0, ha='right', va='center')
+    ax.grid(True, alpha=0.3)
+axes[-1].set_xlabel('Zeit in s')
+plt.tight_layout()
+plt.show()
+```
+
+- Der Tiefpass bzw. das mechanische bzw. elektrische System bildet den
+  Mittelwert.
+- Bei hohen Abtast- oder Schaltfrequenzen ist das Ausgangssignal weniger
+  zeitabhängig, aber die Schaltverluste steigen.
+- PWM eignet sich besonders für Leistungssteller, Motoren und
+  leistungssensitive Digitalausgänge.
+
+## Anwendung und Auswahl
+
+| DAW-Bauart | Vorteile | Grenzen |
+|---|---|---|
+| Gewichtetes Widerstandsnetzwerk | einfach verständlich | stark unterschiedliche Widerstände |
+| R-2R-Netzwerk | nur zwei Widerstandswerte, gut integrierbar | Referenz- und Operationsverstärkerfehler |
+| Interpolierender DAW | hohe Auflösung bei weniger Bauelementen | zweistufige Kennlinien müssen abgestimmt sein |
+| PWM | einfach digital steuerbar, leistungsstark | erfordert Tiefpass bzw. träges System |

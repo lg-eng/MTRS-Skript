@@ -1,0 +1,247 @@
+# Antriebstechnik I — Grundlagen und Gleichstromantriebe {#sec-at-i}
+{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+
+**Verwendete Symbole:**
+
+```{python}
+#| echo: false
+U_s = MySymbol('U', description='Ankerspannung', unit=u.volt)
+I_s = MySymbol('I', description='Ankerstrom', unit=u.ampere)
+R_s = MySymbol('R', description='Ankerwiderstand', unit=u.ohm)
+k_s = MySymbol('k', description='Motor- oder Drehmomentkonstante')
+omega_s = MySymbol(r'\omega', description='Winkelgeschwindigkeit', unit=u.radian/u.second)
+n_s = MySymbol('n', description='Drehzahl')
+M_s = MySymbol('M', description='Drehmoment', unit=u.newton*u.meter)
+eta_s = MySymbol(r'\eta', description='Wirkungsgrad')
+QBookHelpers.print_description([U_s, I_s, R_s, k_s, omega_s, n_s, M_s, eta_s])
+```
+
+## Aufgaben und Struktur eines elektrischen Antriebs
+
+Ein elektrischer Antrieb besteht aus mehreren verbundenen Teilsystemen:
+
+> Energieversorgung → Stellglied/Stromrichter → Elektromotor → Getriebe → Arbeitsmaschine
+
+- **Motor:** wandelt elektrische Leistung in mechanische Leistung um.
+- **Stromrichter:** erzeugt aus der Netzspannung die steuerbare Motorversorgung.
+- **Steuerung:** gibt Sollwerte vor und setzt Soll-/Ist-Werte um.
+- **Sensorik:** erfasst Strom, Drehzahl, Lage oder Drehmoment.
+- **Mechanik:** Getriebe, Kupplung, Führungen und Arbeitsmaschine bestimmen Last und Trägheit.
+
+Der Motor wird nach Drehmoment, Drehzahl, Bewegungsauflösung, Verlustleistung,
+Einschaltdauer und Betriebsart ausgewählt. Die mechanische Leistung ist:
+
+```{python}
+#| echo: true
+#| code-fold: true
+P_mech = MySymbol('P_{mech}', description='mechanische Leistung', unit=u.watt)
+M_a = MySymbol('M', description='Drehmoment', unit=u.newton*u.meter)
+omega_a = MySymbol(r'\omega', description='Winkelgeschwindigkeit', unit=u.radian/u.second)
+QBookHelpers.print_equation(Eq(P_mech, M_a*omega_a), label='eq-antrieb-mechanische-leistung')
+```
+
+Für Drehzahlen in $1/\mathrm{min}$ und Drehmoment in $\mathrm{N\,m}$ gilt näherungsweise:
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_mech = MySymbol('n', description='Drehzahl')
+M_mech = MySymbol('M', description='Drehmoment', unit=u.newton*u.meter)
+P_kW = MySymbol('P', description='mechanische Leistung in kW')
+QBookHelpers.print_equation(Eq(P_kW, M_mech*n_mech/9550), label='eq-antrieb-leistung-drehzahl')
+```
+
+## Drehmoment-Drehzahl-Verhalten
+
+Die ideale Kennlinie eines antriebsfähigen Systems ist eine Auswahl von
+**Anlaufmoment**, **Nenndrehmoment**, **Nenndrehzahl** und **Grenzdrehzahl**:
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-antrieb-kennfelder
+#| fig-cap: 'Betriebskennfelder: konstantes Drehmoment bis zur Nenndrehzahl und konstante Leistung im darüber liegenden Feld.'
+n = np.linspace(0, 6000, 600)
+n_max = 6000
+n_N = 2000
+M_cont = np.where(n <= n_N, 10.0, 10*n_N/n)
+M_limit = np.where(n <= n_N, 18.0, 18*n_N/n)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9, 3.5))
+ax1.plot(n, M_cont, label='dauerhaft zulässig')
+ax1.plot(n, M_limit, ls='--', label='kurzzeitig')
+ax1.axvline(n_N, color='gray', ls=':', lw=1)
+ax1.text(n_N, 1.0, '$n_N$', ha='right', va='bottom')
+ax1.set_xlabel('Drehzahl in min⁻¹')
+ax1.set_ylabel('Drehmoment in N m')
+ax1.set_title('Drehmoment-Drehzahl-Feld')
+ax1.grid(True, alpha=0.3)
+ax1.legend(fontsize=8)
+
+ax2.plot(n, M_cont*n/9550, label='$P=M n/9550$')
+ax2.axvline(n_N, color='gray', ls=':', lw=1)
+ax2.text(n_N, 1.0, '$n_N$', ha='right', va='bottom')
+ax2.set_xlabel('Drehzahl in min⁻¹')
+ax2.set_ylabel('Leistung in kW')
+ax2.set_title('Leistungsbereich')
+ax2.grid(True, alpha=0.3)
+ax2.legend(fontsize=8)
+plt.tight_layout()
+plt.show()
+```
+
+- **Anlauf:** hohes Drehmoment ohne große Drehzahl nötig; Übertemperatur und Strombegrenzung beachten.
+- **Beschleunigen:** verfügbares Drehmoment muss Lastmoment plus Trägheitsmoment überwinden.
+- **Stationär:** Motor-Drehmoment entspricht Lastmoment, die Drehzahl bleibt konstant.
+- **Abbremsen:** Motor kann mechanische Leistung zurück in elektrische Energie wandeln.
+
+## DC-Bürstenmotor
+
+Beim DC-Bürstenmotor erzeugen Permanentmagnete oder Erregerspulen das
+Magnetfeld. Der Strom wird über Kommutator und Kohlebürsten zur Ankerwicklung
+geführt; die Wicklung erzeugt dadurch kontinuierlich ein Anzugsmoment.
+
+```{python}
+#| echo: true
+#| code-fold: true
+U_a = MySymbol('U_a', description='Ankerspannung', unit=u.volt)
+R_a = MySymbol('R_a', description='Ankerwiderstand', unit=u.ohm)
+I_a = MySymbol('I_a', description='Ankerstrom', unit=u.ampere)
+U_i = MySymbol(r'U_i', description='induzierte Gegenspannung', unit=u.volt)
+QBookHelpers.print_description([U_a, R_a, I_a, U_i])
+QBookHelpers.print_equation(Eq(U_a, R_a*I_a+U_i), label='eq-dc-klemmen')
+QBookHelpers.print_equation(Eq(U_i, k_s*omega_s), label='eq-dc-gegenspannung')
+QBookHelpers.print_equation(Eq(M_s, k_s*I_a), label='eq-dc-drehmoment')
+```
+
+Die Drehzahl steigt linear mit der Spannung und sinkt bei Belastung durch den
+Ankerwiderstand. Beim Einschalten begrenzt zunächst $R_a$ den Strom nicht
+vollständig, da die Gegenspannung bei Stillstand null ist; deshalb werden
+Anlaufstrombegrenzung oder Stromregelung benötigt.
+
+**Leistung und Wirkungsgrad**
+
+```{python}
+#| echo: true
+#| code-fold: true
+P_el = MySymbol('P_{el}', description='aufgenommene elektrische Leistung', unit=u.watt)
+P_mech2 = MySymbol('P_{mech}', description='abgegebene mechanische Leistung', unit=u.watt)
+eta_dc = MySymbol(r'\eta', description='Wirkungsgrad')
+QBookHelpers.print_equation(Eq(P_el, U_a*I_a), label='eq-dc-eingangsleistung')
+QBookHelpers.print_equation(Eq(P_mech2, M_s*omega_s), label='eq-dc-ausgangsleistung')
+QBookHelpers.print_equation(Eq(eta_dc, P_mech2/P_el), label='eq-dc-wirkungsgrad')
+```
+
+![Ersatzschaltbild eines DC-Bürstenmotors.](images/brushed-dc-equivalent-circuit.svg){#fig-dc-ersatz fig-align="center"}
+
+*(みそがい, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brushed-DC-Motor-Equiv-Circuit.svg)).*
+
+- Vorteil: einfache Spannungssteuerung, kostengünstig, hohes Anlaufmoment.
+- Nachteil: Bürstenverschleiß, Wartungsbedarf, Funkenbildung, begrenzte Drehzahl.
+- Anwendungen: Scheibenwischer, Fensterheber, Kleinantriebe und Anwendungen mit einfacher Elektronik.
+
+## BLDC-Motor
+
+Beim bürstenlosen DC-Motor trägt der Läufer Permanentmagnete. Der Stator wird
+über Leistungsschalter elektronisch kommutiert. Die Dreieckwicklung oder
+Spulenanordnung wird je nach Rotorlage mit synchronem Strom angesteuert.
+
+- **Blockkommutierung:** sechs Schaltzustände pro elektrischer Umdrehung, einfach und robust.
+- **Sinuskommutierung:** gleichmäßigeres Drehmoment, größerer Elektronikaufwand.
+- **Feldorientierte Regelung:** Strom in Drehmoment- und Flusskomponente zerlegen.
+- Rückmeldesysteme: Hall-Sensoren, Encoder oder sensorlose Gegen-EMK-Auswertung.
+
+Gegenüber dem DC-Bürstenmotor entfallen mechanische Bürsten und der
+Kommutator. Die Elektronik übernimmt die Stromkommutierung. Typische Vorteile
+sind höhere Drehzahl, geringere Wartung, bessere Kühlung und höherer Wirkungsgrad.
+
+## Schrittmotor
+
+Schrittmotoren bewegen den Rotor in diskreten Winkelschritten. Die Schrittzahl
+ergibt die Sollposition, solange der Motor nicht außer Tritt fällt.
+
+```{python}
+#| echo: true
+#| code-fold: true
+alpha_step = MySymbol(r'\alpha_{step}', description='Schrittwinkel')
+z_step = MySymbol('z', description='Schrittzahl')
+alpha_total = MySymbol(r'\alpha_{ges}', description='Verdrehwinkel')
+QBookHelpers.print_equation(Eq(alpha_step, 360/z_step), label='eq-step-winkel')
+QBookHelpers.print_equation(Eq(alpha_total, z_step*alpha_step), label='eq-step-gesamtwinkel')
+```
+
+Die Gleichung für den Schrittwinkel ist mit dem definierten Namen zu lesen:
+Ein Motor mit $200$ Vollschritten je Umdrehung hat $\alpha_{step}=360^\circ/200=1{,}8^\circ$.
+
+![28BYJ-48-Schrittmotor mit ULN2003-Treiber.](images/stepper-motor-driver.jpg){#fig-stepper fig-align="center" width="70%"}
+
+*(Kushagra Keshari, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg)).*
+
+**Schrittbetrieb**
+
+- **Vollschritt:** maximaler Schrittwinkel, geringer Elektronikaufwand.
+- **Halbschritt:** doppelte Anzahl Positionen, feinere Auflösung.
+- **Microstepping:** Zwischenpositionen durch sinusförmige Stromanteile, geringere Ruckbildung.
+- **Halte moment:** bleibt bei eingeschalteten Wicklungen stehen, erzeugt aber Verlustleistung.
+
+Der unipolare Schrittmotor besitzt Mittelanzapfungen und kann je Wicklungsseite
+einschalten. Der bipolare Motor benötigt eine H-Brücke je Phase und liefert
+über beide Wicklungsrichtungen mehr Drehmoment.
+
+```{python}
+#| echo: true
+#| code-fold: true
+phase = np.arange(8)
+phase_A = np.array([1, 1, 1, 0, 0, 0, 0, 1])
+phase_B = np.array([0, 1, 1, 1, 1, 0, 0, 0])
+
+fig, ax = plt.subplots(figsize=(8, 2.6))
+ax.step(phase, phase_A, where='mid', label='A / $\\overline{A}$')
+ax.step(phase, phase_B+1.8, where='mid', label='B / $\\overline{B}$')
+ax.set_yticks([0.5, 2.3])
+ax.set_yticklabels(['Phase A', 'Phase B'])
+ax.set_xticks(phase)
+ax.set_xlabel('Schritt')
+ax.set_title('vereinfachtes Vollschritt-Ansteuermuster')
+ax.grid(True, axis='x', alpha=0.3)
+ax.legend(loc='upper right', fontsize=8)
+plt.tight_layout()
+plt.show()
+```
+
+## Motorbauarten vergleichen
+
+| Bauart | Vorteil | Grenze | Typische Anwendung |
+|---|---|---|---|
+| DC-Bürstenmotor | einfach, hohes Drehmoment, günstig | Bürstenverschleiß, Wartung | Aktoren, Kleinantriebe |
+| BLDC-Motor | wartungsarm, hohe Drehzahl, effizient | Elektronik, Rotorlage nötig | Lüfter, Drohnen, E-Auto |
+| Schrittmotor | offene Positionierung, niedrige Kosten | außer Tritt möglich, Resonanz | 3D-Drucker, Positioniertische |
+
+## Auswahl- und Rechenbeispiel
+
+Eine Arbeitsrolle soll $M=2\,\mathrm{N\,m}$ bei $n=1500\,\mathrm{min^{-1}}$ bewegen.
+Dazu wird die mechanische Leistung berechnet:
+
+```{python}
+#| echo: true
+#| code-fold: true
+M_bsp = MySymbol('M', description='Lastmoment', unit=u.newton*u.meter, value=2)
+n_bsp = MySymbol('n', description='Drehzahl', value=1500)
+P_bsp = MySymbol('P', description='mechanische Leistung in kW')
+P_eq = Eq(P_bsp, M_bsp*n_bsp/9550)
+QBookHelpers.print_values([M_bsp, n_bsp])
+QBookHelpers.print_equation(P_eq, label='eq-antrieb-beispiel')
+QBookHelpers.calculate_num_value(P_eq)
+```
+
+Mit $70\,\%$ Wirkungsgrad wird die elektrische Nennleistung mindestens
+$P_{el}=P_{mech}/\eta$. Die Stromaufnahme richtet sich zusätzlich nach
+Anlaufmoment, Beschleunigung und Wirkungsgradkurve.
+
+## Kurzaufgaben
+
+1. Ein Motor liefert $0{,}5\,\mathrm{kW}$ bei $1000\,\mathrm{min^{-1}}$. Berechnen Sie das Drehmoment.
+2. Ein DC-Bürstenmotor hat $R_a=2\,\Omega$ und $U_a=24\,\mathrm{V}$.
+   Welche Spannung fällt bei $I_a=3\,\mathrm{A}$ am Widerstand ab?
+3. Erklären Sie, warum ein Schrittmotor bei zu hoher Last nicht am Sollort stehen bleiben kann.
+4. Vergleichen Sie DC-Bürstenmotor und BLDC-Motor hinsichtlich Kommutierung und Wartung.

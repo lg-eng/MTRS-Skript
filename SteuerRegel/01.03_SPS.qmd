@@ -33,7 +33,7 @@ Grundbegriffe:
   Bedingungssignale ausgelöst. Beispiele sind Ampelphasen und Werkzeugwechsel.
 - **Binäre Signale:** Sie können genau zwei Zustände annehmen, beispielsweise
   „0“ und „1“ beziehungsweise „aus“ und „ein“. Die Grundfunktionen der
-  Booleschen Algebra sind **UND**, **ODER** und **NICHT**. Daraus lassen sich
+  booleschen Algebra sind **UND**, **ODER** und **NICHT**. Daraus lassen sich
   unter anderem **NAND**, **NOR**, **Exklusiv-ODER (XOR)** und
   Speicherfunktionen wie das RS-Flipflop bilden.
 - **Normung:** Die Programmiersprachen von SPS sind in **IEC 61131-3**
@@ -137,6 +137,111 @@ Q = (S1 OR Q) AND NOT S2
 Das `Q` auf der rechten Seite steht dabei für den im vorherigen
 Bearbeitungsschritt gespeicherten Wert.
 
+### Dasselbe Beispiel in verschiedenen SPS-Sprachen
+
+Für alle folgenden Darstellungen gilt dieselbe Aufgabe:
+
+- `S1` = Einschalttaster
+- `S2` = Ausschalttaster
+- `Q` = Motor
+- Wenn `S1` gedrückt wird: `Q` einschalten
+- Wenn `S2` gedrückt wird: `Q` ausschalten
+- `Q` bleibt nach Loslassen von `S1` eingeschaltet
+
+#### Kontaktplan (KOP)
+
+```text
+       S1          Q
+--+-----| |----------------+----------------( )
+  |                        |
+  |        Q               |
+  +--------| |-------------+
+                   |
+       S2          |
+--+-----| |----------------+
+  |     (geöffnet bei betätigtem S2)
+  |
+```
+
+Der Strompfad ist eingeschaltet, wenn `S1` gedrückt wird oder `Q` bereits
+eingeschaltet ist. Gleichzeitig muss `S2` nicht betätigt sein.
+
+#### Funktionsbausteinsprache (FUP)
+
+```text
+S1 ──┐
+     ├─ OR ──┐
+Q ───┘       ├─ AND ── Q
+             │
+S2 ─ NOT ────┘
+```
+
+Die Rückführung von `Q` auf den Eingang des ODER-Bausteins bildet die
+Selbsthaltung.
+
+#### Ablaufsprache (AS)
+
+Die Ablaufsprache bildet Zustände und die dazugehörigen Aktionen ab:
+
+```text
+Schritt 0: Motor aus
+    Übergang: S1 = 1
+    Aktion: Schritt 1 aktivieren
+
+Schritt 1: Motor ein
+    Aktion: Q = 1
+    Übergang: S2 = 1
+    Aktion: Schritt 0 aktivieren
+```
+
+#### Anweisungsliste (AWL)
+
+```text
+LD    S1
+OR    Q
+LD    S2
+NOT
+AND
+ST    Q
+```
+
+- `LD`: Eingang laden
+- `OR`: logisches ODER
+- `AND`: logisches UND
+- `NOT`: logisches NICHT
+- `ST`: Ergebnis speichern
+
+#### Strukturierter Text (ST)
+
+```iecst
+IF S2 THEN
+    Q := FALSE;
+ELSIF S1 THEN
+    Q := TRUE;
+END_IF;
+```
+
+`S2` hat Vorrang vor `S1`: Bei gleichzeitig betätigten Tasten wird der Motor
+ausgeschaltet.
+
+Als einfachere Form entspricht die ST-Anweisung genau der Booleschen
+Gleichung:
+
+```iecst
+Q := (S1 OR Q) AND NOT S2;
+```
+
+::: {#tip-sps-sprachen}
+## Gleiche Aufgabe, verschiedene Darstellung
+
+Alle Beispiele beschreiben dieselbe Selbsthaltung:
+
+```text
+Einschalten durch S1 ODER gespeichertes Q
+UND gleichzeitig S2 nicht betätigt
+```
+:::
+
 ## Peripherie — Ein- und Ausgänge {#sec-sps-peripherie}
 
 ![Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (Oleg Yunakov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SIMATIC_S7-150.jpg))](images/S7-1500.jpg){#fig-s7-1500 width=420px}
@@ -153,6 +258,114 @@ Bearbeitungsschritt gespeicherten Wert.
   elektrische Signale, beispielsweise 0 bis 10 V oder 4 bis 20 mA. Die SPS
   verwendet dazu Analog-Digital- und Digital-Analog-Wandler.
 
+## SPS richtig auswählen {#sec-sps-auswahl}
+
+Die Auswahl beginnt nicht bei einem Fabrikat, sondern bei der Maschine und ihren
+Anforderungen. Dabei werden benötigte Ein- und Ausgänge, Prozesszeit,
+Umgebung, Sicherheit und Erweiterbarkeit festgelegt.
+
+### Beispiel: einfache Fördermaschine {#sec-sps-auswahl-beispiel}
+
+Eine Fördermaschine soll Start- und Stopp-Taster, zwei Lichtschranken,
+Endschalter und einen Not-Halt erfassen. Sie steuert einen Motorstarter,
+einen Alarm-Leuchte und ein Magnetventil. Der Förderbetrieb soll bei einem
+Motorüberlastrelais geprüft werden.
+
+| Signal | Typ | Anzahl | Beispiel |
+|---|---|---:|---|
+| Digitale Eingänge | 24 V, DC | 8 | Start, Stopp, Not-Halt, zwei Lichtschranken, zwei Endschalter, Überlast |
+| Digitale Ausgänge | 24 V, DC oder Relais | 4 | Motorstarter, Magnetventil, Alarm, Betriebsleuchte |
+| Analoge Ein- oder Ausgänge | — | 0 | In dieser einfachen Maschine nicht erforderlich |
+| Kommunikation | optional | 1 Schnittstelle | Meldungen an eine Bedientafel oder Überwachung |
+
+Für das Beispiel ist daher eine **kompakte SPS** mit mindestens:
+
+- 8 digitalen Eingängen und 4 digitalen Ausgängen,
+- 24-V-Versorgung,
+- zyklischer Verarbeitung deutlich schneller als der Prozess,
+- Handbetrieb oder Diagnoseausgabe,
+- ausreichender Reserve für Erweiterungen
+
+eine sinnvolle Grundauswahl. Eine Reserve von etwa 20 bis 30 Prozent an
+Ein- und Ausgängen erleichtert spätere Änderungen. Für die konkrete
+Hardwareauswahl wird außerdem geprüft, ob die SPS die geforderten Lasten der
+Ausgänge direkt schalten kann oder ob Schutz- und Leistungsschaltungen
+benötigt werden.
+
+### Auswahlkriterien {#sec-sps-auswahl-kriterien}
+
+| Kriterium | Für die SPS spricht | Für einen Microcontroller spricht |
+|---|---|---|
+| Prozess | Viele Ein-/Ausgänge, Ablaufsteuerung, unterschiedliche Sensoren und Aktoren | Wenige Signale, definierte Einzel- oder Embedded-Funktion |
+| Industrieumgebung | 24-V-Signale, Schaltstörungen, Staub, hohe Temperatur, elektromagnetische Verträglichkeit | Kontrollierte Umgebung oder direkt integrierte Plattform |
+| Verfügbarkeit | Industrielle Lebensdauer, Ersatzteilversorgung, Diagnose und Watchdog | Kurzlebiges oder preisoptimiertes Produkt |
+| Integration | Standard-Schnittstellen, HMI, Feldbus, Netzwerk und Diagnose | Eigenentwickelte Software und spezielle Hardware |
+| Programmierung | IEC-61131-3-Sprachen, Wartung durch Fachpersonal | C, C++, Arduino, Python oder andere Embedded-Umgebungen |
+| Kosten | Bei Sondermaschinen und kleinen Serien durch kurze Entwicklungs- und Wartungszeiten oft wirtschaftlicher | Bei großer Stückzahl wegen niedrigerer Hardwarekosten pro Gerät oft wirtschaftlicher |
+| Sicherheit | Sicherheits-SPS oder Safety-Module für validierte Sicherheitsfunktionen | Nur mit zertifizierter Safety-Architektur geeignet |
+
+Die Kriterien sind keine feste Grenze. Beispielsweise kann ein einzelnes
+Arduino-, ESP32- oder Raspberry-Pi-Board für eine schnelle Mess- oder
+Datenerfassungsaufgabe sinnvoll sein. Sobald die Anwendung industrielle
+Ein-/Ausgänge, lange Betriebszeiten, Diagnose, Standardintegration oder
+Maschinensicherheit verlangt, wird eine SPS oder eine geeignete Kombination
+aus SPS und Microcontroller bevorzugt.
+
+### SPS oder Microcontroller? {#sec-sps-vs-microcontroller}
+
+Ein **Microcontroller** ist ein kleiner Rechner auf einem Chip. Er eignet sich
+besonders, wenn eine einzelne oder klar abgegrenzte Aufgabe direkt am Gerät
+gelöst werden soll:
+
+- ein Sensorwert soll gemessen und gefiltert werden,
+- eine kleine Stromversorgung oder ein Display soll angesteuert werden,
+- ein Kommunikations- oder Kommunikationsgateway soll Daten weiterreichen,
+- eine Bewegung soll präzise aus mehreren Sensor- und PWM-Signalen berechnet
+  werden,
+- ein Gerät wird in hoher Stückzahl produziert und der Kostenwert pro Gerät ist
+  entscheidend.
+
+Eine **SPS** eignet sich besonders für Maschinen mit vielen binären und analogen
+Signalen, Abläufen, Wartungsanforderungen und definierten Industrie-Schnittstellen:
+
+- Start, Stopp, Endschalter, Näherungsschalter und Aktoren werden zusammengeführt,
+- Abläufe werden mit AS oder KOP übersichtlich dokumentiert,
+- Module können erweitert oder ersetzt werden,
+- Fehler werden über Standarddiagnose und HMI angezeigt,
+- die Elektronik ist für Schaltstörungen und industrielle Betriebsbedingungen
+  ausgelegt.
+
+::: {#tip-sps-selection}
+## Auswahlregel
+
+- Bei vielen Industrie-Ein-/Ausgängen: **SPS**.
+- Bei einem klar abgegrenzten Gerät und wenigen Signalen: **Microcontroller**.
+- Bei Sondermaschinen oder kleinen Serien ist die SPS oft wirtschaftlicher,
+  weil Entwicklungsaufwand, Wartung und Industrie-Peripherie dominieren.
+- Bei großer Stückzahl kann ein Microcontroller trotz höherem
+  Entwicklungsaufwand pro Gerät deutlich günstiger sein.
+- Bei einem rechenintensiven Teil in einer großen Anlage: **Microcontroller als
+  fachspezifisches Zusatzgerät**, Anlagensicherheits- und Hauptablauf weiterhin
+  über die SPS.
+:::
+
+### Prüfschritte für die Hardwareauswahl {#sec-sps-auswahl-pruefschritte}
+
+1. Alle Ein- und Ausgänge mit Signalart, Spannung, Strom und Sicherheitsfunktion
+   erfassen.
+2. Zykluszeit und Reaktionszeit aus der Maschinendynamik bestimmen.
+3. Anzahl der Ein-/Ausgänge um Reserve erweitern.
+4. Analoge Auflösung, Messbereich und benötigte Kommunikation festlegen.
+5. Leistung der Ausgänge, externe Relais oder Leistungstechnik prüfen.
+6. Normale und Sicherheitsfunktion trennen.
+7. Versorgung, Gehäuse, Temperaturbereich, EMV und Montage berücksichtigen.
+8. Diagnose, Ersatzteile, Softwarelizenz und Wartungszugang bewerten.
+
+Für das Förderbeispiel wäre eine kompakte SPS mit einem 24-V-Eingangsmodul,
+einem Digitalausgangsmodul und einem Not-Aus-Kanal ausreichend, sofern die
+Risikoanalyse keine eigene Sicherheitssteuerung fordert. Eine normale SPS darf
+die Sicherheitsfunktion nicht ersetzen.
+
 ## Zusammenfassung
 
 - Eine SPS verarbeitet Eingangssignale nach einem Anwenderprogramm und erzeugt
@@ -162,3 +375,8 @@ Bearbeitungsschritt gespeicherten Wert.
 - Wichtige Programmiersprachen nach IEC 61131-3 sind KOP, FUP, AS, AWL und ST.
 - Bei der Ansteuerung realer Anlagen sind Signaltypen, Zykluszeit und
   Fehlerreaktionen des Watchdogs zu berücksichtigen.
+- Die SPS-Auswahl folgt der Maschinenaufgabe: Ein-/Ausgänge, Prozesszeit,
+  Umfeld, Kommunikation, Erweiterbarkeit und Sicherheit sind entscheidend.
+- Für kleine, klar abgegrenzte oder preisoptimierte Geräte ist ein
+  Microcontroller oft besser geeignet; für robuste Industrieanlagen ist eine SPS
+  meist die zweckmäßige zentrale Steuerung.

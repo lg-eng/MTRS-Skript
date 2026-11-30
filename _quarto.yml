@@ -40,8 +40,13 @@ book:
 #        - Datenanalyse/Datenanalyse_Werkzeuge.qmd
 #        - Datenanalyse/Datenanalyse_Statistik.qmd
 #        - Datenanalyse/Datenanalyse_KI.qmd
+    - part: Antriebstechnik/02_Antriebstechnik.qmd
+      chapters:
+        - Antriebstechnik/02.01_Antriebstechnik_I.qmd
+        - Antriebstechnik/02.02_Antriebstechnik_II.qmd
     - part: SteuerRegel/01_SteuerRegel.qmd
       chapters: 
+        - SteuerRegel/01.01_Maschinensicherheit.qmd
         - SteuerRegel/01.02_Regelungstechnik.qmd
         - SteuerRegel/01.03_SPS.qmd
     - part: Anhang/xx_Appendix.qmd

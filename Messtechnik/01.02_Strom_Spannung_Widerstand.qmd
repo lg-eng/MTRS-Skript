@@ -27,7 +27,7 @@ QBookHelpers.print_description([Uq_s, Rq_s, RV_s, RA_s, Um_s, dU_s, Im_s, dI_s, 
 | Voltmeter | $R_V \to \infty$ (stromlos) | endlicher $R_V$ (z. B. 10 M$\Omega$) |
 | Amperemeter | $R_A \to 0$ (spannungslos) | kleiner, aber endlicher $R_A$ |
 
-Konsequenz: jedes reale Messgerät entnimmt der Schaltung Energie und
+Konsequenz: Jedes reale Messgerät entnimmt der Schaltung Energie und
 verändert damit die zu messende Größe — eine **systematische
 Messabweichung durch Rückwirkung**; sie wird berechnet, korrigiert und ihr
 Restanteil geht ins Unsicherheitsbudget (@sec-mt-gum).

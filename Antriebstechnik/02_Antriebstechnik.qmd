@@ -1,0 +1,4 @@
+# Antriebstechnik
+
+Antriebe wandeln elektrische Leistung in mechanische Bewegung um. Dieses Teil behandelt
+Motorbauarten, Stromrichter, Stellgrößen und Auswahlkriterien für elektrische Antriebe.

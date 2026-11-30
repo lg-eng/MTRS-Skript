@@ -575,5 +575,5 @@ x_mess = Symbol(r'x_{mess}')
 QBookHelpers.print_equation(Eq(Symbol(r'\Delta x'), a_prz/100*x_mess + n_dig*Symbol(r'\mathrm{digit}')), label='eq-dmm-genauigkeit')
 ```
 
-- Genauigkeit ist immer schlechter als die Auflösung: eine feine Anzeige kann
+- Genauigkeit ist immer schlechter als die Auflösung: Eine feine Anzeige kann
   trotzdem daneben messen.

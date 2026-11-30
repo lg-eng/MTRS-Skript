@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300">
+  <rect width="820" height="300" fill="white"/>
+  <g fill="none" stroke="#000" stroke-width="2">
+    <path d="M82 95H120"/>
+    <rect x="120" y="82" width="70" height="26"/>
+    <path d="M190 95H240M240 95H240"/>
+
+    <text x="155" y="99" fill="#000" stroke="none" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18">2R</text>
+    <rect x="240" y="82" width="70" height="26"/>
+    <text x="275" y="99" fill="#000" stroke="none" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18">R</text>
+    <path d="M310 95H360"/>
+    <rect x="360" y="82" width="70" height="26"/>
+    <text x="395" y="99" fill="#000" stroke="none" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18">R</text>
+    <path d="M430 95H480"/>
+    <rect x="480" y="82" width="70" height="26"/>
+    <text x="515" y="99" fill="#000" stroke="none" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18">R</text>
+    <path d="M550 95H600"/>
+    <rect x="600" y="82" width="70" height="26"/>
+    <text x="635" y="99" fill="#000" stroke="none" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18">R</text>
+    <path d="M670 95H720"/>
+
+    <g>
+      <rect x="228" y="108" width="24" height="68"/>
+      <path d="M240 95V108M240 176V220"/>
+
+      <rect x="348" y="108" width="24" height="68"/>
+      <path d="M360 95V108M360 176V220"/>
+
+      <rect x="468" y="108" width="24" height="68"/>
+      <path d="M480 95V108M480 176V220"/>
+
+      <rect x="588" y="108" width="24" height="68"/>
+      <path d="M600 95V108M600 176V220"/>
+    </g>
+
+    <path d="M240 220H690"/>
+    <path d="M690 220V240M666 240H714"/>
+  </g>
+
+  <g fill="#000" font-family="Arial, Helvetica, sans-serif" font-size="18">
+    <text x="5" y="100" text-anchor="start">U<tspan baseline-shift="sub" font-size="13">Ref</tspan></text>
+    <text x="720" y="100" text-anchor="start">U<tspan baseline-shift="sub" font-size="13">out</tspan></text>
+    <text x="240" y="48" text-anchor="middle">D<tspan baseline-shift="sub" font-size="13">3</tspan></text>
+    <text x="360" y="48" text-anchor="middle">D<tspan baseline-shift="sub" font-size="13">2</tspan></text>
+    <text x="480" y="48" text-anchor="middle">D<tspan baseline-shift="sub" font-size="13">1</tspan></text>
+    <text x="600" y="48" text-anchor="middle">D<tspan baseline-shift="sub" font-size="13">0</tspan></text>
+  </g>
+  <g fill="#000" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle">
+    <text x="240" y="151">2R</text>
+    <text x="360" y="151">2R</text>
+    <text x="480" y="151">2R</text>
+    <text x="600" y="151">2R</text>
+    <text x="690" y="266">GND</text>
+  </g>
+</svg>

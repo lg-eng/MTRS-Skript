@@ -96,7 +96,7 @@ Zuerst wird die Datei mit einem Texteditor geöffnet, um sich einen Überblick �
 #| code-fold: false
 #| echo: true
 import pandas as pd # Importieren der Bibliothek pandas
-df = pd.read_csv('TEK00003.CSV',skiprows=15) # Einlesen der Datei und überspringen der ersten 15 Zeilen
+df = pd.read_csv('TEK00003.CSV',skiprows=15) # Einlesen der Datei und Überspringen der ersten 15 Zeilen
 display(df) # Ausgabe
 
 ```
