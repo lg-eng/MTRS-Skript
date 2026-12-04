@@ -354,32 +354,29 @@ document.addEventListener('DOMContentLoaded', function () {
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
-  <li><a href="#merke" id="toc-merke" class="nav-link active" data-scroll-target="#merke"><span class="header-section-number">13.1</span> Merke</a></li>
-  <li><a href="#sec-sps-grundlagen" id="toc-sec-sps-grundlagen" class="nav-link" data-scroll-target="#sec-sps-grundlagen"><span class="header-section-number">13.2</span> Steuerungstechnische Grundlagen</a></li>
-  <li><a href="#sec-sps-zyklus" id="toc-sec-sps-zyklus" class="nav-link" data-scroll-target="#sec-sps-zyklus"><span class="header-section-number">13.3</span> Zyklusaufbau</a></li>
-  <li><a href="#sec-sps-ie" id="toc-sec-sps-ie" class="nav-link" data-scroll-target="#sec-sps-ie"><span class="header-section-number">13.4</span> Programmiersprachen (IEC 61131-3)</a>
+  <li><a href="#sec-sps-grundlagen" id="toc-sec-sps-grundlagen" class="nav-link active" data-scroll-target="#sec-sps-grundlagen"><span class="header-section-number">13.1</span> Steuerungstechnische Grundlagen</a></li>
+  <li><a href="#sec-sps-zyklus" id="toc-sec-sps-zyklus" class="nav-link" data-scroll-target="#sec-sps-zyklus"><span class="header-section-number">13.2</span> Zyklusaufbau</a></li>
+  <li><a href="#sec-sps-ie" id="toc-sec-sps-ie" class="nav-link" data-scroll-target="#sec-sps-ie"><span class="header-section-number">13.3</span> Programmiersprachen (IEC 61131-3)</a>
   <ul>
-  <li><a href="#beispiel-selbsthaltung" id="toc-beispiel-selbsthaltung" class="nav-link" data-scroll-target="#beispiel-selbsthaltung"><span class="header-section-number">13.4.1</span> Beispiel: Selbsthaltung</a></li>
-  <li><a href="#dasselbe-beispiel-in-verschiedenen-sps-sprachen" id="toc-dasselbe-beispiel-in-verschiedenen-sps-sprachen" class="nav-link" data-scroll-target="#dasselbe-beispiel-in-verschiedenen-sps-sprachen"><span class="header-section-number">13.4.2</span> Dasselbe Beispiel in verschiedenen SPS-Sprachen</a>
+  <li><a href="#sec-sps-selbsthaltung" id="toc-sec-sps-selbsthaltung" class="nav-link" data-scroll-target="#sec-sps-selbsthaltung"><span class="header-section-number">13.3.1</span> Beispiel: Selbsthaltung</a></li>
+  <li><a href="#sec-sps-selbsthaltung-sprachen" id="toc-sec-sps-selbsthaltung-sprachen" class="nav-link" data-scroll-target="#sec-sps-selbsthaltung-sprachen"><span class="header-section-number">13.3.2</span> Dasselbe Beispiel in verschiedenen SPS-Sprachen</a>
   <ul class="collapse">
-  <li><a href="#kontaktplan-kop" id="toc-kontaktplan-kop" class="nav-link" data-scroll-target="#kontaktplan-kop"><span class="header-section-number">13.4.2.1</span> Kontaktplan (KOP)</a></li>
-  <li><a href="#funktionsbausteinsprache-fup" id="toc-funktionsbausteinsprache-fup" class="nav-link" data-scroll-target="#funktionsbausteinsprache-fup"><span class="header-section-number">13.4.2.2</span> Funktionsbausteinsprache (FUP)</a></li>
-  <li><a href="#ablaufsprache-as" id="toc-ablaufsprache-as" class="nav-link" data-scroll-target="#ablaufsprache-as"><span class="header-section-number">13.4.2.3</span> Ablaufsprache (AS)</a></li>
-  <li><a href="#anweisungsliste-awl" id="toc-anweisungsliste-awl" class="nav-link" data-scroll-target="#anweisungsliste-awl"><span class="header-section-number">13.4.2.4</span> Anweisungsliste (AWL)</a></li>
-  <li><a href="#strukturierter-text-st" id="toc-strukturierter-text-st" class="nav-link" data-scroll-target="#strukturierter-text-st"><span class="header-section-number">13.4.2.5</span> Strukturierter Text (ST)</a></li>
+  <li><a href="#kontaktplan-kop" id="toc-kontaktplan-kop" class="nav-link" data-scroll-target="#kontaktplan-kop"><span class="header-section-number">13.3.2.1</span> Kontaktplan (KOP)</a></li>
+  <li><a href="#sec-sps-fup" id="toc-sec-sps-fup" class="nav-link" data-scroll-target="#sec-sps-fup"><span class="header-section-number">13.3.2.2</span> Funktionsbausteinsprache (FBS, bei Siemens FUP)</a></li>
+  <li><a href="#ablaufsprache-as" id="toc-ablaufsprache-as" class="nav-link" data-scroll-target="#ablaufsprache-as"><span class="header-section-number">13.3.2.3</span> Ablaufsprache (AS)</a></li>
+  <li><a href="#anweisungsliste-awl" id="toc-anweisungsliste-awl" class="nav-link" data-scroll-target="#anweisungsliste-awl"><span class="header-section-number">13.3.2.4</span> Anweisungsliste (AWL)</a></li>
+  <li><a href="#strukturierter-text-st" id="toc-strukturierter-text-st" class="nav-link" data-scroll-target="#strukturierter-text-st"><span class="header-section-number">13.3.2.5</span> Strukturierter Text (ST)</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#gleiche-aufgabe-verschiedene-darstellung" id="toc-gleiche-aufgabe-verschiedene-darstellung" class="nav-link" data-scroll-target="#gleiche-aufgabe-verschiedene-darstellung"><span class="header-section-number">13.5</span> Gleiche Aufgabe, verschiedene Darstellung</a></li>
-  <li><a href="#sec-sps-peripherie" id="toc-sec-sps-peripherie" class="nav-link" data-scroll-target="#sec-sps-peripherie"><span class="header-section-number">13.6</span> Peripherie — Ein- und Ausgänge</a></li>
-  <li><a href="#sec-sps-auswahl" id="toc-sec-sps-auswahl" class="nav-link" data-scroll-target="#sec-sps-auswahl"><span class="header-section-number">13.7</span> SPS richtig auswählen</a>
+  <li><a href="#sec-sps-peripherie" id="toc-sec-sps-peripherie" class="nav-link" data-scroll-target="#sec-sps-peripherie"><span class="header-section-number">13.4</span> Peripherie — Ein- und Ausgänge</a></li>
+  <li><a href="#sec-sps-auswahl" id="toc-sec-sps-auswahl" class="nav-link" data-scroll-target="#sec-sps-auswahl"><span class="header-section-number">13.5</span> SPS richtig auswählen</a>
   <ul>
-  <li><a href="#sec-sps-auswahl-beispiel" id="toc-sec-sps-auswahl-beispiel" class="nav-link" data-scroll-target="#sec-sps-auswahl-beispiel"><span class="header-section-number">13.7.1</span> Beispiel: einfache Fördermaschine</a></li>
-  <li><a href="#sec-sps-auswahl-kriterien" id="toc-sec-sps-auswahl-kriterien" class="nav-link" data-scroll-target="#sec-sps-auswahl-kriterien"><span class="header-section-number">13.7.2</span> Auswahlkriterien</a></li>
-  <li><a href="#sec-sps-vs-microcontroller" id="toc-sec-sps-vs-microcontroller" class="nav-link" data-scroll-target="#sec-sps-vs-microcontroller"><span class="header-section-number">13.7.3</span> SPS oder Microcontroller?</a></li>
+  <li><a href="#sec-sps-auswahl-beispiel" id="toc-sec-sps-auswahl-beispiel" class="nav-link" data-scroll-target="#sec-sps-auswahl-beispiel"><span class="header-section-number">13.5.1</span> Beispiel: einfache Fördermaschine</a></li>
+  <li><a href="#sec-sps-auswahl-kriterien" id="toc-sec-sps-auswahl-kriterien" class="nav-link" data-scroll-target="#sec-sps-auswahl-kriterien"><span class="header-section-number">13.5.2</span> Auswahlkriterien</a></li>
+  <li><a href="#sec-sps-vs-microcontroller" id="toc-sec-sps-vs-microcontroller" class="nav-link" data-scroll-target="#sec-sps-vs-microcontroller"><span class="header-section-number">13.5.3</span> SPS oder Mikrocontroller?</a></li>
+  <li><a href="#sec-sps-auswahl-pruefschritte" id="toc-sec-sps-auswahl-pruefschritte" class="nav-link" data-scroll-target="#sec-sps-auswahl-pruefschritte"><span class="header-section-number">13.5.4</span> Prüfschritte für die Hardwareauswahl</a></li>
   </ul></li>
-  <li><a href="#auswahlregel" id="toc-auswahlregel" class="nav-link" data-scroll-target="#auswahlregel"><span class="header-section-number">13.8</span> Auswahlregel</a></li>
-  <li><a href="#sec-sps-auswahl-pruefschritte" id="toc-sec-sps-auswahl-pruefschritte" class="nav-link" data-scroll-target="#sec-sps-auswahl-pruefschritte"><span class="header-section-number">13.8.1</span> Prüfschritte für die Hardwareauswahl</a></li>
-  <li><a href="#zusammenfassung" id="toc-zusammenfassung" class="nav-link" data-scroll-target="#zusammenfassung"><span class="header-section-number">13.9</span> Zusammenfassung</a></li>
+  <li><a href="#sec-sps-zusammenfassung" id="toc-sec-sps-zusammenfassung" class="nav-link" data-scroll-target="#sec-sps-zusammenfassung"><span class="header-section-number">13.6</span> Zusammenfassung</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/lg-eng/MTRS-Skript/issues/new" target="_blank" class="toc-action"><i class="bi bi-github"></i>Problem melden</a></li></ul></div></nav>
     </div>
@@ -406,25 +403,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 <p>Die speicherprogrammierbare Steuerung (SPS) ist ein in der Automatisierungstechnik weit verbreitetes Steuerungssystem. Ihre Zentraleinheit (CPU) erfasst die Signale der Sensoren, verarbeitet sie nach einem Anwenderprogramm und gibt Steuersignale über Ausgabemodule an Aktoren aus. Gegenüber einer fest verdrahteten Relaissteuerung lässt sich die Logik durch eine Programmänderung anpassen; die Verdrahtung bleibt bestehen.</p>
-<div id="tip-sps">
-<section id="merke" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="merke"><span class="header-section-number">13.1</span> Merke</h2>
-<p>Eine SPS ist ein für die industrielle Umgebung ausgelegter Spezialrechner. In ihrem typischen zyklischen Betrieb gilt: <strong>Eingaben lesen → Programm abarbeiten → Ausgaben schreiben</strong>.</p>
-</section>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<section id="sec-sps-grundlagen" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="sec-sps-grundlagen"><span class="header-section-number">13.2</span> Steuerungstechnische Grundlagen</h2>
-<p>Eine Steuerung bildet Eingangssignale nach einer festgelegten Vorschrift auf Ausgangssignale ab. Im Unterschied zur Regelung wird der tatsächliche Anlagenausgang nicht zur laufenden Korrektur der Ausgangssignale zurückgeführt. Der Wirkungsablauf ist somit offen.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tipp</span>Merke
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Eine SPS ist ein für die industrielle Umgebung ausgelegter Spezialrechner. In ihrem typischen zyklischen Betrieb gilt: <strong>Eingaben lesen → Programm abarbeiten → Ausgaben schreiben</strong>.</p>
+</div>
+</div>
+<section id="sec-sps-grundlagen" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-sps-grundlagen"><span class="header-section-number">13.1</span> Steuerungstechnische Grundlagen</h2>
+<p>Eine Steuerung bildet Eingangssignale nach einer festgelegten Vorschrift auf Ausgangssignale ab. Im Unterschied zur Regelung wird die Ausgangsgröße nicht zur laufenden Korrektur zurückgeführt; der Wirkungsablauf ist offen.</p>
 <p>Grundbegriffe:</p>
 <ul>
 <li><strong>Verknüpfungssteuerung:</strong> Die Ausgänge hängen nur von den aktuellen Eingangszuständen ab. Diese Zuordnung wird als kombinatorische Logik bezeichnet.</li>
 <li><strong>Ablaufsteuerung:</strong> Die Ausgänge hängen zusätzlich vom aktuellen <strong>Schritt</strong> eines Ablaufs ab. Übergänge werden häufig durch Endschalter oder andere Bedingungssignale ausgelöst. Beispiele sind Ampelphasen und Werkzeugwechsel.</li>
 <li><strong>Binäre Signale:</strong> Sie können genau zwei Zustände annehmen, beispielsweise „0“ und „1“ beziehungsweise „aus“ und „ein“. Die Grundfunktionen der booleschen Algebra sind <strong>UND</strong>, <strong>ODER</strong> und <strong>NICHT</strong>. Daraus lassen sich unter anderem <strong>NAND</strong>, <strong>NOR</strong>, <strong>Exklusiv-ODER (XOR)</strong> und Speicherfunktionen wie das RS-Flipflop bilden.</li>
-<li><strong>Normung:</strong> Die Programmiersprachen von SPS sind in <strong>IEC 61131-3</strong> (ÖNORM EN 61131-3) festgelegt; ihre wichtigsten Eigenschaften sind in <a href="#sec-sps-ie" class="quarto-xref"><span>Kapitel 13.4</span></a> beschrieben.</li>
+<li><strong>Normung:</strong> Die Programmiersprachen von SPS sind in <strong>IEC 61131-3</strong> (in Österreich als ÖVE/ÖNORM EN IEC 61131-3) festgelegt; ihre wichtigsten Eigenschaften sind in <a href="#sec-sps-ie" class="quarto-xref"><span>Kapitel 13.3</span></a> beschrieben.</li>
 </ul>
 </section>
-<section id="sec-sps-zyklus" class="level2" data-number="13.3">
-<h2 data-number="13.3" class="anchored" data-anchor-id="sec-sps-zyklus"><span class="header-section-number">13.3</span> Zyklusaufbau</h2>
+<section id="sec-sps-zyklus" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-sps-zyklus"><span class="header-section-number">13.2</span> Zyklusaufbau</h2>
 <p>Im zyklischen Betrieb wiederholt die SPS die folgenden Schritte:</p>
 <div id="cell-fig-sps-zyklus" class="cell" data-execution_count="2">
 <details class="code-fold">
@@ -482,14 +486,16 @@ Abbildung&nbsp;13.1: Zyklusablauf einer SPS: Die drei Schritte werden in fester 
 </ul>
 <p>Konsequenzen:</p>
 <ul>
-<li>Änderungen der Eingänge werden im regulären zyklischen Programm erst im nächsten Zyklus berücksichtigt. Eine zu kurze Eingangsänderung kann daher unbemerkt bleiben.</li>
-<li>Die Zykluszeit hängt von Programmumfang und Hardware ab. Sie bewegt sich je nach Anwendung von Bruchteilen einer Millisekunde bis deutlich darüber und muss zur Dynamik der Anlage passen.</li>
+<li>Änderungen der Eingänge, die erst nach dem Einlesen eintreten, wirken im nächsten Zyklus. Ein Signal, das kürzer als die Zykluszeit ansteht, kann deshalb unbemerkt bleiben.</li>
+<li>Die längste Reaktionszeit vom Eingangssignal bis zur Ausgabe ist etwa doppelt so lang wie die Zykluszeit, zuzüglich der Verzögerungen von Eingangs- und Ausgangsbaugruppe.</li>
+<li>Die Zykluszeit hängt von Programmumfang und Hardware ab. Sie liegt je nach Anwendung unter einer Millisekunde bis zu einigen Millisekunden und muss zur Dynamik der Anlage passen.</li>
+<li>Das Prozessabbild ist je Zyklus in sich konsistent. Ein direkter Zugriff auf die Peripherie umgeht es und ist deshalb langsamer und inkonsistenzanfällig.</li>
 <li><strong>Watchdog:</strong> Überschreitet die Programmbearbeitung eine festgelegte Zeit, beispielsweise wegen einer Endlosschleife, erkennt der Watchdog einen Fehler. Die SPS löst dann die dafür konfigurierte Fehlerreaktion aus.</li>
 </ul>
 </section>
-<section id="sec-sps-ie" class="level2" data-number="13.4">
-<h2 data-number="13.4" class="anchored" data-anchor-id="sec-sps-ie"><span class="header-section-number">13.4</span> Programmiersprachen (IEC 61131-3)</h2>
-<p>Die folgenden SPS-Programmiersprachen sind in <strong>IEC 61131-3</strong> genormt:</p>
+<section id="sec-sps-ie" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-sps-ie"><span class="header-section-number">13.3</span> Programmiersprachen (IEC 61131-3)</h2>
+<p>Die folgenden SPS-Programmiersprachen sind in <strong>IEC 61131-3</strong> genormt; die Anweisungsliste gehört nur in den Ausgaben bis 2013 dazu:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -510,7 +516,7 @@ Abbildung&nbsp;13.1: Zyklusablauf einer SPS: Die drei Schritte werden in fester 
 <td>Darstellung ähnlich einem Stromlaufplan; geeignet für Verknüpfungslogik</td>
 </tr>
 <tr class="even">
-<td><strong>FUP</strong> (Funktionsbausteinsprache, engl. FBD)</td>
+<td><strong>FBS</strong> (Funktionsbausteinsprache, engl. FBD; bei Siemens <strong>FUP</strong>)</td>
 <td>grafisch</td>
 <td>Verknüpfung von Funktionsblöcken durch Signallinien</td>
 </tr>
@@ -522,10 +528,10 @@ Abbildung&nbsp;13.1: Zyklusablauf einer SPS: Die drei Schritte werden in fester 
 <tr class="even">
 <td><strong>AWL</strong> (Anweisungsliste, engl. IL)</td>
 <td>textuell</td>
-<td>Folge maschinennaher Befehle; in neueren Anwendungen zunehmend durch ST ersetzt</td>
+<td>Folge maschinennaher Befehle; in der Ausgabe 2013 nur noch aus Kompatibilitätsgründen enthalten, seit der Ausgabe 2025 nicht mehr Teil der Norm; in bestehenden Anlagen weiterhin verbreitet</td>
 </tr>
 <tr class="odd">
-<td><strong>ST</strong> (strukturierter Text, engl. ST)</td>
+<td><strong>ST</strong> (Strukturierter Text)</td>
 <td>textuell</td>
 <td>Hochsprachenähnliche Syntax mit <code>IF</code>, <code>WHILE</code> und <code>FOR</code>; geeignet für Berechnungen</td>
 </tr>
@@ -534,8 +540,8 @@ Abbildung&nbsp;13.1: Zyklusablauf einer SPS: Die drei Schritte werden in fester 
 <ul>
 <li>Übliche Praxis: <strong>KOP/FUP</strong> für Verknüpfungslogik, <strong>AS</strong> für Ablaufsteuerung, <strong>ST</strong> für algorithmische Anteile.</li>
 </ul>
-<section id="beispiel-selbsthaltung" class="level3" data-number="13.4.1">
-<h3 data-number="13.4.1" class="anchored" data-anchor-id="beispiel-selbsthaltung"><span class="header-section-number">13.4.1</span> Beispiel: Selbsthaltung</h3>
+<section id="sec-sps-selbsthaltung" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="sec-sps-selbsthaltung"><span class="header-section-number">13.3.1</span> Beispiel: Selbsthaltung</h3>
 <p>Eine typische Programmieraufgabe ist die Selbsthaltung: Der Ausgang <code>Q</code> soll nach kurzem Betätigen der Einschalttaste <code>S1</code> eingeschaltet bleiben, bis die Ausschalttaste <code>S2</code> betätigt wird. Zur Speicherung des Zustands wird der gespeicherte Ausgang in die Bedingung einbezogen:</p>
 <pre class="text"><code>Q = (S1 OR Q) AND NOT S2</code></pre>
 <ul>
@@ -544,8 +550,8 @@ Abbildung&nbsp;13.1: Zyklusablauf einer SPS: Die drei Schritte werden in fester 
 </ul>
 <p>Das <code>Q</code> auf der rechten Seite steht dabei für den im vorherigen Bearbeitungsschritt gespeicherten Wert.</p>
 </section>
-<section id="dasselbe-beispiel-in-verschiedenen-sps-sprachen" class="level3" data-number="13.4.2">
-<h3 data-number="13.4.2" class="anchored" data-anchor-id="dasselbe-beispiel-in-verschiedenen-sps-sprachen"><span class="header-section-number">13.4.2</span> Dasselbe Beispiel in verschiedenen SPS-Sprachen</h3>
+<section id="sec-sps-selbsthaltung-sprachen" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="sec-sps-selbsthaltung-sprachen"><span class="header-section-number">13.3.2</span> Dasselbe Beispiel in verschiedenen SPS-Sprachen</h3>
 <p>Für alle folgenden Darstellungen gilt dieselbe Aufgabe:</p>
 <ul>
 <li><code>S1</code> = Einschalttaster</li>
@@ -555,102 +561,112 @@ Abbildung&nbsp;13.1: Zyklusablauf einer SPS: Die drei Schritte werden in fester 
 <li>Wenn <code>S2</code> gedrückt wird: <code>Q</code> ausschalten</li>
 <li><code>Q</code> bleibt nach Loslassen von <code>S1</code> eingeschaltet</li>
 </ul>
-<section id="kontaktplan-kop" class="level4" data-number="13.4.2.1">
-<h4 data-number="13.4.2.1" class="anchored" data-anchor-id="kontaktplan-kop"><span class="header-section-number">13.4.2.1</span> Kontaktplan (KOP)</h4>
-<pre class="text"><code>       S1          Q
---+-----| |----------------+----------------( )
-  |                        |
-  |        Q               |
-  +--------| |-------------+
-                   |
-       S2          |
---+-----| |----------------+
-  |     (geöffnet bei betätigtem S2)
-  |</code></pre>
-<p>Der Strompfad ist eingeschaltet, wenn <code>S1</code> gedrückt wird oder <code>Q</code> bereits eingeschaltet ist. Gleichzeitig muss <code>S2</code> nicht betätigt sein.</p>
-</section>
-<section id="funktionsbausteinsprache-fup" class="level4" data-number="13.4.2.2">
-<h4 data-number="13.4.2.2" class="anchored" data-anchor-id="funktionsbausteinsprache-fup"><span class="header-section-number">13.4.2.2</span> Funktionsbausteinsprache (FUP)</h4>
-<pre class="text"><code>S1 ──┐
-     ├─ OR ──┐
-Q ───┘       ├─ AND ── Q
-             │
-S2 ─ NOT ────┘</code></pre>
-<p>Die Rückführung von <code>Q</code> auf den Eingang des ODER-Bausteins bildet die Selbsthaltung.</p>
-</section>
-<section id="ablaufsprache-as" class="level4" data-number="13.4.2.3">
-<h4 data-number="13.4.2.3" class="anchored" data-anchor-id="ablaufsprache-as"><span class="header-section-number">13.4.2.3</span> Ablaufsprache (AS)</h4>
-<p>Die Ablaufsprache bildet Zustände und die dazugehörigen Aktionen ab:</p>
-<pre class="text"><code>Schritt 0: Motor aus
-    Übergang: S1 = 1
-    Aktion: Schritt 1 aktivieren
-
-Schritt 1: Motor ein
-    Aktion: Q = 1
-    Übergang: S2 = 1
-    Aktion: Schritt 0 aktivieren</code></pre>
-</section>
-<section id="anweisungsliste-awl" class="level4" data-number="13.4.2.4">
-<h4 data-number="13.4.2.4" class="anchored" data-anchor-id="anweisungsliste-awl"><span class="header-section-number">13.4.2.4</span> Anweisungsliste (AWL)</h4>
-<pre class="text"><code>LD    S1
-OR    Q
-LD    S2
-NOT
-AND
-ST    Q</code></pre>
+<section id="kontaktplan-kop" class="level4" data-number="13.3.2.1">
+<h4 data-number="13.3.2.1" class="anchored" data-anchor-id="kontaktplan-kop"><span class="header-section-number">13.3.2.1</span> Kontaktplan (KOP)</h4>
+<pre class="text"><code>      S1          S2              Q
+--+---| |---+---|/|-------------( )--
+  |         |
+  +---| |---+
+       Q</code></pre>
 <ul>
-<li><code>LD</code>: Eingang laden</li>
-<li><code>OR</code>: logisches ODER</li>
-<li><code>AND</code>: logisches UND</li>
-<li><code>NOT</code>: logisches NICHT</li>
-<li><code>ST</code>: Ergebnis speichern</li>
+<li><code>| |</code> <strong>Schließer:</strong> leitet, solange das Signal 1 ist.</li>
+<li><code>|/|</code> <strong>Öffner:</strong> leitet, solange das Signal 0 ist. <code>S2</code> steht daher als Öffner im Programm, obwohl der Taster als Schließer verdrahtet ist.</li>
+<li><code>( )</code> <strong>Spule:</strong> schreibt das Ergebnis des Strompfads in <code>Q</code>.</li>
 </ul>
+<p>Der Schließer von <code>S1</code> und der Schließer von <code>Q</code> liegen parallel; der Strompfad ist geschlossen, wenn <code>S1</code> gedrückt ist oder <code>Q</code> bereits eingeschaltet war. In Reihe dazu liegt der Öffner von <code>S2</code>, der den Pfad unterbricht, sobald <code>S2</code> betätigt wird. <code>Q</code> wird in jedem Zyklus neu berechnet — die Selbsthaltung entsteht, weil der Wert von <code>Q</code> im nächsten Zyklus wieder als Eingang zur Verfügung steht.</p>
 </section>
-<section id="strukturierter-text-st" class="level4" data-number="13.4.2.5">
-<h4 data-number="13.4.2.5" class="anchored" data-anchor-id="strukturierter-text-st"><span class="header-section-number">13.4.2.5</span> Strukturierter Text (ST)</h4>
+<section id="sec-sps-fup" class="level4" data-number="13.3.2.2">
+<h4 data-number="13.3.2.2" class="anchored" data-anchor-id="sec-sps-fup"><span class="header-section-number">13.3.2.2</span> Funktionsbausteinsprache (FBS, bei Siemens FUP)</h4>
+<pre class="text"><code>S1 ──┐
+     ├─[ OR ]──┐
+Q ───┘         │
+               ├─[ AND ]──( ) Q
+S2 ──[ NOT ]───┘</code></pre>
+<p>Der ODER-Baustein verknüpft <code>S1</code> mit <code>Q</code>, der UND-Baustein dieses Ergebnis mit dem negierten <code>S2</code>. Am Eingang wird der aktuelle Wert der Variablen <code>Q</code> gelesen, also das Ergebnis des vorherigen Zyklus; eine Sprungmarke ist dafür nicht erforderlich. Ein als Linie zurückgeführter Ausgang wäre dagegen ein Zyklus innerhalb eines Netzwerks und ist in den gängigen Editoren nicht zulässig. KOP und FUP sind ineinander überführbar; sie beschreiben dieselbe Verschaltung.</p>
+</section>
+<section id="ablaufsprache-as" class="level4" data-number="13.3.2.3">
+<h4 data-number="13.3.2.3" class="anchored" data-anchor-id="ablaufsprache-as"><span class="header-section-number">13.3.2.3</span> Ablaufsprache (AS)</h4>
+<p>Die Ablaufsprache bildet Schritte, ihre Aktionen und die Übergänge dazwischen ab:</p>
+<pre class="text"><code>Schritt 0 (Initialschritt)
+    Aktion:    Q := 0
+    Übergang:  S1 = 1  →  Schritt 1
+
+Schritt 1
+    Aktion:    Q := 1
+    Übergang:  S2 = 1  →  Schritt 0</code></pre>
+<p>Ein Schritt ist ein Zustand, in dem nur die dort hinterlegten Aktionen ausgeführt werden. Solange der Schritt aktiv ist, wird der Übergang darunter geprüft; ist seine Bedingung erfüllt, endet der Schritt und der nächste wird aktiv. Die Aktionen sind hier nicht gespeichert (Qualifier N): Sie gelten nur, solange der Schritt aktiv ist, und werden nicht über den Schritt hinaus festgehalten. Der Ablauf hat damit zwei stabile Zustände und benötigt keine Rückführung wie die Verknüpfungssteuerung.</p>
+</section>
+<section id="anweisungsliste-awl" class="level4" data-number="13.3.2.4">
+<h4 data-number="13.3.2.4" class="anchored" data-anchor-id="anweisungsliste-awl"><span class="header-section-number">13.3.2.4</span> Anweisungsliste (AWL)</h4>
+<pre class="text"><code>LD    S1        (* S1 laden *)
+OR    Q         (* gespeichertes Q ODER-verknüpfen *)
+ANDN  S2        (* negiertes S2 UND-verknüpfen *)
+ST    Q         (* Ergebnis in Q speichern *)</code></pre>
+<p>Die Anweisungen werden von oben nach unten abgearbeitet, sodass sich <code>(S1 OR Q) AND NOT S2</code> ergibt.</p>
+<ul>
+<li><code>LD</code> (<em>load</em>): Operand laden und die Verknüpfung beginnen.</li>
+<li><code>OR</code>: ODER-Verknüpfung mit dem bisherigen Ergebnis.</li>
+<li><code>ANDN</code>: UND-Verknüpfung mit dem <strong>negierten</strong> Operanden. Ein operandloses <code>AND</code> gibt es in IL nicht, und <code>NOT</code> wirkt in IL nur auf einen geklammerten Teilausdruck, nicht auf einen einzelnen Operanden.</li>
+<li><code>ST</code> (<em>store</em>): Ergebnis in <code>Q</code> speichern.</li>
+</ul>
+<p>In der Siemens-Schreibweise heißen dieselben Anweisungen <code>A</code>, <code>O</code>, <code>AN</code> und <code>=</code>:</p>
+<pre class="text"><code>      A     S1
+      O     Q
+      AN    S2
+      =     Q</code></pre>
+</section>
+<section id="strukturierter-text-st" class="level4" data-number="13.3.2.5">
+<h4 data-number="13.3.2.5" class="anchored" data-anchor-id="strukturierter-text-st"><span class="header-section-number">13.3.2.5</span> Strukturierter Text (ST)</h4>
+<pre class="iecst"><code>Q := (S1 OR Q) AND NOT S2;</code></pre>
+<p>Diese Zuweisung entspricht unmittelbar der booleschen Gleichung. Dieselbe Wirkung hat eine bedingte Anweisung:</p>
 <pre class="iecst"><code>IF S2 THEN
     Q := FALSE;
 ELSIF S1 THEN
     Q := TRUE;
 END_IF;</code></pre>
-<p><code>S2</code> hat Vorrang vor <code>S1</code>: Bei gleichzeitig betätigten Tasten wird der Motor ausgeschaltet.</p>
-<p>Als einfachere Form entspricht die ST-Anweisung genau der Booleschen Gleichung:</p>
-<pre class="iecst"><code>Q := (S1 OR Q) AND NOT S2;</code></pre>
-</section>
-</section>
-</section>
-<div id="tip-sps-sprachen">
-<section id="gleiche-aufgabe-verschiedene-darstellung" class="level2" data-number="13.5">
-<h2 data-number="13.5" class="anchored" data-anchor-id="gleiche-aufgabe-verschiedene-darstellung"><span class="header-section-number">13.5</span> Gleiche Aufgabe, verschiedene Darstellung</h2>
+<p>Bleibt <code>S2</code> unbetätigt und ist auch <code>S1</code> nicht gedrückt, wird <code>Q</code> nicht beschrieben und behält deshalb seinen Wert. Weil <code>S2</code> zuerst geprüft wird, hat es Vorrang: Bei gleichzeitig betätigten Tasten wird der Motor ausgeschaltet.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Gleiche Aufgabe, verschiedene Darstellung
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p>Alle Beispiele beschreiben dieselbe Selbsthaltung:</p>
 <pre class="text"><code>Einschalten durch S1 ODER gespeichertes Q
 UND gleichzeitig S2 nicht betätigt</code></pre>
-</section>
 </div>
-<section id="sec-sps-peripherie" class="level2" data-number="13.6">
-<h2 data-number="13.6" class="anchored" data-anchor-id="sec-sps-peripherie"><span class="header-section-number">13.6</span> Peripherie — Ein- und Ausgänge</h2>
+</div>
+</section>
+</section>
+</section>
+<section id="sec-sps-peripherie" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-sps-peripherie"><span class="header-section-number">13.4</span> Peripherie — Ein- und Ausgänge</h2>
 <div id="fig-s7-1500" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-s7-1500-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/S7-1500.jpg" class="img-fluid figure-img" width="420">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s7-1500-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (Oleg Yunakov, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:SIMATIC_S7-150.jpg">Wikimedia Commons</a>)
+Abbildung&nbsp;13.2: Siemens SIMATIC S7-1500: CPU mit Display und Funktionstasten, rechts ein gestecktes Digital-E/A-Modul mit Status-LEDs (Oleg Yunakov, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:SIMATIC_S7-150.jpg">Wikimedia Commons</a>)
 </figcaption>
 </figure>
 </div>
 <ul>
 <li><strong>Digitale Eingänge (DI):</strong> Sie erfassen beispielsweise Taster, Schalter und Näherungsschalter. Häufig werden Signale mit 24 V Gleichspannung verwendet. Die Eingangsschaltung passt sie an die interne Elektronik an und trennt sie elektrisch, meist durch Optokoppler.</li>
-<li><strong>Digitale Ausgänge (DO):</strong> <strong>Relaisausgänge</strong> stellen einen potenzialfreien Schaltkontakt bereit. <strong>Transistorausgänge</strong> schalten schneller und eignen sich für hohe Schalthäufigkeiten. Damit werden beispielsweise Magnetventile, Motorstarter oder Meldeleuchten angesteuert.</li>
-<li><strong>Analoge Eingänge (AI) und Ausgänge (AO):</strong> Sie verarbeiten kontinuierliche elektrische Signale, beispielsweise 0 bis 10 V oder 4 bis 20 mA. Die SPS verwendet dazu Analog-Digital- und Digital-Analog-Wandler.</li>
+<li><strong>Digitale Ausgänge (DO):</strong> <strong>Relaisausgänge</strong> stellen einen potenzialfreien Schaltkontakt bereit, sind aber in Schalthäufigkeit und Kontaktlebensdauer begrenzt. <strong>Transistorausgänge</strong> schalten schneller und gegen die Versorgungsspannung, sind also nicht potenzialfrei; sie sind strombegrenzt und benötigen für induktive Lasten wie Magnetventile eine Freilaufbeschaltung. Angesteuert werden damit beispielsweise Motorstarter, Ventile oder Meldeleuchten.</li>
+<li><strong>Analoge Eingänge (AI) und Ausgänge (AO):</strong> Sie verarbeiten kontinuierliche elektrische Signale, beispielsweise 0 V bis 10 V oder 4 mA bis 20 mA. Die SPS verwendet dazu Analog-Digital- und Digital-Analog-Wandler.</li>
 </ul>
 </section>
-<section id="sec-sps-auswahl" class="level2" data-number="13.7">
-<h2 data-number="13.7" class="anchored" data-anchor-id="sec-sps-auswahl"><span class="header-section-number">13.7</span> SPS richtig auswählen</h2>
+<section id="sec-sps-auswahl" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-sps-auswahl"><span class="header-section-number">13.5</span> SPS richtig auswählen</h2>
 <p>Die Auswahl beginnt nicht bei einem Fabrikat, sondern bei der Maschine und ihren Anforderungen. Dabei werden benötigte Ein- und Ausgänge, Prozesszeit, Umgebung, Sicherheit und Erweiterbarkeit festgelegt.</p>
-<section id="sec-sps-auswahl-beispiel" class="level3" data-number="13.7.1">
-<h3 data-number="13.7.1" class="anchored" data-anchor-id="sec-sps-auswahl-beispiel"><span class="header-section-number">13.7.1</span> Beispiel: einfache Fördermaschine</h3>
-<p>Eine Fördermaschine soll Start- und Stopp-Taster, zwei Lichtschranken, Endschalter und einen Not-Halt erfassen. Sie steuert einen Motorstarter, einen Alarm-Leuchte und ein Magnetventil. Der Förderbetrieb soll bei einem Motorüberlastrelais geprüft werden.</p>
+<section id="sec-sps-auswahl-beispiel" class="level3" data-number="13.5.1">
+<h3 data-number="13.5.1" class="anchored" data-anchor-id="sec-sps-auswahl-beispiel"><span class="header-section-number">13.5.1</span> Beispiel: einfache Fördermaschine</h3>
+<p>Eine Fördermaschine soll Start- und Stopp-Taster, zwei Lichtschranken, zwei Endschalter und die Meldung des Motorüberlastrelais erfassen; dazu kommt die Rückmeldung des Not-Halt-Kreises. Sie steuert einen Motorstarter, ein Magnetventil, eine Alarmleuchte und eine Betriebsleuchte.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 23%">
@@ -669,13 +685,13 @@ Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (O
 <tbody>
 <tr class="odd">
 <td>Digitale Eingänge</td>
-<td>24 V, DC</td>
+<td>24 V DC</td>
 <td style="text-align: right;">8</td>
-<td>Start, Stopp, Not-Halt, zwei Lichtschranken, zwei Endschalter, Überlast</td>
+<td>Start, Stopp, zwei Lichtschranken, zwei Endschalter, Überlast, Rückmeldung Not-Halt</td>
 </tr>
 <tr class="even">
 <td>Digitale Ausgänge</td>
-<td>24 V, DC oder Relais</td>
+<td>Transistor (24 V DC) oder Relais (potenzialfrei)</td>
 <td style="text-align: right;">4</td>
 <td>Motorstarter, Magnetventil, Alarm, Betriebsleuchte</td>
 </tr>
@@ -693,6 +709,7 @@ Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (O
 </tr>
 </tbody>
 </table>
+<p>Der Not-Halt wirkt nicht über die Steuerungs-CPU, sondern über ein Sicherheitsrelais oder eine Sicherheitssteuerung auf den Motorstarter; die SPS liest nur dessen Rückmeldung für Anzeige und Diagnose.</p>
 <p>Für das Beispiel ist daher eine <strong>kompakte SPS</strong> mit mindestens:</p>
 <ul>
 <li>8 digitalen Eingängen und 4 digitalen Ausgängen,</li>
@@ -701,10 +718,10 @@ Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (O
 <li>Handbetrieb oder Diagnoseausgabe,</li>
 <li>ausreichender Reserve für Erweiterungen</li>
 </ul>
-<p>eine sinnvolle Grundauswahl. Eine Reserve von etwa 20 bis 30 Prozent an Ein- und Ausgängen erleichtert spätere Änderungen. Für die konkrete Hardwareauswahl wird außerdem geprüft, ob die SPS die geforderten Lasten der Ausgänge direkt schalten kann oder ob Schutz- und Leistungsschaltungen benötigt werden.</p>
+<p>eine sinnvolle Grundauswahl. Eine Reserve von etwa 20 % bis 30 % an Ein- und Ausgängen erleichtert spätere Änderungen. Für die konkrete Hardwareauswahl wird außerdem geprüft, ob die SPS die geforderten Lasten der Ausgänge direkt schalten kann oder ob Schutz- und Leistungsschaltungen benötigt werden.</p>
 </section>
-<section id="sec-sps-auswahl-kriterien" class="level3" data-number="13.7.2">
-<h3 data-number="13.7.2" class="anchored" data-anchor-id="sec-sps-auswahl-kriterien"><span class="header-section-number">13.7.2</span> Auswahlkriterien</h3>
+<section id="sec-sps-auswahl-kriterien" class="level3" data-number="13.5.2">
+<h3 data-number="13.5.2" class="anchored" data-anchor-id="sec-sps-auswahl-kriterien"><span class="header-section-number">13.5.2</span> Auswahlkriterien</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -715,7 +732,7 @@ Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (O
 <tr class="header">
 <th>Kriterium</th>
 <th>Für die SPS spricht</th>
-<th>Für einen Microcontroller spricht</th>
+<th>Für einen Mikrocontroller spricht</th>
 </tr>
 </thead>
 <tbody>
@@ -756,17 +773,17 @@ Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (O
 </tr>
 </tbody>
 </table>
-<p>Die Kriterien sind keine feste Grenze. Beispielsweise kann ein einzelnes Arduino-, ESP32- oder Raspberry-Pi-Board für eine schnelle Mess- oder Datenerfassungsaufgabe sinnvoll sein. Sobald die Anwendung industrielle Ein-/Ausgänge, lange Betriebszeiten, Diagnose, Standardintegration oder Maschinensicherheit verlangt, wird eine SPS oder eine geeignete Kombination aus SPS und Microcontroller bevorzugt.</p>
+<p>Die Kriterien sind keine feste Grenze. Beispielsweise kann ein einzelnes Arduino-, ESP32- oder Raspberry-Pi-Board für eine schnelle Mess- oder Datenerfassungsaufgabe sinnvoll sein. Sobald die Anwendung industrielle Ein-/Ausgänge, lange Betriebszeiten, Diagnose, Standardintegration oder Maschinensicherheit verlangt, wird eine SPS oder eine geeignete Kombination aus SPS und Mikrocontroller bevorzugt.</p>
 </section>
-<section id="sec-sps-vs-microcontroller" class="level3" data-number="13.7.3">
-<h3 data-number="13.7.3" class="anchored" data-anchor-id="sec-sps-vs-microcontroller"><span class="header-section-number">13.7.3</span> SPS oder Microcontroller?</h3>
-<p>Ein <strong>Microcontroller</strong> ist ein kleiner Rechner auf einem Chip. Er eignet sich besonders, wenn eine einzelne oder klar abgegrenzte Aufgabe direkt am Gerät gelöst werden soll:</p>
+<section id="sec-sps-vs-microcontroller" class="level3" data-number="13.5.3">
+<h3 data-number="13.5.3" class="anchored" data-anchor-id="sec-sps-vs-microcontroller"><span class="header-section-number">13.5.3</span> SPS oder Mikrocontroller?</h3>
+<p>Ein <strong>Mikrocontroller</strong> ist ein kleiner Rechner auf einem Chip. Er eignet sich besonders, wenn eine einzelne oder klar abgegrenzte Aufgabe direkt am Gerät gelöst werden soll:</p>
 <ul>
 <li>ein Sensorwert soll gemessen und gefiltert werden,</li>
-<li>eine kleine Stromversorgung oder ein Display soll angesteuert werden,</li>
-<li>ein Kommunikations- oder Kommunikationsgateway soll Daten weiterreichen,</li>
+<li>ein Display oder eine kleine Leistungsstufe soll angesteuert werden,</li>
+<li>ein Gateway soll Daten zwischen Feldbus und Leitsystem weiterreichen,</li>
 <li>eine Bewegung soll präzise aus mehreren Sensor- und PWM-Signalen berechnet werden,</li>
-<li>ein Gerät wird in hoher Stückzahl produziert und der Kostenwert pro Gerät ist entscheidend.</li>
+<li>ein Gerät wird in hoher Stückzahl produziert und die Kosten pro Gerät sind entscheidend.</li>
 </ul>
 <p>Eine <strong>SPS</strong> eignet sich besonders für Maschinen mit vielen binären und analogen Signalen, Abläufen, Wartungsanforderungen und definierten Industrie-Schnittstellen:</p>
 <ul>
@@ -776,22 +793,28 @@ Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (O
 <li>Fehler werden über Standarddiagnose und HMI angezeigt,</li>
 <li>die Elektronik ist für Schaltstörungen und industrielle Betriebsbedingungen ausgelegt.</li>
 </ul>
-</section>
-</section>
-<div id="tip-sps-selection">
-<section id="auswahlregel" class="level2" data-number="13.8">
-<h2 data-number="13.8" class="anchored" data-anchor-id="auswahlregel"><span class="header-section-number">13.8</span> Auswahlregel</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tipp</span>Auswahlregel
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
 <li>Bei vielen Industrie-Ein-/Ausgängen: <strong>SPS</strong>.</li>
-<li>Bei einem klar abgegrenzten Gerät und wenigen Signalen: <strong>Microcontroller</strong>.</li>
+<li>Bei einem klar abgegrenzten Gerät und wenigen Signalen: <strong>Mikrocontroller</strong>.</li>
 <li>Bei Sondermaschinen oder kleinen Serien ist die SPS oft wirtschaftlicher, weil Entwicklungsaufwand, Wartung und Industrie-Peripherie dominieren.</li>
-<li>Bei großer Stückzahl kann ein Microcontroller trotz höherem Entwicklungsaufwand pro Gerät deutlich günstiger sein.</li>
-<li>Bei einem rechenintensiven Teil in einer großen Anlage: <strong>Microcontroller als fachspezifisches Zusatzgerät</strong>, Anlagensicherheits- und Hauptablauf weiterhin über die SPS.</li>
+<li>Bei großer Stückzahl kann ein Mikrocontroller trotz höherem Entwicklungsaufwand pro Gerät deutlich günstiger sein.</li>
+<li>Bei einem rechenintensiven Teil in einer großen Anlage: <strong>Mikrocontroller als fachspezifisches Zusatzgerät</strong>, Sicherheits- und Hauptablauf weiterhin über die SPS.</li>
 </ul>
-</section>
 </div>
-<section id="sec-sps-auswahl-pruefschritte" class="level3" data-number="13.8.1">
-<h3 data-number="13.8.1" class="anchored" data-anchor-id="sec-sps-auswahl-pruefschritte"><span class="header-section-number">13.8.1</span> Prüfschritte für die Hardwareauswahl</h3>
+</div>
+</section>
+<section id="sec-sps-auswahl-pruefschritte" class="level3" data-number="13.5.4">
+<h3 data-number="13.5.4" class="anchored" data-anchor-id="sec-sps-auswahl-pruefschritte"><span class="header-section-number">13.5.4</span> Prüfschritte für die Hardwareauswahl</h3>
 <ol type="1">
 <li>Alle Ein- und Ausgänge mit Signalart, Spannung, Strom und Sicherheitsfunktion erfassen.</li>
 <li>Zykluszeit und Reaktionszeit aus der Maschinendynamik bestimmen.</li>
@@ -802,17 +825,18 @@ Abbildung&nbsp;13.2: Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (O
 <li>Versorgung, Gehäuse, Temperaturbereich, EMV und Montage berücksichtigen.</li>
 <li>Diagnose, Ersatzteile, Softwarelizenz und Wartungszugang bewerten.</li>
 </ol>
-<p>Für das Förderbeispiel wäre eine kompakte SPS mit einem 24-V-Eingangsmodul, einem Digitalausgangsmodul und einem Not-Aus-Kanal ausreichend, sofern die Risikoanalyse keine eigene Sicherheitssteuerung fordert. Eine normale SPS darf die Sicherheitsfunktion nicht ersetzen.</p>
+<p>Für die Steuerungsaufgaben des Förderbeispiels genügt eine kompakte SPS mit einem 24-V-Eingangsmodul und einem Digitalausgangsmodul. Die Not-Halt-Funktion ist nach der Risikobeurteilung mit Sicherheitsrelais oder Sicherheitssteuerung im geforderten Performance Level auszuführen (ÖVE/ÖNORM EN ISO 13850, EN ISO 13849-1); eine Standard-CPU kann sie nicht allein übernehmen.</p>
 </section>
-<section id="zusammenfassung" class="level2" data-number="13.9">
-<h2 data-number="13.9" class="anchored" data-anchor-id="zusammenfassung"><span class="header-section-number">13.9</span> Zusammenfassung</h2>
+</section>
+<section id="sec-sps-zusammenfassung" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-sps-zusammenfassung"><span class="header-section-number">13.6</span> Zusammenfassung</h2>
 <ul>
 <li>Eine SPS verarbeitet Eingangssignale nach einem Anwenderprogramm und erzeugt daraus Ausgangssignale.</li>
 <li>Im zyklischen Betrieb liest sie die Eingänge, bearbeitet das Programm und schreibt die Ausgänge.</li>
 <li>Wichtige Programmiersprachen nach IEC 61131-3 sind KOP, FUP, AS, AWL und ST.</li>
 <li>Bei der Ansteuerung realer Anlagen sind Signaltypen, Zykluszeit und Fehlerreaktionen des Watchdogs zu berücksichtigen.</li>
 <li>Die SPS-Auswahl folgt der Maschinenaufgabe: Ein-/Ausgänge, Prozesszeit, Umfeld, Kommunikation, Erweiterbarkeit und Sicherheit sind entscheidend.</li>
-<li>Für kleine, klar abgegrenzte oder preisoptimierte Geräte ist ein Microcontroller oft besser geeignet; für robuste Industrieanlagen ist eine SPS meist die zweckmäßige zentrale Steuerung.</li>
+<li>Für kleine, klar abgegrenzte oder preisoptimierte Geräte ist ein Mikrocontroller oft besser geeignet; für robuste Industrieanlagen ist eine SPS meist die zweckmäßige zentrale Steuerung.</li>
 </ul>
 
 
