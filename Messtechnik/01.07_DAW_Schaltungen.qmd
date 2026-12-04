@@ -72,7 +72,7 @@ QBookHelpers.print_values([U_ref_v, k_v, N_v, U_soll_v])
 Das R-2R-Netzwerk verwendet nur die Widerstandswerte $R$ und $2R$. Dadurch
 werden Fertigung und Abgleich bei integrierten DAW einfacher.
 
-![R-2R-Netzwerk mit vier Bit-Eingängen und europäischen Schaltzeichen (eigene Darstellung, CC BY 4.0)](images/R2R_DAW.drawio.svg){#fig-r2r-schaltung width=720px}
+![R-2R-Netzwerk mit $n$ Bit-Eingängen (Lsibilla, [CC BY-SA 2.0 BE](https://creativecommons.org/licenses/by-sa/2.0/be/deed.de), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:R2r-ladder.png))](images/R2r-ladder_CC-BY-SA-2.0-be.png){#fig-r2r-schaltung width=720px}
 
 ```{python}
 #| echo: true
