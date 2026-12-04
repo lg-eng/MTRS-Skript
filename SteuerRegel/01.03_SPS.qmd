@@ -8,7 +8,7 @@ und gibt Steuersignale über Ausgabemodule an Aktoren aus. Gegenüber einer fest
 verdrahteten Relaissteuerung lässt sich die Logik durch eine Programmänderung
 anpassen; die Verdrahtung bleibt bestehen.
 
-::: {#tip-sps}
+::: {.callout-tip}
 ## Merke
 
 Eine SPS ist ein für die industrielle Umgebung ausgelegter Spezialrechner. In
@@ -19,9 +19,8 @@ ihrem typischen zyklischen Betrieb gilt:
 ## Steuerungstechnische Grundlagen {#sec-sps-grundlagen}
 
 Eine Steuerung bildet Eingangssignale nach einer festgelegten Vorschrift auf
-Ausgangssignale ab. Im Unterschied zur Regelung wird der tatsächliche
-Anlagenausgang nicht zur laufenden Korrektur der Ausgangssignale zurückgeführt.
-Der Wirkungsablauf ist somit offen.
+Ausgangssignale ab. Im Unterschied zur Regelung wird die Ausgangsgröße nicht
+zur laufenden Korrektur zurückgeführt; der Wirkungsablauf ist offen.
 
 Grundbegriffe:
 
@@ -37,8 +36,8 @@ Grundbegriffe:
   unter anderem **NAND**, **NOR**, **Exklusiv-ODER (XOR)** und
   Speicherfunktionen wie das RS-Flipflop bilden.
 - **Normung:** Die Programmiersprachen von SPS sind in **IEC 61131-3**
-  (ÖNORM EN 61131-3) festgelegt; ihre wichtigsten Eigenschaften sind in
-  @sec-sps-ie beschrieben.
+  (in Österreich als ÖVE/ÖNORM EN IEC 61131-3) festgelegt; ihre wichtigsten
+  Eigenschaften sind in @sec-sps-ie beschrieben.
 
 ## Zyklusaufbau {#sec-sps-zyklus}
 
@@ -93,32 +92,38 @@ plt.show()
 
 Konsequenzen:
 
-- Änderungen der Eingänge werden im regulären zyklischen Programm erst im
-  nächsten Zyklus berücksichtigt. Eine zu kurze Eingangsänderung kann daher
-  unbemerkt bleiben.
-- Die Zykluszeit hängt von Programmumfang und Hardware ab. Sie bewegt sich je
-  nach Anwendung von Bruchteilen einer Millisekunde bis deutlich darüber und
-  muss zur Dynamik der Anlage passen.
+- Änderungen der Eingänge, die erst nach dem Einlesen eintreten, wirken im
+  nächsten Zyklus. Ein Signal, das kürzer als die Zykluszeit ansteht, kann
+  deshalb unbemerkt bleiben.
+- Die längste Reaktionszeit vom Eingangssignal bis zur Ausgabe ist etwa doppelt
+  so lang wie die Zykluszeit, zuzüglich der Verzögerungen von Eingangs- und
+  Ausgangsbaugruppe.
+- Die Zykluszeit hängt von Programmumfang und Hardware ab. Sie liegt je nach
+  Anwendung unter einer Millisekunde bis zu einigen Millisekunden und muss zur
+  Dynamik der Anlage passen.
+- Das Prozessabbild ist je Zyklus in sich konsistent. Ein direkter Zugriff auf
+  die Peripherie umgeht es und ist deshalb langsamer und inkonsistenzanfällig.
 - **Watchdog:** Überschreitet die Programmbearbeitung eine festgelegte Zeit,
   beispielsweise wegen einer Endlosschleife, erkennt der Watchdog einen
   Fehler. Die SPS löst dann die dafür konfigurierte Fehlerreaktion aus.
 
 ## Programmiersprachen (IEC 61131-3) {#sec-sps-ie}
 
-Die folgenden SPS-Programmiersprachen sind in **IEC 61131-3** genormt:
+Die folgenden SPS-Programmiersprachen sind in **IEC 61131-3** genormt; die
+Anweisungsliste gehört nur in den Ausgaben bis 2013 dazu:
 
 | Sprache | Typ | Kennzeichen |
 |---|---|---|
 | **KOP** (Kontaktplan, engl. LD) | grafisch | Darstellung ähnlich einem Stromlaufplan; geeignet für Verknüpfungslogik |
-| **FUP** (Funktionsbausteinsprache, engl. FBD) | grafisch | Verknüpfung von Funktionsblöcken durch Signallinien |
+| **FBS** (Funktionsbausteinsprache, engl. FBD; bei Siemens **FUP**) | grafisch | Verknüpfung von Funktionsblöcken durch Signallinien |
 | **AS** (Ablaufsprache, engl. SFC) | grafisch | Darstellung von Schritten, Übergängen und Aktionen |
-| **AWL** (Anweisungsliste, engl. IL) | textuell | Folge maschinennaher Befehle; in neueren Anwendungen zunehmend durch ST ersetzt |
-| **ST** (strukturierter Text, engl. ST) | textuell | Hochsprachenähnliche Syntax mit `IF`, `WHILE` und `FOR`; geeignet für Berechnungen |
+| **AWL** (Anweisungsliste, engl. IL) | textuell | Folge maschinennaher Befehle; in der Ausgabe 2013 nur noch aus Kompatibilitätsgründen enthalten, seit der Ausgabe 2025 nicht mehr Teil der Norm; in bestehenden Anlagen weiterhin verbreitet |
+| **ST** (Strukturierter Text) | textuell | Hochsprachenähnliche Syntax mit `IF`, `WHILE` und `FOR`; geeignet für Berechnungen |
 
 - Übliche Praxis: **KOP/FUP** für Verknüpfungslogik, **AS** für Ablaufsteuerung,
   **ST** für algorithmische Anteile.
 
-### Beispiel: Selbsthaltung
+### Beispiel: Selbsthaltung {#sec-sps-selbsthaltung}
 
 Eine typische Programmieraufgabe ist die Selbsthaltung: Der Ausgang `Q` soll
 nach kurzem Betätigen der Einschalttaste `S1` eingeschaltet bleiben, bis die
@@ -137,7 +142,7 @@ Q = (S1 OR Q) AND NOT S2
 Das `Q` auf der rechten Seite steht dabei für den im vorherigen
 Bearbeitungsschritt gespeicherten Wert.
 
-### Dasselbe Beispiel in verschiedenen SPS-Sprachen
+### Dasselbe Beispiel in verschiedenen SPS-Sprachen {#sec-sps-selbsthaltung-sprachen}
 
 Für alle folgenden Darstellungen gilt dieselbe Aufgabe:
 
@@ -151,67 +156,100 @@ Für alle folgenden Darstellungen gilt dieselbe Aufgabe:
 #### Kontaktplan (KOP)
 
 ```text
-       S1          Q
---+-----| |----------------+----------------( )
-  |                        |
-  |        Q               |
-  +--------| |-------------+
-                   |
-       S2          |
---+-----| |----------------+
-  |     (geöffnet bei betätigtem S2)
-  |
+      S1          S2              Q
+--+---| |---+---|/|-------------( )--
+  |         |
+  +---| |---+
+       Q
 ```
 
-Der Strompfad ist eingeschaltet, wenn `S1` gedrückt wird oder `Q` bereits
-eingeschaltet ist. Gleichzeitig muss `S2` nicht betätigt sein.
+- `| |` **Schließer:** leitet, solange das Signal 1 ist.
+- `|/|` **Öffner:** leitet, solange das Signal 0 ist. `S2` steht daher als
+  Öffner im Programm, obwohl der Taster als Schließer verdrahtet ist.
+- `( )` **Spule:** schreibt das Ergebnis des Strompfads in `Q`.
 
-#### Funktionsbausteinsprache (FUP)
+Der Schließer von `S1` und der Schließer von `Q` liegen parallel; der Strompfad
+ist geschlossen, wenn `S1` gedrückt ist oder `Q` bereits eingeschaltet war. In
+Reihe dazu liegt der Öffner von `S2`, der den Pfad unterbricht, sobald `S2`
+betätigt wird. `Q` wird in jedem Zyklus neu berechnet — die Selbsthaltung
+entsteht, weil der Wert von `Q` im nächsten Zyklus wieder als Eingang zur
+Verfügung steht.
+
+#### Funktionsbausteinsprache (FBS, bei Siemens FUP) {#sec-sps-fup}
 
 ```text
 S1 ──┐
-     ├─ OR ──┐
-Q ───┘       ├─ AND ── Q
-             │
-S2 ─ NOT ────┘
+     ├─[ OR ]──┐
+Q ───┘         │
+               ├─[ AND ]──( ) Q
+S2 ──[ NOT ]───┘
 ```
 
-Die Rückführung von `Q` auf den Eingang des ODER-Bausteins bildet die
-Selbsthaltung.
+Der ODER-Baustein verknüpft `S1` mit `Q`, der UND-Baustein dieses Ergebnis mit
+dem negierten `S2`. Am Eingang wird der aktuelle Wert der Variablen `Q` gelesen,
+also das Ergebnis des vorherigen Zyklus; eine Sprungmarke ist dafür nicht
+erforderlich. Ein als Linie zurückgeführter Ausgang wäre dagegen ein Zyklus
+innerhalb eines Netzwerks und ist in den gängigen Editoren nicht zulässig.
+KOP und FUP sind ineinander überführbar; sie beschreiben dieselbe Verschaltung.
 
 #### Ablaufsprache (AS)
 
-Die Ablaufsprache bildet Zustände und die dazugehörigen Aktionen ab:
+Die Ablaufsprache bildet Schritte, ihre Aktionen und die Übergänge dazwischen ab:
 
 ```text
-Schritt 0: Motor aus
-    Übergang: S1 = 1
-    Aktion: Schritt 1 aktivieren
+Schritt 0 (Initialschritt)
+    Aktion:    Q := 0
+    Übergang:  S1 = 1  →  Schritt 1
 
-Schritt 1: Motor ein
-    Aktion: Q = 1
-    Übergang: S2 = 1
-    Aktion: Schritt 0 aktivieren
+Schritt 1
+    Aktion:    Q := 1
+    Übergang:  S2 = 1  →  Schritt 0
 ```
+
+Ein Schritt ist ein Zustand, in dem nur die dort hinterlegten Aktionen
+ausgeführt werden. Solange der Schritt aktiv ist, wird der Übergang darunter
+geprüft; ist seine Bedingung erfüllt, endet der Schritt und der nächste wird
+aktiv. Die Aktionen sind hier nicht gespeichert (Qualifier N): Sie gelten nur,
+solange der Schritt aktiv ist, und werden nicht über den Schritt hinaus
+festgehalten. Der Ablauf hat damit zwei stabile Zustände und benötigt keine
+Rückführung wie die Verknüpfungssteuerung.
 
 #### Anweisungsliste (AWL)
 
 ```text
-LD    S1
-OR    Q
-LD    S2
-NOT
-AND
-ST    Q
+LD    S1        (* S1 laden *)
+OR    Q         (* gespeichertes Q ODER-verknüpfen *)
+ANDN  S2        (* negiertes S2 UND-verknüpfen *)
+ST    Q         (* Ergebnis in Q speichern *)
 ```
 
-- `LD`: Eingang laden
-- `OR`: logisches ODER
-- `AND`: logisches UND
-- `NOT`: logisches NICHT
-- `ST`: Ergebnis speichern
+Die Anweisungen werden von oben nach unten abgearbeitet, sodass sich
+`(S1 OR Q) AND NOT S2` ergibt.
+
+- `LD` (*load*): Operand laden und die Verknüpfung beginnen.
+- `OR`: ODER-Verknüpfung mit dem bisherigen Ergebnis.
+- `ANDN`: UND-Verknüpfung mit dem **negierten** Operanden. Ein operandloses
+  `AND` gibt es in IL nicht, und `NOT` wirkt in IL nur auf einen geklammerten
+  Teilausdruck, nicht auf einen einzelnen Operanden.
+- `ST` (*store*): Ergebnis in `Q` speichern.
+
+In der Siemens-Schreibweise heißen dieselben Anweisungen `A`, `O`, `AN` und `=`:
+
+```text
+      A     S1
+      O     Q
+      AN    S2
+      =     Q
+```
 
 #### Strukturierter Text (ST)
+
+```iecst
+Q := (S1 OR Q) AND NOT S2;
+```
+
+Diese Zuweisung entspricht unmittelbar der booleschen Gleichung. Dieselbe
+Wirkung hat eine bedingte Anweisung:
 
 ```iecst
 IF S2 THEN
@@ -221,17 +259,11 @@ ELSIF S1 THEN
 END_IF;
 ```
 
-`S2` hat Vorrang vor `S1`: Bei gleichzeitig betätigten Tasten wird der Motor
-ausgeschaltet.
+Bleibt `S2` unbetätigt und ist auch `S1` nicht gedrückt, wird `Q` nicht
+beschrieben und behält deshalb seinen Wert. Weil `S2` zuerst geprüft wird, hat es
+Vorrang: Bei gleichzeitig betätigten Tasten wird der Motor ausgeschaltet.
 
-Als einfachere Form entspricht die ST-Anweisung genau der Booleschen
-Gleichung:
-
-```iecst
-Q := (S1 OR Q) AND NOT S2;
-```
-
-::: {#tip-sps-sprachen}
+::: {.callout-note}
 ## Gleiche Aufgabe, verschiedene Darstellung
 
 Alle Beispiele beschreiben dieselbe Selbsthaltung:
@@ -244,18 +276,21 @@ UND gleichzeitig S2 nicht betätigt
 
 ## Peripherie — Ein- und Ausgänge {#sec-sps-peripherie}
 
-![Siemens S7-1500: Modul mit Klemmenleiste und Status-LEDs (Oleg Yunakov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SIMATIC_S7-150.jpg))](images/S7-1500.jpg){#fig-s7-1500 width=420px}
+![Siemens SIMATIC S7-1500: CPU mit Display und Funktionstasten, rechts ein gestecktes Digital-E/A-Modul mit Status-LEDs (Oleg Yunakov, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SIMATIC_S7-150.jpg))](images/S7-1500.jpg){#fig-s7-1500 width=420px}
 
 - **Digitale Eingänge (DI):** Sie erfassen beispielsweise Taster, Schalter und
   Näherungsschalter. Häufig werden Signale mit 24 V Gleichspannung verwendet.
   Die Eingangsschaltung passt sie an die interne Elektronik an und trennt sie
   elektrisch, meist durch Optokoppler.
 - **Digitale Ausgänge (DO):** **Relaisausgänge** stellen einen potenzialfreien
-  Schaltkontakt bereit. **Transistorausgänge** schalten schneller und eignen
-  sich für hohe Schalthäufigkeiten. Damit werden beispielsweise Magnetventile,
-  Motorstarter oder Meldeleuchten angesteuert.
+  Schaltkontakt bereit, sind aber in Schalthäufigkeit und Kontaktlebensdauer
+  begrenzt. **Transistorausgänge** schalten schneller und gegen die
+  Versorgungsspannung, sind also nicht potenzialfrei; sie sind strombegrenzt
+  und benötigen für induktive Lasten wie Magnetventile eine
+  Freilaufbeschaltung. Angesteuert werden damit beispielsweise Motorstarter,
+  Ventile oder Meldeleuchten.
 - **Analoge Eingänge (AI) und Ausgänge (AO):** Sie verarbeiten kontinuierliche
-  elektrische Signale, beispielsweise 0 bis 10 V oder 4 bis 20 mA. Die SPS
+  elektrische Signale, beispielsweise 0 V bis 10 V oder 4 mA bis 20 mA. Die SPS
   verwendet dazu Analog-Digital- und Digital-Analog-Wandler.
 
 ## SPS richtig auswählen {#sec-sps-auswahl}
@@ -266,17 +301,21 @@ Umgebung, Sicherheit und Erweiterbarkeit festgelegt.
 
 ### Beispiel: einfache Fördermaschine {#sec-sps-auswahl-beispiel}
 
-Eine Fördermaschine soll Start- und Stopp-Taster, zwei Lichtschranken,
-Endschalter und einen Not-Halt erfassen. Sie steuert einen Motorstarter,
-einen Alarm-Leuchte und ein Magnetventil. Der Förderbetrieb soll bei einem
-Motorüberlastrelais geprüft werden.
+Eine Fördermaschine soll Start- und Stopp-Taster, zwei Lichtschranken, zwei
+Endschalter und die Meldung des Motorüberlastrelais erfassen; dazu kommt die
+Rückmeldung des Not-Halt-Kreises. Sie steuert einen Motorstarter, ein
+Magnetventil, eine Alarmleuchte und eine Betriebsleuchte.
 
 | Signal | Typ | Anzahl | Beispiel |
 |---|---|---:|---|
-| Digitale Eingänge | 24 V, DC | 8 | Start, Stopp, Not-Halt, zwei Lichtschranken, zwei Endschalter, Überlast |
-| Digitale Ausgänge | 24 V, DC oder Relais | 4 | Motorstarter, Magnetventil, Alarm, Betriebsleuchte |
+| Digitale Eingänge | 24 V DC | 8 | Start, Stopp, zwei Lichtschranken, zwei Endschalter, Überlast, Rückmeldung Not-Halt |
+| Digitale Ausgänge | Transistor (24 V DC) oder Relais (potenzialfrei) | 4 | Motorstarter, Magnetventil, Alarm, Betriebsleuchte |
 | Analoge Ein- oder Ausgänge | — | 0 | In dieser einfachen Maschine nicht erforderlich |
 | Kommunikation | optional | 1 Schnittstelle | Meldungen an eine Bedientafel oder Überwachung |
+
+Der Not-Halt wirkt nicht über die Steuerungs-CPU, sondern über ein
+Sicherheitsrelais oder eine Sicherheitssteuerung auf den Motorstarter; die SPS
+liest nur dessen Rückmeldung für Anzeige und Diagnose.
 
 Für das Beispiel ist daher eine **kompakte SPS** mit mindestens:
 
@@ -286,7 +325,7 @@ Für das Beispiel ist daher eine **kompakte SPS** mit mindestens:
 - Handbetrieb oder Diagnoseausgabe,
 - ausreichender Reserve für Erweiterungen
 
-eine sinnvolle Grundauswahl. Eine Reserve von etwa 20 bis 30 Prozent an
+eine sinnvolle Grundauswahl. Eine Reserve von etwa 20 % bis 30 % an
 Ein- und Ausgängen erleichtert spätere Änderungen. Für die konkrete
 Hardwareauswahl wird außerdem geprüft, ob die SPS die geforderten Lasten der
 Ausgänge direkt schalten kann oder ob Schutz- und Leistungsschaltungen
@@ -294,7 +333,7 @@ benötigt werden.
 
 ### Auswahlkriterien {#sec-sps-auswahl-kriterien}
 
-| Kriterium | Für die SPS spricht | Für einen Microcontroller spricht |
+| Kriterium | Für die SPS spricht | Für einen Mikrocontroller spricht |
 |---|---|---|
 | Prozess | Viele Ein-/Ausgänge, Ablaufsteuerung, unterschiedliche Sensoren und Aktoren | Wenige Signale, definierte Einzel- oder Embedded-Funktion |
 | Industrieumgebung | 24-V-Signale, Schaltstörungen, Staub, hohe Temperatur, elektromagnetische Verträglichkeit | Kontrollierte Umgebung oder direkt integrierte Plattform |
@@ -309,20 +348,20 @@ Arduino-, ESP32- oder Raspberry-Pi-Board für eine schnelle Mess- oder
 Datenerfassungsaufgabe sinnvoll sein. Sobald die Anwendung industrielle
 Ein-/Ausgänge, lange Betriebszeiten, Diagnose, Standardintegration oder
 Maschinensicherheit verlangt, wird eine SPS oder eine geeignete Kombination
-aus SPS und Microcontroller bevorzugt.
+aus SPS und Mikrocontroller bevorzugt.
 
-### SPS oder Microcontroller? {#sec-sps-vs-microcontroller}
+### SPS oder Mikrocontroller? {#sec-sps-vs-microcontroller}
 
-Ein **Microcontroller** ist ein kleiner Rechner auf einem Chip. Er eignet sich
+Ein **Mikrocontroller** ist ein kleiner Rechner auf einem Chip. Er eignet sich
 besonders, wenn eine einzelne oder klar abgegrenzte Aufgabe direkt am Gerät
 gelöst werden soll:
 
 - ein Sensorwert soll gemessen und gefiltert werden,
-- eine kleine Stromversorgung oder ein Display soll angesteuert werden,
-- ein Kommunikations- oder Kommunikationsgateway soll Daten weiterreichen,
+- ein Display oder eine kleine Leistungsstufe soll angesteuert werden,
+- ein Gateway soll Daten zwischen Feldbus und Leitsystem weiterreichen,
 - eine Bewegung soll präzise aus mehreren Sensor- und PWM-Signalen berechnet
   werden,
-- ein Gerät wird in hoher Stückzahl produziert und der Kostenwert pro Gerät ist
+- ein Gerät wird in hoher Stückzahl produziert und die Kosten pro Gerät sind
   entscheidend.
 
 Eine **SPS** eignet sich besonders für Maschinen mit vielen binären und analogen
@@ -335,17 +374,17 @@ Signalen, Abläufen, Wartungsanforderungen und definierten Industrie-Schnittstel
 - die Elektronik ist für Schaltstörungen und industrielle Betriebsbedingungen
   ausgelegt.
 
-::: {#tip-sps-selection}
+::: {.callout-tip}
 ## Auswahlregel
 
 - Bei vielen Industrie-Ein-/Ausgängen: **SPS**.
-- Bei einem klar abgegrenzten Gerät und wenigen Signalen: **Microcontroller**.
+- Bei einem klar abgegrenzten Gerät und wenigen Signalen: **Mikrocontroller**.
 - Bei Sondermaschinen oder kleinen Serien ist die SPS oft wirtschaftlicher,
   weil Entwicklungsaufwand, Wartung und Industrie-Peripherie dominieren.
-- Bei großer Stückzahl kann ein Microcontroller trotz höherem
+- Bei großer Stückzahl kann ein Mikrocontroller trotz höherem
   Entwicklungsaufwand pro Gerät deutlich günstiger sein.
-- Bei einem rechenintensiven Teil in einer großen Anlage: **Microcontroller als
-  fachspezifisches Zusatzgerät**, Anlagensicherheits- und Hauptablauf weiterhin
+- Bei einem rechenintensiven Teil in einer großen Anlage: **Mikrocontroller als
+  fachspezifisches Zusatzgerät**, Sicherheits- und Hauptablauf weiterhin
   über die SPS.
 :::
 
@@ -361,12 +400,13 @@ Signalen, Abläufen, Wartungsanforderungen und definierten Industrie-Schnittstel
 7. Versorgung, Gehäuse, Temperaturbereich, EMV und Montage berücksichtigen.
 8. Diagnose, Ersatzteile, Softwarelizenz und Wartungszugang bewerten.
 
-Für das Förderbeispiel wäre eine kompakte SPS mit einem 24-V-Eingangsmodul,
-einem Digitalausgangsmodul und einem Not-Aus-Kanal ausreichend, sofern die
-Risikoanalyse keine eigene Sicherheitssteuerung fordert. Eine normale SPS darf
-die Sicherheitsfunktion nicht ersetzen.
+Für die Steuerungsaufgaben des Förderbeispiels genügt eine kompakte SPS mit
+einem 24-V-Eingangsmodul und einem Digitalausgangsmodul. Die Not-Halt-Funktion
+ist nach der Risikobeurteilung mit Sicherheitsrelais oder Sicherheitssteuerung
+im geforderten Performance Level auszuführen (ÖVE/ÖNORM EN ISO 13850,
+EN ISO 13849-1); eine Standard-CPU kann sie nicht allein übernehmen.
 
-## Zusammenfassung
+## Zusammenfassung {#sec-sps-zusammenfassung}
 
 - Eine SPS verarbeitet Eingangssignale nach einem Anwenderprogramm und erzeugt
   daraus Ausgangssignale.
@@ -378,5 +418,5 @@ die Sicherheitsfunktion nicht ersetzen.
 - Die SPS-Auswahl folgt der Maschinenaufgabe: Ein-/Ausgänge, Prozesszeit,
   Umfeld, Kommunikation, Erweiterbarkeit und Sicherheit sind entscheidend.
 - Für kleine, klar abgegrenzte oder preisoptimierte Geräte ist ein
-  Microcontroller oft besser geeignet; für robuste Industrieanlagen ist eine SPS
+  Mikrocontroller oft besser geeignet; für robuste Industrieanlagen ist eine SPS
   meist die zweckmäßige zentrale Steuerung.
