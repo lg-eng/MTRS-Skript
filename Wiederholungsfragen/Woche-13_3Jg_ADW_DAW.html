@@ -4,24 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wiederholungsfragen Woche 13 — ADW–DAW — Grundlagen und Kenngrößen</title>
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
     --bg: #f5f7fa; --fg: #1b2733; --muted: #5d6b7a; --accent: #5a8fd6;
     --card: #ffffff; --line: #d9e0e8; --answer-bg: #eaf2fc;
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
+  html, body { margin: 0; }
   body {
     background: var(--bg); color: var(--fg);
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
     line-height: 1.35;
   }
-  #deck { height: 100vh; }
+  /* Grundzustand ohne JavaScript: alle Fragen untereinander, scrollbar. */
+  #deck { min-height: 100vh; }
   .slide {
-    display: none; height: 100%; flex-direction: column; justify-content: center;
-    gap: clamp(0.8rem, 2vw, 1.6rem); padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6rem) 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: clamp(0.8rem, 2vw, 1.6rem); min-height: 100vh;
+    padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6rem);
   }
-  .slide.active { display: flex; }
+  /* Mit JavaScript: Folienmodus, eine Frage pro Bildschirm. */
+  html.js #deck { height: 100vh; min-height: 0; }
+  html.js .slide { display: none; height: 100%; min-height: 0; padding-bottom: 5rem; }
+  html.js .slide.active { display: flex; }
+  html:not(.js) #ctrl { display: none; }
   .bar {
     display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
     font-size: clamp(0.75rem, 1.1vw, 0.9rem); color: var(--muted);
@@ -30,26 +37,37 @@
   .kicker { color: var(--accent); font-weight: 600; }
   .title h1 { font-size: clamp(1.9rem, 4.4vw, 3.6rem); margin: 0; line-height: 1.15; }
   .title .meta, .title .keys { margin: 0; color: var(--muted); font-size: clamp(0.95rem, 1.6vw, 1.2rem); }
-  .title .keys { margin-top: 1rem; }
+  .title .keys { margin-top: 0.8rem; }
   .frage { font-size: clamp(1.5rem, 3.4vw, 2.8rem); font-weight: 500; }
-  .frage p, .answer p { margin: 0 0 0.6em; }
-  .frage ul, .answer ul { margin: 0 0 0.6em; padding-left: 1.2em; }
-  .answer {
+  .frage p, .answer-body p { margin: 0 0 0.6em; }
+  .frage ul, .answer-body ul { margin: 0 0 0.6em; padding-left: 1.2em; }
+  details.answer {
     background: var(--answer-bg); border-left: 5px solid var(--accent);
-    padding: clamp(0.9rem, 1.8vw, 1.5rem) clamp(1rem, 2vw, 1.8rem);
-    font-size: clamp(1rem, 1.7vw, 1.5rem); color: #14202b;
-    border-radius: 0 6px 6px 0;
+    border-radius: 0 6px 6px 0; font-size: clamp(1rem, 1.7vw, 1.5rem);
   }
-  .answer.hidden { display: none; }
-  .bezug { margin: 0.8em 0 0; font-size: 0.8em; color: var(--muted); }
-  .bezug a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
-  .bezug a:hover { color: #2f6cb5; }
+  details.answer > summary {
+    cursor: pointer; padding: 0.6em 1em; list-style: none;
+    font-size: clamp(0.9rem, 1.4vw, 1.15rem); font-weight: 600;
+    letter-spacing: 0.04em; color: var(--accent);
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before { content: "▸ "; }
+  details.answer[open] > summary::before { content: "▾ "; }
+  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
+  .summary-label { text-transform: none; }
+  .answer-body { padding: 0.9em 1em 1em; color: #14202b; }
   .answer-head {
     margin: 0 0 0.35em; font-size: 0.68em; font-weight: 700;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
   }
+  .bezug { margin: 0.9em 0 0; font-size: 0.8em; color: var(--muted); }
+  .bezug a {
+    color: var(--accent); text-decoration: none; font-weight: 600;
+    border-bottom: 1px solid currentColor;
+  }
+  .bezug a:hover { color: #2f6cb5; }
   code {
-    background: rgba(90, 143, 214, 0.12); border-radius: 4px;
+    background: rgba(90, 143, 214, 0.14); border-radius: 4px;
     padding: 0.05em 0.35em; font-family: "Cascadia Mono", Consolas, monospace;
     font-size: 0.92em;
   }
@@ -67,17 +85,19 @@
     border-radius: 6px;
   }
   #ctrl button:hover { border-color: var(--accent); color: var(--accent); }
-  #ctrl button:disabled { opacity: 0.4; cursor: default; border-color: var(--line); color: var(--muted); }
   #counter { font-size: 0.85rem; color: var(--muted); min-width: 4.5em; text-align: center; }
   @media print {
-    #ctrl { display: none; }
-    #deck { height: auto; }
-    .slide {
-      display: flex !important; height: auto; padding: 1.5cm 1.2cm;
+    #ctrl { display: none !important; }
+    #deck, html.js #deck { height: auto; min-height: 0; }
+    .slide, html.js .slide {
+      display: flex !important; height: auto; min-height: 0; padding: 1.5cm 1.2cm;
       page-break-after: always; break-after: page;
     }
-    .answer.hidden { display: block !important; }
-    .bezug a::after { content: " (" attr(href) ")"; word-break: break-all; }
+    details.answer { display: block; }
+    details.answer::details-content { content-visibility: visible !important; }
+    details.answer > .answer-body { display: block !important; }
+    .bezug a { border-bottom: none; }
+    .bezug a::after { content: " (" attr(href) ")"; word-break: break-all; font-weight: 400; }
     body { background: #fff; }
   }
 </style>
@@ -88,57 +108,73 @@
       <div class="bar"><span class="kicker">Wiederholung · Woche 13</span><span>3. Jahrgang · 2026-12-07</span></div>
       <h1>ADW–DAW — Grundlagen und Kenngrößen</h1>
       <p class="meta">5 Fragen · Skript: <code>Messtechnik/01.06_ADW_DAW.qmd</code></p>
-      <p class="keys">→ nächste Frage &nbsp;·&nbsp; A Antwort &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alle Fragen mit Antworten</p>
+      <p class="keys">→ nächste Frage &nbsp;·&nbsp; A oder Klick auf „Lösung anzeigen" &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
+      <p class="keys">Jede Lösung verlinkt die zugehörige Stelle im Skriptum.</p>
     </section>
-    <section class="slide">
+    <section class="slide" id="frage-1">
       <div class="bar"><span class="kicker">Frage 1 / 5 · Reproduktion</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
       <div class="frage"><p>Nennen Sie die vier Teilschritte der Wandlung zwischen analogem Signal und digitalem Code in der richtigen Reihenfolge und sagen Sie zu jedem Schritt in einer Zeile, was passiert.</p></div>
-      <div class="answer hidden">
-        <p class="answer-head">Lösung</p><ul>
+      <details class="answer">
+        <summary><span class="summary-label">Lösung anzeigen</span></summary>
+        <div class="answer-body">
+          <p class="answer-head">Lösung</p><ul>
     <li>Abtastung: Der Momentanwert wird zu festen Zeitpunkten im Abstand T<sub>a</sub> erfasst.</li>
     <li>Quantisierung: Der Abtastwert wird auf 2<sup>n</sup> Stufen gerundet.</li>
     <li>Codierung: Jede Stufe bekommt einen Binärcode.</li>
     <li>Halten: Der DAW hält den Stufenwert bis zum nächsten Abtastwert (Treppenform); erst ein Rekonstruktions-Tiefpass glättet das Signal.</li>
     </ul>
-        <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#sec-mt-adwdaw" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @sec-mt-adwdaw</a></p>
-      </div>
+          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#sec-mt-adwdaw" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @sec-mt-adwdaw</a></p>
+        </div>
+      </details>
     </section>
-    <section class="slide">
+    <section class="slide" id="frage-2">
       <div class="bar"><span class="kicker">Frage 2 / 5 · Verständnis</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
       <div class="frage"><p>Ein Messsignal enthält Frequenzanteile bis f<sub>g</sub> = 4,5 kHz. Wie hoch muss die Abtastfrequenz mindestens sein, und was passiert, wenn sie darunter liegt?</p></div>
-      <div class="answer hidden">
-        <p class="answer-head">Lösung</p><p>Nach dem Abtasttheorem gilt f<sub>a</sub> &gt; 2 f<sub>g</sub>, hier also mehr als 9 kHz — in der Praxis mit Reserve und vorgeschaltetem Anti-Aliasing-Filter. Liegt f<sub>a</sub> darunter, entsteht Aliasing: tiefe Spiegelfrequenzen täuschen Signalanteile vor, die im Original nicht vorhanden sind, und lassen sich nachträglich nicht zuverlässig entfernen.</p>
-        <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-abtasttheorem" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-abtasttheorem</a></p>
-      </div>
+      <details class="answer">
+        <summary><span class="summary-label">Lösung anzeigen</span></summary>
+        <div class="answer-body">
+          <p class="answer-head">Lösung</p><p>Nach dem Abtasttheorem gilt f<sub>a</sub> &gt; 2 f<sub>g</sub>, hier also mehr als 9 kHz — in der Praxis mit Reserve und vorgeschaltetem Anti-Aliasing-Filter. Liegt f<sub>a</sub> darunter, entsteht Aliasing: tiefe Spiegelfrequenzen täuschen Signalanteile vor, die im Original nicht vorhanden sind, und lassen sich nachträglich nicht zuverlässig entfernen.</p>
+          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-abtasttheorem" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-abtasttheorem</a></p>
+        </div>
+      </details>
     </section>
-    <section class="slide">
+    <section class="slide" id="frage-3">
       <div class="bar"><span class="kicker">Frage 3 / 5 · Verständnis (Fehlvorstellung)</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
       <div class="frage"><p>Ein Kollege will einen größeren Messbereich dadurch erschlagen, dass er statt eines 10-Bit- einen 16-Bit-Wandler einsetzt. Nehmen Sie Stellung.</p></div>
-      <div class="answer hidden">
-        <p class="answer-head">Lösung</p><p>Das funktioniert nicht: n Bit teilen den von Beschaltung und Referenz vorgegebenen Messbereich U<sub>ms</sub> in 2<sup>n</sup> Stufen, ΔU = U<sub>ms</sub>/2<sup>n</sup>. Mehr Bits verkleinern nur die Stufe, den Messbereich ändern sie nicht. Außerdem ist Auflösung nicht Genauigkeit — Offset-, Verstärkungs- und Linearitätsfehler bleiben und bestimmen die Messunsicherheit.</p>
-        <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-lsb" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-lsb</a></p>
-      </div>
+      <details class="answer">
+        <summary><span class="summary-label">Lösung anzeigen</span></summary>
+        <div class="answer-body">
+          <p class="answer-head">Lösung</p><p>Das funktioniert nicht: n Bit teilen den von Beschaltung und Referenz vorgegebenen Messbereich U<sub>ms</sub> in 2<sup>n</sup> Stufen, ΔU = U<sub>ms</sub>/2<sup>n</sup>. Mehr Bits verkleinern nur die Stufe, den Messbereich ändern sie nicht. Außerdem ist Auflösung nicht Genauigkeit — Offset-, Verstärkungs- und Linearitätsfehler bleiben und bestimmen die Messunsicherheit.</p>
+          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-lsb" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-lsb</a></p>
+        </div>
+      </details>
     </section>
-    <section class="slide">
+    <section class="slide" id="frage-4">
       <div class="bar"><span class="kicker">Frage 4 / 5 · Rechnung</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
       <div class="frage"><p>Ein 10-Bit-ADW arbeitet im Messbereich 0 V bis 10 V. Berechnen Sie die Quantisierungsstufe ΔU, den maximalen Quantisierungsfehler ΔQ und dessen Standardunsicherheit nach GUM.</p></div>
-      <div class="answer hidden">
-        <p class="answer-head">Lösung</p><p>ΔU = U<sub>ms</sub>/2<sup>n</sup> = 10 V/1024 ≈ 9,8 mV und ΔQ = ±ΔU/2 ≈ ±4,9 mV. Nach GUM Typ B mit Rechteckverteilung im Intervall ±ΔU/2 beträgt die Standardunsicherheit u = ΔU/√12 ≈ 2,8 mV.</p>
-        <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-quantisierungsfehler" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-quantisierungsfehler</a></p>
-      </div>
+      <details class="answer">
+        <summary><span class="summary-label">Lösung anzeigen</span></summary>
+        <div class="answer-body">
+          <p class="answer-head">Lösung</p><p>ΔU = U<sub>ms</sub>/2<sup>n</sup> = 10 V/1024 ≈ 9,8 mV und ΔQ = ±ΔU/2 ≈ ±4,9 mV. Nach GUM Typ B mit Rechteckverteilung im Intervall ±ΔU/2 beträgt die Standardunsicherheit u = ΔU/√12 ≈ 2,8 mV.</p>
+          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-quantisierungsfehler" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-quantisierungsfehler</a></p>
+        </div>
+      </details>
     </section>
-    <section class="slide">
+    <section class="slide" id="frage-5">
       <div class="bar"><span class="kicker">Frage 5 / 5 · Transfer</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
       <div class="frage"><p>Ein 4-Bit-SAR-Wandler hat U<sub>Ref</sub> = 10 V, am Eingang liegen 7,3 V. Welchen Code liefern die vier Bitentscheidungen, und wie groß ist die Abweichung zum Eingangswert?</p></div>
-      <div class="answer hidden">
-        <p class="answer-head">Lösung</p><p>1000 (5,000 V) bleibt, 1100 (7,500 V) ist zu hoch → 0, 1010 (6,250 V) bleibt, 1011 (6,875 V) bleibt — Code 1011, also 6,875 V. Die Abweichung beträgt ≈ 0,4 V und liegt damit unter einer Stufe von 0,625 V; der SAR-Wandler rundet ab und bleibt bis zu 1 LSB unter dem Eingangswert.</p>
-        <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#fig-sar" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @fig-sar</a></p>
-      </div>
+      <details class="answer">
+        <summary><span class="summary-label">Lösung anzeigen</span></summary>
+        <div class="answer-body">
+          <p class="answer-head">Lösung</p><p>1000 (5,000 V) bleibt, 1100 (7,500 V) ist zu hoch → 0, 1010 (6,250 V) bleibt, 1011 (6,875 V) bleibt — Code 1011, also 6,875 V. Die Abweichung beträgt ≈ 0,4 V und liegt damit unter einer Stufe von 0,625 V; der SAR-Wandler rundet ab und bleibt bis zu 1 LSB unter dem Eingangswert.</p>
+          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#fig-sar" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @fig-sar</a></p>
+        </div>
+      </details>
     </section>
   </main>
   <nav id="ctrl">
     <button id="btn-prev" type="button" title="zurück (Pfeil links)">‹ Zurück</button>
-    <button id="btn-answer" type="button" title="Antwort ein-/ausblenden (A)">Antwort</button>
+    <button id="btn-answer" type="button" title="Lösung ein-/ausblenden (A)">Lösung</button>
     <button id="btn-next" type="button" title="weiter (Pfeil rechts)">Weiter ›</button>
     <span id="counter"></span>
     <button id="btn-full" type="button" title="Vollbild (F)">Vollbild</button>
@@ -150,25 +186,38 @@
     var btnAnswer = document.getElementById('btn-answer');
     var index = 0;
 
+    function answerOf(slide) { return slide.querySelector('details.answer'); }
+
     function render() {
-      slides.forEach(function (s, k) { s.classList.toggle('active', k === index); });
+      slides.forEach(function (s, k) {
+        s.classList.toggle('active', k === index);
+        var a = answerOf(s);
+        if (a && a.open && k !== index) a.open = false;
+      });
       counter.textContent = (index + 1) + ' / ' + slides.length;
-      btnAnswer.disabled = !slides[index].querySelector('.answer');
+      btnAnswer.disabled = !answerOf(slides[index]);
     }
     function go(step) {
       index = Math.max(0, Math.min(slides.length - 1, index + step));
       render();
     }
     function toggleAnswer() {
-      var a = slides[index].querySelector('.answer');
-      if (a) a.classList.toggle('hidden');
+      var a = answerOf(slides[index]);
+      if (a) a.open = !a.open;
     }
     function toggleFullscreen() {
       if (document.fullscreenElement) { document.exitFullscreen(); }
       else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
     }
+    function openAll() {
+      Array.prototype.forEach.call(document.querySelectorAll('details.answer'), function (d) {
+        d.open = true;
+      });
+    }
 
     document.addEventListener('keydown', function (e) {
+      var onSummary = e.target && e.target.tagName === 'SUMMARY';
+      if (onSummary && (e.key === 'Enter' || e.key === ' ')) return;
       switch (e.key) {
         case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'n':
           e.preventDefault(); go(1); break;
@@ -184,6 +233,7 @@
     document.getElementById('btn-next').addEventListener('click', function () { go(1); });
     btnAnswer.addEventListener('click', toggleAnswer);
     document.getElementById('btn-full').addEventListener('click', toggleFullscreen);
+    window.addEventListener('beforeprint', openAll);
     render();
   })();
   </script>

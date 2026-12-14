@@ -109,9 +109,15 @@ Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
 - Die erzeugte `Woche-….html` **mitcommitten** — dann ist die Präsentation auch
   ohne Python lauffähig (Beamer-Rechner, Tablet). Nach jeder Textänderung neu
   bauen, sonst zeigt die HTML den alten Stand.
-- Bedienung: `→`/`Leertaste` nächste Frage, `←` zurück, `A` Antwort einblenden,
-  `F` Vollbild, `Pos1`/`Ende` Anfang/Ende; dieselben Aktionen als Buttons unten.
-  `Strg+P` druckt alle Fragen inklusive Antworten als PDF.
+- Bedienung: `→`/`Leertaste` nächste Frage, `←` zurück, `A` oder Klick auf
+  „Lösung anzeigen" blendet die Lösung ein, `F` Vollbild, `Pos1`/`Ende`
+  Anfang/Ende; dieselben Aktionen als Buttons unten. `Strg+P` druckt alle
+  Fragen mit Lösungen und ausgeschriebener URL.
+- **Der Inhalt darf nicht an JavaScript hängen.** Jede Lösung ist ein natives
+  `<details>`-Element (klappt per Klick, ohne Skript); fällt das Skript aus,
+  zeigt die Seite alle Fragen untereinander als Handout. Wer das Template
+  umbaut, muss diesen Fallback erhalten — sonst ist die Lösung in Ansichten
+  ohne JavaScript-Ausführung (Editor-Preview, Vorschaufenster) unsichtbar.
 
 ## 6. Vor dem Commit prüfen
 
