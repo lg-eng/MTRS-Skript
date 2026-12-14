@@ -54,7 +54,16 @@ Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
 - Genau ein `**Antwort:**`- und ein `**Bezug:**`-Block pro Frage. Fehlt einer,
   bricht `build_slides.py` mit Fehler ab — das ist Absicht (Linter).
 - `**Bezug:**` nennt Skriptpfad in Backticks und den Anker `@sec-…`, damit jede
-  Frage im Skript nachprüfbar ist.
+  Frage im Skript nachprüfbar ist. `build_slides.py` macht daraus beim Bauen
+  einen Link ins veröffentlichte Skriptum, z. B.
+  `Messtechnik/01.06_ADW_DAW.qmd` + `@eq-lsb` →
+  `https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-lsb`.
+  Die Basis-URL steht als `SITE_URL` im Skript. Der Anker muss im gerenderten
+  Kapitel existieren — vor dem Commit in `_book/<Pfad>.html` nach `id="…"`
+  suchen; ein toter Link ist ein Formatfehler.
+- Der Lösungsteil ist im HTML automatisch mit „Lösung" überschrieben und
+  enthält immer die Kurzantwort plus den Skript-Link. Erscheint erst mit `A`,
+  im PDF (`Strg+P`) steht er immer mit, samt ausgeschriebener URL.
 
 ## 4. Regeln für die Fragen
 
@@ -109,5 +118,6 @@ Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
 1. `build_slides.py` läuft ohne Fehler und ohne Warnungen durch.
 2. Fünf Fragen, Typen in der Reihenfolge aus Abschnitt 4.
 3. Zahlen nachgerechnet (Rechnung notfalls im Chunk/Interpreter gegenprüfen).
-4. `git status` zeigt keine Änderung an `_quarto.yml` und keine Änderung in
+4. Skript-Links geprüft: Kapitel-HTML und Anker existieren im gebauten Buch.
+5. `git status` zeigt keine Änderung an `_quarto.yml` und keine Änderung in
    bereits committeten Wochen.

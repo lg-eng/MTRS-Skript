@@ -17,6 +17,9 @@ BASE = Path(__file__).resolve().parent
 SOURCE_GLOB = "Woche-*.md"
 REQUIRED_META = ("woche", "datum", "jahrgang", "thema", "skript")
 EXPECTED_QUESTIONS = 5
+# Basis-URL des veroeffentlichten Skriptums; die Links im Loesungsteil zeigen
+# auf <SITE_URL><Kapitel>.html#<Anker>.
+SITE_URL = "https://lg-eng.github.io/MTRS-Skript/"
 
 FM_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n", re.S)
 QUESTION_RE = re.compile(r"^##[ \t]+Frage[ \t]+(\d+)[ \t]*[\u2014\u2013-][ \t]*(.+?)[ \t]*$", re.M)
@@ -141,12 +144,32 @@ def title_slide(meta: dict[str, str], total: int) -> str:
     </section>"""
 
 
+def script_url(reference: str) -> str | None:
+    """Baut aus '`Pfad.qmd` · @anker' die URL im veroeffentlichten Skriptum."""
+    path = re.search(r"`([^`]+\.qmd)`", reference)
+    if not path:
+        return None
+    anchor = re.search(r"@([\w.\-]+)", reference)
+    target = path.group(1)[: -len(".qmd")] + ".html"
+    url = SITE_URL + target
+    if anchor:
+        url += "#" + anchor.group(1)
+    return url
+
+
 def question_slide(meta: dict[str, str], total: int, q: dict[str, str]) -> str:
+    reference = inline(q["reference"])
+    url = script_url(q["reference"])
+    if url:
+        reference = (
+            f'<a href="{url}" target="_blank" rel="noopener">{reference}</a>'
+        )
     return f"""<section class="slide">
       <div class="bar"><span class="kicker">Frage {q["number"]} / {total} · {q["kind"]}</span><span>{meta["thema"]}</span></div>
       <div class="frage">{md_to_html(q["text"])}</div>
-      <div class="answer hidden">{md_to_html(q["answer"])}
-        <p class="bezug">Bezug: {inline(q["reference"])}</p>
+      <div class="answer hidden">
+        <p class="answer-head">Lösung</p>{md_to_html(q["answer"])}
+        <p class="bezug">Im Skriptum nachlesen: {reference}</p>
       </div>
     </section>"""
 
@@ -195,6 +218,12 @@ TEMPLATE = """<!DOCTYPE html>
   }
   .answer.hidden { display: none; }
   .bezug { margin: 0.8em 0 0; font-size: 0.8em; color: var(--muted); }
+  .bezug a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .bezug a:hover { color: #2f6cb5; }
+  .answer-head {
+    margin: 0 0 0.35em; font-size: 0.68em; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  }
   code {
     background: rgba(90, 143, 214, 0.12); border-radius: 4px;
     padding: 0.05em 0.35em; font-family: "Cascadia Mono", Consolas, monospace;
@@ -224,6 +253,7 @@ TEMPLATE = """<!DOCTYPE html>
       page-break-after: always; break-after: page;
     }
     .answer.hidden { display: block !important; }
+    .bezug a::after { content: " (" attr(href) ")"; word-break: break-all; }
     body { background: #fff; }
   }
 </style>
