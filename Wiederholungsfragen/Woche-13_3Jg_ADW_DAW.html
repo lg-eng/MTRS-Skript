@@ -86,6 +86,10 @@
   }
   #ctrl button:hover { border-color: var(--accent); color: var(--accent); }
   #counter { font-size: 0.85rem; color: var(--muted); min-width: 4.5em; text-align: center; }
+  #btn-timer { font-variant-numeric: tabular-nums; min-width: 4.2em; }
+  #btn-timer.laeuft { border-color: var(--accent); color: var(--accent); }
+  #btn-timer.knapp { border-color: #c0392b; color: #c0392b; }
+  #btn-timer.zeit { background: #fdecea; border-color: #c0392b; color: #c0392b; font-weight: 700; }
   @media print {
     #ctrl { display: none !important; }
     #deck, html.js #deck { height: auto; min-height: 0; }
@@ -106,7 +110,7 @@
       <div class="bar"><span class="kicker">Wiederholung · Woche 13</span><span>3. Jahrgang · 2026-12-07</span></div>
       <h1>ADW–DAW — Grundlagen und Kenngrößen</h1>
       <p class="meta">5 Fragen, jede mit eigener Lösungsfolie · Skript: <code>Messtechnik/01.06_ADW_DAW.qmd</code></p>
-      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
+      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; T startet 30 s Bedenkzeit &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
       <p class="keys">Jede Lösungsfolie verlinkt die zugehörige Stelle im Skriptum.</p>
     </section>
     <section class="slide" id="frage-1">
@@ -184,17 +188,23 @@
     <button id="btn-prev" type="button" title="zurück (Pfeil links)">‹ Zurück</button>
     <button id="btn-next" type="button" title="weiter (Pfeil rechts)">Weiter ›</button>
     <span id="counter"></span>
+    <button id="btn-timer" type="button" title="30-Sekunden-Countdown (T)">30 s</button>
     <button id="btn-full" type="button" title="Vollbild (F)">Vollbild</button>
   </nav>
   <script>
   (function () {
     var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
     var counter = document.getElementById('counter');
+    var btnTimer = document.getElementById('btn-timer');
+    var TIMER_SECONDS = 30;
     var index = 0;
+    var remaining = TIMER_SECONDS;
+    var tick = null;
 
     function render() {
       slides.forEach(function (s, k) { s.classList.toggle('active', k === index); });
       counter.textContent = (index + 1) + ' / ' + slides.length;
+      resetTimer();
     }
     function go(step) {
       index = Math.max(0, Math.min(slides.length - 1, index + step));
@@ -205,6 +215,28 @@
       else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
     }
 
+    function paintTimer() {
+      btnTimer.textContent = remaining > 0 ? remaining + ' s' : 'Zeit';
+      btnTimer.classList.toggle('laeuft', remaining > 0 && tick !== null);
+      btnTimer.classList.toggle('knapp', remaining > 0 && remaining <= 10);
+      btnTimer.classList.toggle('zeit', remaining <= 0);
+    }
+    function resetTimer() {
+      if (tick !== null) { clearInterval(tick); tick = null; }
+      remaining = TIMER_SECONDS;
+      paintTimer();
+    }
+    function toggleTimer() {
+      if (tick !== null) { resetTimer(); return; }
+      remaining = TIMER_SECONDS;
+      tick = setInterval(function () {
+        remaining -= 1;
+        if (remaining <= 0) { clearInterval(tick); tick = null; remaining = 0; }
+        paintTimer();
+      }, 1000);
+      paintTimer();
+    }
+
     document.addEventListener('keydown', function (e) {
       switch (e.key) {
         case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'n':
@@ -213,11 +245,13 @@
           e.preventDefault(); go(-1); break;
         case 'Home': index = 0; render(); break;
         case 'End': index = slides.length - 1; render(); break;
+        case 't': case 'T': e.preventDefault(); toggleTimer(); break;
         case 'f': case 'F': toggleFullscreen(); break;
       }
     });
     document.getElementById('btn-prev').addEventListener('click', function () { go(-1); });
     document.getElementById('btn-next').addEventListener('click', function () { go(1); });
+    btnTimer.addEventListener('click', toggleTimer);
     document.getElementById('btn-full').addEventListener('click', toggleFullscreen);
     render();
   })();

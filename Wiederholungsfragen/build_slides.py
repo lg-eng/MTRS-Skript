@@ -21,6 +21,8 @@ BASE = Path(__file__).resolve().parent
 SOURCE_GLOB = "Woche-*.md"
 REQUIRED_META = ("woche", "datum", "jahrgang", "thema", "skript")
 EXPECTED_QUESTIONS = 5
+# Bedenkzeit-Countdown je Folie (Sekunden); mit T oder dem Button startbar.
+TIMER_SECONDS = 30
 # Basis-URL des veroeffentlichten Skriptums; die Links im Loesungsteil zeigen
 # auf <SITE_URL><Kapitel>.html#<Anker>.
 SITE_URL = "https://lg-eng.github.io/MTRS-Skript/"
@@ -171,7 +173,7 @@ def title_slide(meta: dict[str, str], total: int) -> str:
       <div class="bar"><span class="kicker">Wiederholung · Woche {meta["woche"]}</span><span>{meta["jahrgang"]}. Jahrgang · {meta["datum"]}</span></div>
       <h1>{inline(meta["thema"])}</h1>
       <p class="meta">{total} Fragen, jede mit eigener Lösungsfolie · Skript: <code>{meta["skript"]}</code></p>
-      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
+      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; T startet {TIMER_SECONDS} s Bedenkzeit &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
       <p class="keys">Jede Lösungsfolie verlinkt die zugehörige Stelle im Skriptum.</p>
     </section>"""
 
@@ -287,6 +289,10 @@ TEMPLATE = """<!DOCTYPE html>
   }
   #ctrl button:hover { border-color: var(--accent); color: var(--accent); }
   #counter { font-size: 0.85rem; color: var(--muted); min-width: 4.5em; text-align: center; }
+  #btn-timer { font-variant-numeric: tabular-nums; min-width: 4.2em; }
+  #btn-timer.laeuft { border-color: var(--accent); color: var(--accent); }
+  #btn-timer.knapp { border-color: #c0392b; color: #c0392b; }
+  #btn-timer.zeit { background: #fdecea; border-color: #c0392b; color: #c0392b; font-weight: 700; }
   @media print {
     #ctrl { display: none !important; }
     #deck, html.js #deck { height: auto; min-height: 0; }
@@ -309,17 +315,23 @@ TEMPLATE = """<!DOCTYPE html>
     <button id="btn-prev" type="button" title="zurück (Pfeil links)">‹ Zurück</button>
     <button id="btn-next" type="button" title="weiter (Pfeil rechts)">Weiter ›</button>
     <span id="counter"></span>
+    <button id="btn-timer" type="button" title="__TIMER__-Sekunden-Countdown (T)">__TIMER__ s</button>
     <button id="btn-full" type="button" title="Vollbild (F)">Vollbild</button>
   </nav>
   <script>
   (function () {
     var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
     var counter = document.getElementById('counter');
+    var btnTimer = document.getElementById('btn-timer');
+    var TIMER_SECONDS = __TIMER__;
     var index = 0;
+    var remaining = TIMER_SECONDS;
+    var tick = null;
 
     function render() {
       slides.forEach(function (s, k) { s.classList.toggle('active', k === index); });
       counter.textContent = (index + 1) + ' / ' + slides.length;
+      resetTimer();
     }
     function go(step) {
       index = Math.max(0, Math.min(slides.length - 1, index + step));
@@ -330,6 +342,28 @@ TEMPLATE = """<!DOCTYPE html>
       else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
     }
 
+    function paintTimer() {
+      btnTimer.textContent = remaining > 0 ? remaining + ' s' : 'Zeit';
+      btnTimer.classList.toggle('laeuft', remaining > 0 && tick !== null);
+      btnTimer.classList.toggle('knapp', remaining > 0 && remaining <= 10);
+      btnTimer.classList.toggle('zeit', remaining <= 0);
+    }
+    function resetTimer() {
+      if (tick !== null) { clearInterval(tick); tick = null; }
+      remaining = TIMER_SECONDS;
+      paintTimer();
+    }
+    function toggleTimer() {
+      if (tick !== null) { resetTimer(); return; }
+      remaining = TIMER_SECONDS;
+      tick = setInterval(function () {
+        remaining -= 1;
+        if (remaining <= 0) { clearInterval(tick); tick = null; remaining = 0; }
+        paintTimer();
+      }, 1000);
+      paintTimer();
+    }
+
     document.addEventListener('keydown', function (e) {
       switch (e.key) {
         case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'n':
@@ -338,11 +372,13 @@ TEMPLATE = """<!DOCTYPE html>
           e.preventDefault(); go(-1); break;
         case 'Home': index = 0; render(); break;
         case 'End': index = slides.length - 1; render(); break;
+        case 't': case 'T': e.preventDefault(); toggleTimer(); break;
         case 'f': case 'F': toggleFullscreen(); break;
       }
     });
     document.getElementById('btn-prev').addEventListener('click', function () { go(-1); });
     document.getElementById('btn-next').addEventListener('click', function () { go(1); });
+    btnTimer.addEventListener('click', toggleTimer);
     document.getElementById('btn-full').addEventListener('click', toggleFullscreen);
     render();
   })();
@@ -364,6 +400,7 @@ def build(path: Path) -> Path:
     document = (
         TEMPLATE.replace("__WOCHE__", meta["woche"])
         .replace("__THEMA__", meta["thema"])
+        .replace("__TIMER__", str(TIMER_SECONDS))
         .replace("__SLIDES__", "\n    ".join(slides))
     )
     target = path.with_suffix(".html")
