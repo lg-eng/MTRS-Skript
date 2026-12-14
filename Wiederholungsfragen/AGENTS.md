@@ -122,11 +122,14 @@ Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
   Anfang/Ende; dieselben Aktionen als Buttons unten. `Strg+P` druckt alle
   Folien — Frage und Lösung getrennt, mit ausgeschriebener URL.
 - Bedenkzeit: `T` oder der Button `30 s` startet den Countdown, ab 10 s rot;
-  bei 0 steht „Zeit", der Button pulsiert und ein dreifacher Signalton ertönt.
-  Der Ton wird per Web Audio API erzeugt — bewusst **keine Audiodatei**, damit
-  die HTML eigenständig bleibt. Der Audio-Kontext entsteht beim Start des
-  Countdowns, weil Browser Wiedergabe ohne Nutzeraktion blockieren. Beim
-  Blättern wird zurückgesetzt. Dauer: `TIMER_SECONDS` in `build_slides.py`.
+  bei 0 steht „Zeit", der ganze Bildschirm blitzt fünfmal rot (Halbtransparent
+  plus kräftiger Rand) und es ertönen fünf Signalstöße, rund 2,8 s lang. Der Ton
+  wird per Web Audio API erzeugt — bewusst **keine Audiodatei**, damit die HTML
+  eigenständig bleibt. Der Audio-Kontext entsteht beim Start des Countdowns,
+  weil Browser Wiedergabe ohne Nutzeraktion blockieren. `prefers-reduced-motion`
+  schaltet Blitz und Button-Puls ab, im Druck ist der Blitz ausgeblendet. Beim
+  Blättern wird zurückgesetzt. Dauer: `TIMER_SECONDS`, Tonfolge: `ALARM_BEEPS`,
+  `BEEP_ON`, `BEEP_GAP` — alle in `build_slides.py`.
 - **Der Inhalt darf nicht an JavaScript hängen.** Fällt das Skript aus, zeigt
   die Seite alle Folien untereinander als Handout (`html:not(.js)`-Regeln im
   Template). Diesen Fallback beim Umbau erhalten — in Ansichten ohne

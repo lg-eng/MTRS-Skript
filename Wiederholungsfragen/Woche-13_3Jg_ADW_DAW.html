@@ -95,6 +95,22 @@
     50% { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0); }
   }
   #btn-timer.alarm { animation: timer-alarm 0.7s ease-out 4; }
+  /* Bildschirmblitz bei 0: halbtransparentes Rot plus kraeftiger Rand,
+     fuenfmal pulsierend — auch auf dem Beamer deutlich sichtbar. */
+  #flash {
+    position: fixed; inset: 0; pointer-events: none; opacity: 0; z-index: 30;
+    background: rgba(192, 57, 43, 0.3);
+    box-shadow: inset 0 0 0 14px rgba(192, 57, 43, 0.65);
+  }
+  #flash.an { animation: screen-flash 0.65s ease-in-out 5; }
+  @keyframes screen-flash {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #flash.an { animation: none; }
+    #btn-timer.alarm { animation: none; }
+  }
   @media print {
     #ctrl { display: none !important; }
     #deck, html.js #deck { height: auto; min-height: 0; }
@@ -103,6 +119,7 @@
       page-break-after: always; break-after: page;
     }
     .next-hint { display: none; }
+    #flash { display: none !important; }
     .bezug a { border: none; padding: 0; background: none; }
     .bezug a::after { content: " (" attr(href) ")"; word-break: break-all; font-weight: 400; }
     body { background: #fff; }
@@ -110,6 +127,7 @@
 </style>
 </head>
 <body>
+  <div id="flash" aria-hidden="true"></div>
   <main id="deck">
     <section class="slide title active">
       <div class="bar"><span class="kicker">Wiederholung · Woche 13</span><span>3. Jahrgang · 2026-12-07</span></div>
@@ -201,6 +219,7 @@
     var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
     var counter = document.getElementById('counter');
     var btnTimer = document.getElementById('btn-timer');
+    var flashEl = document.getElementById('flash');
     var TIMER_SECONDS = 30;
     var index = 0;
     var remaining = TIMER_SECONDS;
@@ -220,9 +239,12 @@
       else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
     }
 
-    /* Alarm ohne Audiodatei: drei kurze Toene per Web Audio API. Der Kontext
-       wird beim Start des Countdowns angelegt (Nutzeraktion), sonst blockieren
-       die Browser die Wiedergabe. */
+    /* Alarm ohne Audiodatei: fuenf Toene per Web Audio API, rund 2,8 s lang.
+       Der Kontext wird beim Start des Countdowns angelegt (Nutzeraktion), sonst
+       blockieren die Browser die Wiedergabe. */
+    var ALARM_BEEPS = 5;  /* Anzahl der Toene */
+    var BEEP_ON = 0.4;    /* Tonlaenge in s */
+    var BEEP_GAP = 0.55;  /* Abstand zwischen den Toenen in s */
     var audioCtx = null;
     function ensureAudio() {
       try {
@@ -239,25 +261,29 @@
       var ctx = ensureAudio();
       if (!ctx) return;
       var now = ctx.currentTime;
-      [0, 0.3, 0.6].forEach(function (offset) {
+      for (var i = 0; i < ALARM_BEEPS; i += 1) {
+        var start = now + i * BEEP_GAP;
         var osc = ctx.createOscillator();
         var gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.value = 880;
-        gain.gain.setValueAtTime(0.0001, now + offset);
-        gain.gain.exponentialRampToValueAtTime(0.3, now + offset + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.24);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.3, start + 0.02);
+        gain.gain.setValueAtTime(0.3, start + BEEP_ON - 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + BEEP_ON);
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.start(now + offset);
-        osc.stop(now + offset + 0.26);
-      });
+        osc.start(start);
+        osc.stop(start + BEEP_ON + 0.02);
+      }
     }
     function alarm() {
       beep();
-      btnTimer.classList.remove('alarm');
-      void btnTimer.offsetWidth; /* Animation neu anwerfen */
-      btnTimer.classList.add('alarm');
+      [[btnTimer, 'alarm'], [flashEl, 'an']].forEach(function (pair) {
+        pair[0].classList.remove(pair[1]);
+        void pair[0].offsetWidth; /* Animation neu anwerfen */
+        pair[0].classList.add(pair[1]);
+      });
     }
 
     function paintTimer() {
@@ -270,6 +296,7 @@
       if (tick !== null) { clearInterval(tick); tick = null; }
       remaining = TIMER_SECONDS;
       btnTimer.classList.remove('alarm');
+      flashEl.classList.remove('an');
       paintTimer();
     }
     function toggleTimer() {
