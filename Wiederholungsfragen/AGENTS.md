@@ -62,22 +62,33 @@ Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
   davon als Fehlvorstellung/Kollege-behauptet-Format), 4 Rechnung, 5 Transfer
   (Messpraxis, Gerät, Auswertung).
 - **Keine Multiple-Choice** — mündlich beantwortbar, eine Frage pro Block.
-- **Kurz:** Fragentext maximal zwei Sätze, Antwort maximal drei Sätze (bei
-  Rechnungen Ergebnis plus eine Zeile Rechenweg).
+- **Kurz:** Fragentext maximal zwei Sätze; die Antwort als Fließtext maximal
+  drei Sätze (bei Rechnungen Ergebnis plus Rechenweg). Verlangt die Frage eine
+  Aufzählung, wird die Antwort als Liste mit `- ` geschrieben.
 - **Rechnung im Kopf rechenbar:** ein bis zwei Schritte, glatte Zahlen,
   Ergebnisse mit Einheit und sinnvoller Stellenzahl.
 - **Sprache:** Deutsch, Sie-Form, sachlich, keine Füllwörter, keine
   Einleitungen („Nun überlegen Sie…").
-- **Symbole und Einheiten:** nach ISO 80000-1 — `û`, `ū`, `U` (Effektivwert),
-  `k_f`, `k_s`, `u_ss`. Schreibweise „U [V]" ist unzulässig; im Fließtext
-  „U = 230 V", in Tabellen/Grafiken „U in V". Vorsatz so wählen, dass der
-  Zahlenwert zwischen 1 und 999 liegt.
+- **Symbole und Einheiten:** nach ISO 80000-1 und genau in der Schreibweise des
+  Skript-Kapitels. Schreibweise „U [V]" ist unzulässig — Begründung in
+  `Messtechnik/01.01_Einfuehrung.qmd`, Abschnitt „Warum »U [V]« falsch ist und
+  wie es richtig geht" (@sec-mt-klammern): im Fließtext „U = 230 V", in
+  Tabellen und Achsen „U in V". Vorsatz so wählen, dass der Zahlenwert
+  zwischen 1 und 999 liegt.
+- **Indizes und Potenzen immer typografisch**, nie ASCII: `f<sub>a</sub>`,
+  `T<sub>a</sub>`, `U<sub>ms</sub>`, `U<sub>Ref</sub>`, `k<sub>f</sub>`,
+  `u<sub>ss</sub>`, `2<sup>n</sup>`, `U<sup>2</sup>`. Also **nicht** `f_a`,
+  `U_ms` oder `2^n` — das prüft `build_slides.py` und warnt.
+- **Zahlen:** Dezimalkomma (9,8 mV); Tausendertrennung erst ab fünf Ziffern mit
+  schmalem Leerzeichen (10 000); Leerzeichen zwischen Zahlenwert und Einheit
+  (230 V); Rechenzeichen mit Leerzeichen (U = R · I), Malpunkt als `·`.
 - **Messunsicherheit nach GUM:** Schätzwert plus Messunsicherheit; Abweichungen
   heißen **Messabweichung**, nicht „Fehler"; keine „wahrer Wert + Messfehler"-
   Sprechweise.
 - **Kein LaTeX in den Fragen** (kein `$…$`): die Präsentations-HTML läuft ohne
   MathJax/CDN, damit sie offline funktioniert. Erlaubt sind Unicode-Symbole und
-  die Inline-Tags `<sub>`, `<sup>`, `<b>`, `<code>`, `<br>`.
+  die Inline-Tags `<sub>`, `<sup>`, `<b>`, `<code>`, `<br>`. Vergleichszeichen
+  als `&gt;`/`&lt;` schreiben, nicht roh als `<`/`>`.
 - Tabellen vermeiden (rendert die Präsentation nicht); Aufzählungen mit `- `
   sind erlaubt und werden als Liste gesetzt.
 

@@ -103,6 +103,35 @@ def parse_week(path: Path) -> tuple[dict[str, str], list[dict[str, str]]]:
     return meta, questions
 
 
+BRACKET_UNIT_RE = re.compile(r"\w\s*\[(?:[mkM]?V|[mk]?A|[mk]?W|Ω|[kM]?Hz|m?s|µs)\]")
+
+
+def lint(question: dict[str, str]) -> list[str]:
+    """Prueft die Typografie-Regeln aus AGENTS.md (Indizes, Potenzen, Einheiten)."""
+    problems: list[str] = []
+    number = question["number"]
+    for field, label in (("text", "Fragentext"), ("answer", "Antwort")):
+        value = question[field]
+        if "_" in value:
+            problems.append(
+                f"Frage {number}: Unterstrich im {label} — Index als <sub>…</sub> schreiben"
+            )
+        if "^" in value:
+            problems.append(
+                f"Frage {number}: '^' im {label} — Potenz als <sup>…</sup> schreiben"
+            )
+        if "$" in value:
+            problems.append(
+                f"Frage {number}: '$' im {label} — kein LaTeX, Unicode oder <sub>/<sup> verwenden"
+            )
+        bracket = BRACKET_UNIT_RE.search(value)
+        if bracket:
+            problems.append(
+                f"Frage {number}: '{bracket.group(0)}' im {label} — 'U in V' bzw. 'U = 10 V' schreiben"
+            )
+    return problems
+
+
 def title_slide(meta: dict[str, str], total: int) -> str:
     return f"""<section class="slide title active">
       <div class="bar"><span class="kicker">Wiederholung · Woche {meta["woche"]}</span><span>{meta["jahrgang"]}. Jahrgang · {meta["datum"]}</span></div>
@@ -171,6 +200,9 @@ TEMPLATE = """<!DOCTYPE html>
     padding: 0.05em 0.35em; font-family: "Cascadia Mono", Consolas, monospace;
     font-size: 0.92em;
   }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.25em; }
   #ctrl {
     position: fixed; bottom: 0; left: 0; right: 0;
     display: flex; gap: 0.5rem; align-items: center; justify-content: center;
@@ -258,6 +290,9 @@ TEMPLATE = """<!DOCTYPE html>
 
 def build(path: Path) -> Path:
     meta, questions = parse_week(path)
+    for question in questions:
+        for problem in lint(question):
+            print(f"  Warnung: {path.name}: {problem}", file=sys.stderr)
     slides = [title_slide(meta, len(questions))]
     slides += [question_slide(meta, len(questions), q) for q in questions]
     document = (

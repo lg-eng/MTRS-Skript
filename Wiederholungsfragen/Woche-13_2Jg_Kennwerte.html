@@ -47,6 +47,9 @@
     padding: 0.05em 0.35em; font-family: "Cascadia Mono", Consolas, monospace;
     font-size: 0.92em;
   }
+  sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
+  sup { top: -0.45em; }
+  sub { bottom: -0.25em; }
   #ctrl {
     position: fixed; bottom: 0; left: 0; right: 0;
     display: flex; gap: 0.5rem; align-items: center; justify-content: center;
@@ -83,35 +86,39 @@
     <section class="slide">
       <div class="bar"><span class="kicker">Frage 1 / 5 · Reproduktion</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Eine periodische Spannung u(t) wird über drei Kennwerte beschrieben: arithmetischer Mittelwert ū, Gleichrichtwert und Effektivwert U. Erklären Sie in je einem Satz, was jeder dieser Kennwerte angibt.</p></div>
-      <div class="answer hidden"><p>ū ist der Mittelwert über eine volle Periode und beschreibt den Gleichanteil (Offset); bei symmetrischen Signalen ist er 0. Der Gleichrichtwert ist der Mittelwert des Betrags und damit die Grundlage analoger Gleichrichter-Messwerke. U ist der Effektivwert (RMS): jene Gleichspannung, die an einem ohmschen Widerstand dieselbe Leistung umsetzt, P = U²/R.</p>
+      <div class="answer hidden"><ul>
+    <li>ū: Mittelwert über eine volle Periode T — beschreibt den Gleichanteil (Offset), null bei symmetrischen Signalen.</li>
+    <li>Gleichrichtwert: Mittelwert des Betrags — Grundlage analoger Gleichrichter-Messwerke.</li>
+    <li>U: Effektivwert (RMS) — jene Gleichspannung, die an einem ohmschen Widerstand dieselbe Leistung umsetzt, P = U<sup>2</sup>/R.</li>
+    </ul>
         <p class="bezug">Bezug: <code>Messtechnik/01.04_Kennwerte.qmd</code> · @sec-mt-kennwerte</p>
       </div>
     </section>
     <section class="slide">
       <div class="bar"><span class="kicker">Frage 2 / 5 · Verständnis</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Ein analoges Messwerk bildet intern nur den Gleichrichtwert. Warum zeigt es bei einer Sinusspannung trotzdem den Effektivwert an, und wann ist diese Anzeige falsch?</p></div>
-      <div class="answer hidden"><p>Das Messwerk skaliert den Gleichrichtwert mit dem Formfaktor k_f = (û/√2)/(2û/π) ≈ 1,11 hoch — bei Sinus ist das genau das Verhältnis von Effektivwert zu Gleichrichtwert. Falsch wird die Anzeige bei jedem nicht sinusförmigen Verlauf, weil dort ein anderer Formfaktor gilt (Dreieck ≈ 1,15, Rechteck 1,00).</p>
+      <div class="answer hidden"><p>Das Messwerk skaliert den Gleichrichtwert mit dem Formfaktor k<sub>f</sub> = (û/√2)/(2û/π) ≈ 1,11 hoch; bei Sinus ist das genau das Verhältnis von Effektivwert zu Gleichrichtwert. Falsch wird die Anzeige bei jedem nicht sinusförmigen Verlauf, weil dort ein anderer Formfaktor gilt (Dreieck ≈ 1,15, Rechteck 1,00).</p>
         <p class="bezug">Bezug: <code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</p>
       </div>
     </section>
     <section class="slide">
       <div class="bar"><span class="kicker">Frage 3 / 5 · Verständnis (Fehlvorstellung)</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Ein Digitalmultimeter im DC-Bereich zeigt an einer Sinusspannung 0 V an, im AC-Bereich 230 V. Ein Kollege schließt aus den 0 V, dass „keine Spannung anliegt". Nehmen Sie Stellung.</p></div>
-      <div class="answer hidden"><p>Der DC-Bereich zeigt den arithmetischen Mittelwert; bei einer reinen Sinusschwingung ohne Offset ist ū = 0 — die Spannung ist aber vorhanden und pendelt um 0. Ihre Größe liefert der AC-Bereich als Effektivwert (bei nicht sinusförmigen Signalen korrekt nur mit True-RMS-Gerät) oder das Oszilloskop über û und u_ss.</p>
+      <div class="answer hidden"><p>Der DC-Bereich zeigt den arithmetischen Mittelwert; bei einer reinen Sinusschwingung ohne Offset ist ū = 0 — die Spannung ist aber vorhanden und pendelt um 0. Ihre Größe liefert der AC-Bereich als Effektivwert (bei nicht sinusförmigen Signalen korrekt nur mit True-RMS-Gerät) oder das Oszilloskop über û und u<sub>ss</sub>.</p>
         <p class="bezug">Bezug: <code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-mittelwert-int</p>
       </div>
     </section>
     <section class="slide">
       <div class="bar"><span class="kicker">Frage 4 / 5 · Rechnung</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Die Netzspannung ist sinusförmig mit dem Scheitelwert û = 325 V. Berechnen Sie Effektivwert und Gleichrichtwert.</p></div>
-      <div class="answer hidden"><p>U = û/√2 = 325 V / 1,414 ≈ 230 V; Gleichrichtwert = 2û/π = 2 · 325 V / 3,142 ≈ 207 V. Der Effektivwert ist der Wert, den das Multimeter im AC-Bereich anzeigt.</p>
+      <div class="answer hidden"><p>U = û/√2 = 325 V/1,414 ≈ 230 V und Gleichrichtwert = 2û/π = 2 · 325 V/3,142 ≈ 207 V. Der Effektivwert ist der Wert, den das Multimeter im AC-Bereich anzeigt.</p>
         <p class="bezug">Bezug: <code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-scheitel-rms</p>
       </div>
     </section>
     <section class="slide">
       <div class="bar"><span class="kicker">Frage 5 / 5 · Transfer</span><span>Elektrische Kennwerte periodischer Signale</span></div>
-      <div class="frage"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (k_f = 1,11) und wird an ein Dreiecksignal mit û = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
-      <div class="answer hidden"><p>Anzeige = 1,11 · (û/2) = 1,11 · 5,0 V ≈ 5,6 V. Tatsächlich U = û/√3 = 10,0 V / 1,732 ≈ 5,8 V. Das Gerät zeigt daher rund 4 % zu wenig (Messabweichung ≈ −3,9 %) — die Anzeige hängt von der Kurvenform ab, nicht nur von der Amplitude.</p>
+      <div class="frage"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (k<sub>f</sub> = 1,11) und wird an ein Dreiecksignal mit û = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
+      <div class="answer hidden"><p>Anzeige = 1,11 · (û/2) = 1,11 · 5,0 V ≈ 5,6 V, tatsächlich U = û/√3 = 10,0 V/1,732 ≈ 5,8 V. Das Gerät zeigt daher rund 4 % zu wenig (Messabweichung ≈ −3,9 %) — die Anzeige hängt von der Kurvenform ab, nicht nur von der Amplitude.</p>
         <p class="bezug">Bezug: <code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</p>
       </div>
     </section>
