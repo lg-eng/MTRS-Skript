@@ -28,11 +28,19 @@ SITE_URL = "https://lg-eng.github.io/MTRS-Skript/"
 FM_RE = re.compile(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n", re.S)
 QUESTION_RE = re.compile(r"^##[ \t]+Frage[ \t]+(\d+)[ \t]*[\u2014\u2013-][ \t]*(.+?)[ \t]*$", re.M)
 BRACKET_UNIT_RE = re.compile(r"\w\s*\[(?:[mkM]?V|[mk]?A|[mk]?W|Ω|[kM]?Hz|m?s|µs)\]")
+# Groessensymbole laut ISO 80000-1 kursiv; Einheiten (V, A, Hz, s) bleiben aufrecht.
+QUANTITY_SYMBOLS = "UIRPnftuTk"
+SUB_NOT_ITALIC_RE = re.compile(r"(?<![*>])([A-Za-zÄÖÜäöüßΔ])<sub>")
+BARE_SYMBOL_RE = re.compile(r"(?<![*\w<>])([" + QUANTITY_SYMBOLS + r"])(?![*\w<])")
 
 
 def inline(text: str) -> str:
-    """Minimales Inline-Markdown: **fett**, `code`; HTML-Tags bleiben erhalten."""
+    """Minimales Inline-Markdown: **fett**, *kursiv*, `code`; HTML-Tags bleiben.
+
+    *kursiv* traegt die Groessensymbole (ISO 80000-1): *f*<sub>g</sub>.
+    """
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*]+?)\*(?!\*)", r"<i>\1</i>", text)
     text = re.sub(r"`(.+?)`", r"<code>\1</code>", text)
     return text
 
@@ -133,6 +141,14 @@ def lint(question: dict[str, str]) -> list[str]:
         if bracket:
             problems.append(
                 f"Frage {number}: '{bracket.group(0)}' im {label} — 'U in V' bzw. 'U = 10 V' schreiben"
+            )
+        for match in SUB_NOT_ITALIC_RE.finditer(value):
+            problems.append(
+                f"Frage {number}: '{match.group(1)}<sub>' im {label} — Größensymbol kursiv, also *{match.group(1)}*<sub>…</sub> schreiben"
+            )
+        for match in BARE_SYMBOL_RE.finditer(value):
+            problems.append(
+                f"Frage {number}: '{match.group(1)}' im {label} steht aufrecht — Größensymbol als *{match.group(1)}* schreiben"
             )
     return problems
 

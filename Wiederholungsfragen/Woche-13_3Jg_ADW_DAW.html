@@ -119,8 +119,8 @@
       <div class="recap"><p>Nennen Sie die vier Teilschritte der Wandlung zwischen analogem Signal und digitalem Code in der richtigen Reihenfolge und sagen Sie zu jedem Schritt in einer Zeile, was passiert.</p></div>
       <div class="loesung">
         <p class="answer-head">Lösung</p><ul>
-    <li>Abtastung: Der Momentanwert wird zu festen Zeitpunkten im Abstand T<sub>a</sub> erfasst.</li>
-    <li>Quantisierung: Der Abtastwert wird auf 2<sup>n</sup> Stufen gerundet.</li>
+    <li>Abtastung: Der Momentanwert wird zu festen Zeitpunkten im Abstand <i>T</i><sub>a</sub> erfasst.</li>
+    <li>Quantisierung: Der Abtastwert wird auf 2<sup><i>n</i></sup> Stufen gerundet.</li>
     <li>Codierung: Jede Stufe bekommt einen Binärcode.</li>
     <li>Halten: Der DAW hält den Stufenwert bis zum nächsten Abtastwert (Treppenform); erst ein Rekonstruktions-Tiefpass glättet das Signal.</li>
     </ul>
@@ -129,14 +129,14 @@
     </section>
     <section class="slide" id="frage-2">
       <div class="bar"><span class="kicker">Frage 2 / 5 · Verständnis</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
-      <div class="frage"><p>Ein Messsignal enthält Frequenzanteile bis f<sub>g</sub> = 4,5 kHz. Wie hoch muss die Abtastfrequenz mindestens sein, und was passiert, wenn sie darunter liegt?</p></div>
+      <div class="frage"><p>Ein Messsignal enthält Frequenzanteile bis <i>f</i><sub>g</sub> = 4,5 kHz. Wie hoch muss die Abtastfrequenz mindestens sein, und was passiert, wenn sie darunter liegt?</p></div>
       <p class="next-hint">→ Lösung</p>
     </section>
     <section class="slide" id="loesung-2">
       <div class="bar"><span class="kicker">Lösung 2 / 5 · Verständnis</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
-      <div class="recap"><p>Ein Messsignal enthält Frequenzanteile bis f<sub>g</sub> = 4,5 kHz. Wie hoch muss die Abtastfrequenz mindestens sein, und was passiert, wenn sie darunter liegt?</p></div>
+      <div class="recap"><p>Ein Messsignal enthält Frequenzanteile bis <i>f</i><sub>g</sub> = 4,5 kHz. Wie hoch muss die Abtastfrequenz mindestens sein, und was passiert, wenn sie darunter liegt?</p></div>
       <div class="loesung">
-        <p class="answer-head">Lösung</p><p>Nach dem Abtasttheorem gilt f<sub>a</sub> &gt; 2 f<sub>g</sub>, hier also mehr als 9 kHz — in der Praxis mit Reserve und vorgeschaltetem Anti-Aliasing-Filter. Liegt f<sub>a</sub> darunter, entsteht Aliasing: tiefe Spiegelfrequenzen täuschen Signalanteile vor, die im Original nicht vorhanden sind, und lassen sich nachträglich nicht zuverlässig entfernen.</p>
+        <p class="answer-head">Lösung</p><p>Nach dem Abtasttheorem gilt <i>f</i><sub>a</sub> &gt; 2 <i>f</i><sub>g</sub>, hier also mehr als 9 kHz — in der Praxis mit Reserve und vorgeschaltetem Anti-Aliasing-Filter. Liegt <i>f</i><sub>a</sub> darunter, entsteht Aliasing: tiefe Spiegelfrequenzen täuschen Signalanteile vor, die im Original nicht vorhanden sind, und lassen sich nachträglich nicht zuverlässig entfernen.</p>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-abtasttheorem" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-abtasttheorem</a></p>
     </section>
@@ -149,31 +149,31 @@
       <div class="bar"><span class="kicker">Lösung 3 / 5 · Verständnis (Fehlvorstellung)</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
       <div class="recap"><p>Ein Kollege will einen größeren Messbereich dadurch erschlagen, dass er statt eines 10-Bit- einen 16-Bit-Wandler einsetzt. Nehmen Sie Stellung.</p></div>
       <div class="loesung">
-        <p class="answer-head">Lösung</p><p>Das funktioniert nicht: n Bit teilen den von Beschaltung und Referenz vorgegebenen Messbereich U<sub>ms</sub> in 2<sup>n</sup> Stufen, ΔU = U<sub>ms</sub>/2<sup>n</sup>. Mehr Bits verkleinern nur die Stufe, den Messbereich ändern sie nicht. Außerdem ist Auflösung nicht Genauigkeit — Offset-, Verstärkungs- und Linearitätsfehler bleiben und bestimmen die Messunsicherheit.</p>
+        <p class="answer-head">Lösung</p><p>Das funktioniert nicht: <i>n</i> Bit teilen den von Beschaltung und Referenz vorgegebenen Messbereich <i>U</i><sub>ms</sub> in 2<sup><i>n</i></sup> Stufen, Δ<i>U</i> = <i>U</i><sub>ms</sub>/2<sup><i>n</i></sup>. Mehr Bits verkleinern nur die Stufe, den Messbereich ändern sie nicht. Außerdem ist Auflösung nicht Genauigkeit — Offset-, Verstärkungs- und Linearitätsfehler bleiben und bestimmen die Messunsicherheit.</p>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-lsb" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-lsb</a></p>
     </section>
     <section class="slide" id="frage-4">
       <div class="bar"><span class="kicker">Frage 4 / 5 · Rechnung</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
-      <div class="frage"><p>Ein 10-Bit-ADW arbeitet im Messbereich 0 V bis 10 V. Berechnen Sie die Quantisierungsstufe ΔU, den maximalen Quantisierungsfehler ΔQ und dessen Standardunsicherheit nach GUM.</p></div>
+      <div class="frage"><p>Ein 10-Bit-ADW arbeitet im Messbereich 0 V bis 10 V. Berechnen Sie die Quantisierungsstufe Δ<i>U</i>, den maximalen Quantisierungsfehler Δ<i>Q</i> und dessen Standardunsicherheit nach GUM.</p></div>
       <p class="next-hint">→ Lösung</p>
     </section>
     <section class="slide" id="loesung-4">
       <div class="bar"><span class="kicker">Lösung 4 / 5 · Rechnung</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
-      <div class="recap"><p>Ein 10-Bit-ADW arbeitet im Messbereich 0 V bis 10 V. Berechnen Sie die Quantisierungsstufe ΔU, den maximalen Quantisierungsfehler ΔQ und dessen Standardunsicherheit nach GUM.</p></div>
+      <div class="recap"><p>Ein 10-Bit-ADW arbeitet im Messbereich 0 V bis 10 V. Berechnen Sie die Quantisierungsstufe Δ<i>U</i>, den maximalen Quantisierungsfehler Δ<i>Q</i> und dessen Standardunsicherheit nach GUM.</p></div>
       <div class="loesung">
-        <p class="answer-head">Lösung</p><p>ΔU = U<sub>ms</sub>/2<sup>n</sup> = 10 V/1024 ≈ 9,8 mV und ΔQ = ±ΔU/2 ≈ ±4,9 mV. Nach GUM Typ B mit Rechteckverteilung im Intervall ±ΔU/2 beträgt die Standardunsicherheit u = ΔU/√12 ≈ 2,8 mV.</p>
+        <p class="answer-head">Lösung</p><p>Δ<i>U</i> = <i>U</i><sub>ms</sub>/2<sup><i>n</i></sup> = 10 V/1024 ≈ 9,8 mV und Δ<i>Q</i> = ±Δ<i>U</i>/2 ≈ ±4,9 mV. Nach GUM Typ B mit Rechteckverteilung im Intervall ±Δ<i>U</i>/2 beträgt die Standardunsicherheit <i>u</i> = Δ<i>U</i>/√12 ≈ 2,8 mV.</p>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.06_ADW_DAW.html#eq-quantisierungsfehler" target="_blank" rel="noopener"><code>Messtechnik/01.06_ADW_DAW.qmd</code> · @eq-quantisierungsfehler</a></p>
     </section>
     <section class="slide" id="frage-5">
       <div class="bar"><span class="kicker">Frage 5 / 5 · Transfer</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
-      <div class="frage"><p>Ein 4-Bit-SAR-Wandler hat U<sub>Ref</sub> = 10 V, am Eingang liegen 7,3 V. Welchen Code liefern die vier Bitentscheidungen, und wie groß ist die Abweichung zum Eingangswert?</p></div>
+      <div class="frage"><p>Ein 4-Bit-SAR-Wandler hat <i>U</i><sub>Ref</sub> = 10 V, am Eingang liegen 7,3 V. Welchen Code liefern die vier Bitentscheidungen, und wie groß ist die Abweichung zum Eingangswert?</p></div>
       <p class="next-hint">→ Lösung</p>
     </section>
     <section class="slide" id="loesung-5">
       <div class="bar"><span class="kicker">Lösung 5 / 5 · Transfer</span><span>ADW–DAW — Grundlagen und Kenngrößen</span></div>
-      <div class="recap"><p>Ein 4-Bit-SAR-Wandler hat U<sub>Ref</sub> = 10 V, am Eingang liegen 7,3 V. Welchen Code liefern die vier Bitentscheidungen, und wie groß ist die Abweichung zum Eingangswert?</p></div>
+      <div class="recap"><p>Ein 4-Bit-SAR-Wandler hat <i>U</i><sub>Ref</sub> = 10 V, am Eingang liegen 7,3 V. Welchen Code liefern die vier Bitentscheidungen, und wie groß ist die Abweichung zum Eingangswert?</p></div>
       <div class="loesung">
         <p class="answer-head">Lösung</p><p>1000 (5,000 V) bleibt, 1100 (7,500 V) ist zu hoch → 0, 1010 (6,250 V) bleibt, 1011 (6,875 V) bleibt — Code 1011, also 6,875 V. Die Abweichung beträgt ≈ 0,4 V und liegt damit unter einer Stufe von 0,625 V; der SAR-Wandler rundet ab und bleibt bis zu 1 LSB unter dem Eingangswert.</p>
       </div>

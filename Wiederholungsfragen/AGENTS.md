@@ -84,10 +84,15 @@ Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
   wie es richtig geht" (@sec-mt-klammern): im Fließtext „U = 230 V", in
   Tabellen und Achsen „U in V". Vorsatz so wählen, dass der Zahlenwert
   zwischen 1 und 999 liegt.
-- **Indizes und Potenzen immer typografisch**, nie ASCII: `f<sub>a</sub>`,
-  `T<sub>a</sub>`, `U<sub>ms</sub>`, `U<sub>Ref</sub>`, `k<sub>f</sub>`,
-  `u<sub>ss</sub>`, `2<sup>n</sup>`, `U<sup>2</sup>`. Also **nicht** `f_a`,
-  `U_ms` oder `2^n` — das prüft `build_slides.py` und warnt.
+- **Indizes und Potenzen immer typografisch**, nie ASCII: `*f*<sub>a</sub>`,
+  `*T*<sub>a</sub>`, `*U*<sub>ms</sub>`, `*U*<sub>Ref</sub>`, `*k*<sub>f</sub>`,
+  `*u*<sub>ss</sub>`, `2<sup>*n*</sup>`, `*U*<sup>2</sup>`. Also **nicht**
+  `f_a`, `U_ms` oder `2^n` — das prüft `build_slides.py` und warnt.
+- **Größensymbole kursiv** (ISO 80000-1): `*U*`, `*I*`, `*R*`, `*P*`, `*n*`,
+  `*f*`, `*t*`, `*û*`, `*ū*`, `Δ*U*`, `*u*(*t*)`. Aufrecht bleiben Einheiten
+  (`V`, `mV`, `kHz`, `s`), beschreibende Indizes (`g`, `a`, `ms`, `Ref`) und
+  Abkürzungen (`RMS`, `LSB`). `*…*` wird beim Bauen zu `<i>…</i>`; ein
+  aufrecht gesetztes Größensymbol erzeugt die Warnung „steht aufrecht".
 - **Zahlen:** Dezimalkomma (9,8 mV); Tausendertrennung erst ab fünf Ziffern mit
   schmalem Leerzeichen (10 000); Leerzeichen zwischen Zahlenwert und Einheit
   (230 V); Rechenzeichen mit Leerzeichen (U = R · I), Malpunkt als `·`.

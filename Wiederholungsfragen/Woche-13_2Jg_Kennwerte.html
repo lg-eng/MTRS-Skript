@@ -111,17 +111,17 @@
     </section>
     <section class="slide" id="frage-1">
       <div class="bar"><span class="kicker">Frage 1 / 5 · Reproduktion</span><span>Elektrische Kennwerte periodischer Signale</span></div>
-      <div class="frage"><p>Eine periodische Spannung u(t) wird über drei Kennwerte beschrieben: arithmetischer Mittelwert ū, Gleichrichtwert und Effektivwert U. Erklären Sie in je einem Satz, was jeder dieser Kennwerte angibt.</p></div>
+      <div class="frage"><p>Eine periodische Spannung <i>u</i>(<i>t</i>) wird über drei Kennwerte beschrieben: arithmetischer Mittelwert <i>ū</i>, Gleichrichtwert und Effektivwert <i>U</i>. Erklären Sie in je einem Satz, was jeder dieser Kennwerte angibt.</p></div>
       <p class="next-hint">→ Lösung</p>
     </section>
     <section class="slide" id="loesung-1">
       <div class="bar"><span class="kicker">Lösung 1 / 5 · Reproduktion</span><span>Elektrische Kennwerte periodischer Signale</span></div>
-      <div class="recap"><p>Eine periodische Spannung u(t) wird über drei Kennwerte beschrieben: arithmetischer Mittelwert ū, Gleichrichtwert und Effektivwert U. Erklären Sie in je einem Satz, was jeder dieser Kennwerte angibt.</p></div>
+      <div class="recap"><p>Eine periodische Spannung <i>u</i>(<i>t</i>) wird über drei Kennwerte beschrieben: arithmetischer Mittelwert <i>ū</i>, Gleichrichtwert und Effektivwert <i>U</i>. Erklären Sie in je einem Satz, was jeder dieser Kennwerte angibt.</p></div>
       <div class="loesung">
         <p class="answer-head">Lösung</p><ul>
-    <li>ū: Mittelwert über eine volle Periode T — beschreibt den Gleichanteil (Offset), null bei symmetrischen Signalen.</li>
+    <li><i>ū</i>: Mittelwert über eine volle Periode <i>T</i> — beschreibt den Gleichanteil (Offset), null bei symmetrischen Signalen.</li>
     <li>Gleichrichtwert: Mittelwert des Betrags — Grundlage analoger Gleichrichter-Messwerke.</li>
-    <li>U: Effektivwert (RMS) — jene Gleichspannung, die an einem ohmschen Widerstand dieselbe Leistung umsetzt, P = U<sup>2</sup>/R.</li>
+    <li><i>U</i>: Effektivwert (RMS) — jene Gleichspannung, die an einem ohmschen Widerstand dieselbe Leistung umsetzt, <i>P</i> = <i>U</i><sup>2</sup>/<i>R</i>.</li>
     </ul>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#sec-mt-kennwerte" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @sec-mt-kennwerte</a></p>
@@ -135,7 +135,7 @@
       <div class="bar"><span class="kicker">Lösung 2 / 5 · Verständnis</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="recap"><p>Ein analoges Messwerk bildet intern nur den Gleichrichtwert. Warum zeigt es bei einer Sinusspannung trotzdem den Effektivwert an, und wann ist diese Anzeige falsch?</p></div>
       <div class="loesung">
-        <p class="answer-head">Lösung</p><p>Das Messwerk skaliert den Gleichrichtwert mit dem Formfaktor k<sub>f</sub> = (û/√2)/(2û/π) ≈ 1,11 hoch; bei Sinus ist das genau das Verhältnis von Effektivwert zu Gleichrichtwert. Falsch wird die Anzeige bei jedem nicht sinusförmigen Verlauf, weil dort ein anderer Formfaktor gilt (Dreieck ≈ 1,15, Rechteck 1,00).</p>
+        <p class="answer-head">Lösung</p><p>Das Messwerk skaliert den Gleichrichtwert mit dem Formfaktor <i>k</i><sub>f</sub> = (<i>û</i>/√2)/(2<i>û</i>/π) ≈ 1,11 hoch; bei Sinus ist das genau das Verhältnis von Effektivwert zu Gleichrichtwert. Falsch wird die Anzeige bei jedem nicht sinusförmigen Verlauf, weil dort ein anderer Formfaktor gilt (Dreieck ≈ 1,15, Rechteck 1,00).</p>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-formfaktor" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</a></p>
     </section>
@@ -148,33 +148,33 @@
       <div class="bar"><span class="kicker">Lösung 3 / 5 · Verständnis (Fehlvorstellung)</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="recap"><p>Ein Digitalmultimeter im DC-Bereich zeigt an einer Sinusspannung 0 V an, im AC-Bereich 230 V. Ein Kollege schließt aus den 0 V, dass „keine Spannung anliegt". Nehmen Sie Stellung.</p></div>
       <div class="loesung">
-        <p class="answer-head">Lösung</p><p>Der DC-Bereich zeigt den arithmetischen Mittelwert; bei einer reinen Sinusschwingung ohne Offset ist ū = 0 — die Spannung ist aber vorhanden und pendelt um 0. Ihre Größe liefert der AC-Bereich als Effektivwert (bei nicht sinusförmigen Signalen korrekt nur mit True-RMS-Gerät) oder das Oszilloskop über û und u<sub>ss</sub>.</p>
+        <p class="answer-head">Lösung</p><p>Der DC-Bereich zeigt den arithmetischen Mittelwert; bei einer reinen Sinusschwingung ohne Offset ist <i>ū</i> = 0 — die Spannung ist aber vorhanden und pendelt um 0. Ihre Größe liefert der AC-Bereich als Effektivwert (bei nicht sinusförmigen Signalen korrekt nur mit True-RMS-Gerät) oder das Oszilloskop über <i>û</i> und <i>u</i><sub>ss</sub>.</p>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-mittelwert-int" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-mittelwert-int</a></p>
     </section>
     <section class="slide" id="frage-4">
       <div class="bar"><span class="kicker">Frage 4 / 5 · Rechnung</span><span>Elektrische Kennwerte periodischer Signale</span></div>
-      <div class="frage"><p>Die Netzspannung ist sinusförmig mit dem Scheitelwert û = 325 V. Berechnen Sie Effektivwert und Gleichrichtwert.</p></div>
+      <div class="frage"><p>Die Netzspannung ist sinusförmig mit dem Scheitelwert <i>û</i> = 325 V. Berechnen Sie Effektivwert und Gleichrichtwert.</p></div>
       <p class="next-hint">→ Lösung</p>
     </section>
     <section class="slide" id="loesung-4">
       <div class="bar"><span class="kicker">Lösung 4 / 5 · Rechnung</span><span>Elektrische Kennwerte periodischer Signale</span></div>
-      <div class="recap"><p>Die Netzspannung ist sinusförmig mit dem Scheitelwert û = 325 V. Berechnen Sie Effektivwert und Gleichrichtwert.</p></div>
+      <div class="recap"><p>Die Netzspannung ist sinusförmig mit dem Scheitelwert <i>û</i> = 325 V. Berechnen Sie Effektivwert und Gleichrichtwert.</p></div>
       <div class="loesung">
-        <p class="answer-head">Lösung</p><p>U = û/√2 = 325 V/1,414 ≈ 230 V und Gleichrichtwert = 2û/π = 2 · 325 V/3,142 ≈ 207 V. Der Effektivwert ist der Wert, den das Multimeter im AC-Bereich anzeigt.</p>
+        <p class="answer-head">Lösung</p><p><i>U</i> = <i>û</i>/√2 = 325 V/1,414 ≈ 230 V und Gleichrichtwert = 2<i>û</i>/π = 2 · 325 V/3,142 ≈ 207 V. Der Effektivwert ist der Wert, den das Multimeter im AC-Bereich anzeigt.</p>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-scheitel-rms" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-scheitel-rms</a></p>
     </section>
     <section class="slide" id="frage-5">
       <div class="bar"><span class="kicker">Frage 5 / 5 · Transfer</span><span>Elektrische Kennwerte periodischer Signale</span></div>
-      <div class="frage"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (k<sub>f</sub> = 1,11) und wird an ein Dreiecksignal mit û = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
+      <div class="frage"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (<i>k</i><sub>f</sub> = 1,11) und wird an ein Dreiecksignal mit <i>û</i> = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
       <p class="next-hint">→ Lösung</p>
     </section>
     <section class="slide" id="loesung-5">
       <div class="bar"><span class="kicker">Lösung 5 / 5 · Transfer</span><span>Elektrische Kennwerte periodischer Signale</span></div>
-      <div class="recap"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (k<sub>f</sub> = 1,11) und wird an ein Dreiecksignal mit û = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
+      <div class="recap"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (<i>k</i><sub>f</sub> = 1,11) und wird an ein Dreiecksignal mit <i>û</i> = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
       <div class="loesung">
-        <p class="answer-head">Lösung</p><p>Anzeige = 1,11 · (û/2) = 1,11 · 5,0 V ≈ 5,6 V, tatsächlich U = û/√3 = 10,0 V/1,732 ≈ 5,8 V. Das Gerät zeigt daher rund 4 % zu wenig (Messabweichung ≈ −3,9 %) — die Anzeige hängt von der Kurvenform ab, nicht nur von der Amplitude.</p>
+        <p class="answer-head">Lösung</p><p>Anzeige = 1,11 · (<i>û</i>/2) = 1,11 · 5,0 V ≈ 5,6 V, tatsächlich <i>U</i> = <i>û</i>/√3 = 10,0 V/1,732 ≈ 5,8 V. Das Gerät zeigt daher rund 4 % zu wenig (Messabweichung ≈ −3,9 %) — die Anzeige hängt von der Kurvenform ab, nicht nur von der Amplitude.</p>
       </div>
       <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-formfaktor" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</a></p>
     </section>
