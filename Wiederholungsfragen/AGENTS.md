@@ -1,0 +1,97 @@
+# AGENTS.md — Wiederholungsfragen
+
+Wiederholungsfragen für den Einstieg in die Doppelstunde (Raster „5–10
+Wiederholungsfragen, ca. 5 Minuten", siehe `Anhang/xx_Jahresplanung.qmd`).
+
+**Dieser Ordner ist versioniert, aber nicht Teil des Quarto-Books:** keine Datei
+steht in `_quarto.yml`, und alle Quellen sind `.md` (nie `.qmd`), damit
+`quarto render` sie nicht anfasst. Nichts in `_quarto.yml`, `chapters:` oder
+`resources:` eintragen — die Fragen sind Unterrichtsmaterial, kein Buchinhalt.
+
+## 1. Auftrag
+
+- Pro Unterrichtswoche **genau 5 Fragen** zum Stoff der **Vorwoche(n)**. Nie
+  neuer Stoff, nie das Tagesthema derselben Einheit.
+- Das Thema gibt der Owner von Woche zu Woche vor. Vorlage für die Auswahl ist
+  die Lehrstoffverteilung (`Anhang/xx_Jahresplanung.qmd`, Abschnitt 4) plus das
+  tatsächlich vorhandene Skript-Kapitel.
+- Jede Woche eine neue Datei; alte Dateien bleiben unverändert (Archiv, wird
+  nicht nachträglich „aufgeräumt").
+
+## 2. Dateiname und Ablage
+
+`Woche-NN_<Jg>Jg_<Thema>.md`, z. B. `Woche-13_2Jg_Kennwerte.md`.
+Mehrere Jahrgänge in derselben Woche → je Jahrgang eine eigene Datei.
+Die Präsentations-HTML heißt gleich wie die Quelle (`.html` statt `.md`).
+
+## 3. Aufbau der Datei
+
+```markdown
+---
+woche: 13
+datum: 2026-12-07
+jahrgang: 2
+thema: Elektrische Kennwerte periodischer Signale
+skript: Messtechnik/01.04_Kennwerte.qmd
+---
+
+## Frage 1 — Reproduktion
+
+Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
+
+**Antwort:** Erwartungshorizont, ein bis drei Sätze.
+
+**Bezug:** `Messtechnik/01.04_Kennwerte.qmd` · @sec-mt-kennwerte
+```
+
+- Frontmatter-Schlüssel fix: `woche`, `datum`, `jahrgang`, `thema`, `skript`.
+- Jede Frage beginnt mit `## Frage <n> — <Typ>`; Nummerierung 1–5.
+- Genau ein `**Antwort:**`- und ein `**Bezug:**`-Block pro Frage. Fehlt einer,
+  bricht `build_slides.py` mit Fehler ab — das ist Absicht (Linter).
+- `**Bezug:**` nennt Skriptpfad in Backticks und den Anker `@sec-…`, damit jede
+  Frage im Skript nachprüfbar ist.
+
+## 4. Regeln für die Fragen
+
+- **Progression über die 5 Fragen:** 1 Reproduktion, 2–3 Verständnis (eine
+  davon als Fehlvorstellung/Kollege-behauptet-Format), 4 Rechnung, 5 Transfer
+  (Messpraxis, Gerät, Auswertung).
+- **Keine Multiple-Choice** — mündlich beantwortbar, eine Frage pro Block.
+- **Kurz:** Fragentext maximal zwei Sätze, Antwort maximal drei Sätze (bei
+  Rechnungen Ergebnis plus eine Zeile Rechenweg).
+- **Rechnung im Kopf rechenbar:** ein bis zwei Schritte, glatte Zahlen,
+  Ergebnisse mit Einheit und sinnvoller Stellenzahl.
+- **Sprache:** Deutsch, Sie-Form, sachlich, keine Füllwörter, keine
+  Einleitungen („Nun überlegen Sie…").
+- **Symbole und Einheiten:** nach ISO 80000-1 — `û`, `ū`, `U` (Effektivwert),
+  `k_f`, `k_s`, `u_ss`. Schreibweise „U [V]" ist unzulässig; im Fließtext
+  „U = 230 V", in Tabellen/Grafiken „U in V". Vorsatz so wählen, dass der
+  Zahlenwert zwischen 1 und 999 liegt.
+- **Messunsicherheit nach GUM:** Schätzwert plus Messunsicherheit; Abweichungen
+  heißen **Messabweichung**, nicht „Fehler"; keine „wahrer Wert + Messfehler"-
+  Sprechweise.
+- **Kein LaTeX in den Fragen** (kein `$…$`): die Präsentations-HTML läuft ohne
+  MathJax/CDN, damit sie offline funktioniert. Erlaubt sind Unicode-Symbole und
+  die Inline-Tags `<sub>`, `<sup>`, `<b>`, `<code>`, `<br>`.
+- Tabellen vermeiden (rendert die Präsentation nicht); Aufzählungen mit `- `
+  sind erlaubt und werden als Liste gesetzt.
+
+## 5. Präsentieren
+
+- Bauen: `uv run --frozen python Wiederholungsfragen/build_slides.py`
+  (ohne Argument: alle `Woche-*.md`; mit Argument: nur diese Dateien).
+  Reines Python-Standardlib, kein Quarto, kein Netz.
+- Die erzeugte `Woche-….html` **mitcommitten** — dann ist die Präsentation auch
+  ohne Python lauffähig (Beamer-Rechner, Tablet). Nach jeder Textänderung neu
+  bauen, sonst zeigt die HTML den alten Stand.
+- Bedienung: `→`/`Leertaste` nächste Frage, `←` zurück, `A` Antwort einblenden,
+  `F` Vollbild, `Pos1`/`Ende` Anfang/Ende; dieselben Aktionen als Buttons unten.
+  `Strg+P` druckt alle Fragen inklusive Antworten als PDF.
+
+## 6. Vor dem Commit prüfen
+
+1. `build_slides.py` läuft ohne Fehler und ohne Warnungen durch.
+2. Fünf Fragen, Typen in der Reihenfolge aus Abschnitt 4.
+3. Zahlen nachgerechnet (Rechnung notfalls im Chunk/Interpreter gegenprüfen).
+4. `git status` zeigt keine Änderung an `_quarto.yml` und keine Änderung in
+   bereits committeten Wochen.
