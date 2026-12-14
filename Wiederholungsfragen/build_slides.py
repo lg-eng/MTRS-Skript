@@ -5,11 +5,11 @@
 
 Ohne Argumente werden alle Woche-*.md im Ordner gebaut. Reines Python-Standardlib:
 kein Quarto, kein CDN, die HTML laeuft offline per Doppelklick im Browser.
-Formatregen und Bedienung siehe AGENTS.md im selben Ordner.
 
-Die Seite funktioniert auch ohne JavaScript: dann stehen alle Fragen
-untereinander, und der Loesungsteil laesst sich ueber das native
-<details>-Element aufklappen.
+Ablauf pro Frage: erst die Frage, dann die Loesung mit Link ins Skriptum
+(Frage 1, Loesung 1, Frage 2, Loesung 2, ...). Alles ist immer sichtbar, die
+Seite funktioniert auch ohne JavaScript (dann stehen alle Folien untereinander).
+Formatregen siehe AGENTS.md im selben Ordner.
 """
 from __future__ import annotations
 
@@ -154,27 +154,32 @@ def title_slide(meta: dict[str, str], total: int) -> str:
     return f"""<section class="slide title active">
       <div class="bar"><span class="kicker">Wiederholung · Woche {meta["woche"]}</span><span>{meta["jahrgang"]}. Jahrgang · {meta["datum"]}</span></div>
       <h1>{inline(meta["thema"])}</h1>
-      <p class="meta">{total} Fragen · Skript: <code>{meta["skript"]}</code></p>
-      <p class="keys">→ nächste Frage &nbsp;·&nbsp; A oder Klick auf „Lösung anzeigen" &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
-      <p class="keys">Jede Lösung verlinkt die zugehörige Stelle im Skriptum.</p>
+      <p class="meta">{total} Fragen, jede mit eigener Lösungsfolie · Skript: <code>{meta["skript"]}</code></p>
+      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
+      <p class="keys">Jede Lösungsfolie verlinkt die zugehörige Stelle im Skriptum.</p>
     </section>"""
 
 
 def question_slide(meta: dict[str, str], total: int, q: dict[str, str]) -> str:
+    return f"""<section class="slide" id="frage-{q["number"]}">
+      <div class="bar"><span class="kicker">Frage {q["number"]} / {total} · {q["kind"]}</span><span>{meta["thema"]}</span></div>
+      <div class="frage">{md_to_html(q["text"])}</div>
+      <p class="next-hint">→ Lösung</p>
+    </section>"""
+
+
+def answer_slide(meta: dict[str, str], total: int, q: dict[str, str]) -> str:
     reference = inline(q["reference"])
     url = script_url(q["reference"])
     if url:
         reference = f'<a href="{url}" target="_blank" rel="noopener">{reference}</a>'
-    return f"""<section class="slide" id="frage-{q["number"]}">
-      <div class="bar"><span class="kicker">Frage {q["number"]} / {total} · {q["kind"]}</span><span>{meta["thema"]}</span></div>
-      <div class="frage">{md_to_html(q["text"])}</div>
-      <details class="answer">
-        <summary><span class="summary-label">Lösung anzeigen</span></summary>
-        <div class="answer-body">
-          <p class="answer-head">Lösung</p>{md_to_html(q["answer"])}
-          <p class="bezug">Im Skriptum nachlesen: {reference}</p>
-        </div>
-      </details>
+    return f"""<section class="slide" id="loesung-{q["number"]}">
+      <div class="bar"><span class="kicker">Lösung {q["number"]} / {total} · {q["kind"]}</span><span>{meta["thema"]}</span></div>
+      <div class="recap">{md_to_html(q["text"])}</div>
+      <div class="loesung">
+        <p class="answer-head">Lösung</p>{md_to_html(q["answer"])}
+      </div>
+      <p class="bezug">Im Skriptum nachlesen: {reference}</p>
     </section>"""
 
 
@@ -197,14 +202,14 @@ TEMPLATE = """<!DOCTYPE html>
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
     line-height: 1.35;
   }
-  /* Grundzustand ohne JavaScript: alle Fragen untereinander, scrollbar. */
+  /* Grundzustand ohne JavaScript: alle Folien untereinander, scrollbar. */
   #deck { min-height: 100vh; }
   .slide {
     display: flex; flex-direction: column; justify-content: center;
-    gap: clamp(0.8rem, 2vw, 1.6rem); min-height: 100vh;
+    gap: clamp(0.7rem, 1.7vw, 1.3rem); min-height: 100vh;
     padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6rem);
   }
-  /* Mit JavaScript: Folienmodus, eine Frage pro Bildschirm. */
+  /* Mit JavaScript: Folienmodus, eine Folie pro Bildschirm. */
   html.js #deck { height: 100vh; min-height: 0; }
   html.js .slide { display: none; height: 100%; min-height: 0; padding-bottom: 5rem; }
   html.js .slide.active { display: flex; }
@@ -219,33 +224,33 @@ TEMPLATE = """<!DOCTYPE html>
   .title .meta, .title .keys { margin: 0; color: var(--muted); font-size: clamp(0.95rem, 1.6vw, 1.2rem); }
   .title .keys { margin-top: 0.8rem; }
   .frage { font-size: clamp(1.5rem, 3.4vw, 2.8rem); font-weight: 500; }
-  .frage p, .answer-body p { margin: 0 0 0.6em; }
-  .frage ul, .answer-body ul { margin: 0 0 0.6em; padding-left: 1.2em; }
-  details.answer {
+  .frage p, .recap p, .loesung p { margin: 0 0 0.6em; }
+  .frage ul, .loesung ul { margin: 0 0 0.6em; padding-left: 1.2em; }
+  .next-hint {
+    margin: 0; align-self: flex-end; color: var(--muted);
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+  }
+  .recap {
+    color: var(--muted); font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+    border-left: 3px solid var(--line); padding-left: 0.8em;
+  }
+  .loesung {
     background: var(--answer-bg); border-left: 5px solid var(--accent);
-    border-radius: 0 6px 6px 0; font-size: clamp(1rem, 1.7vw, 1.5rem);
+    border-radius: 0 6px 6px 0; padding: clamp(0.9rem, 1.8vw, 1.5rem) clamp(1rem, 2vw, 1.8rem);
+    font-size: clamp(1.1rem, 2vw, 1.7rem); color: #14202b;
   }
-  details.answer > summary {
-    cursor: pointer; padding: 0.6em 1em; list-style: none;
-    font-size: clamp(0.9rem, 1.4vw, 1.15rem); font-weight: 600;
-    letter-spacing: 0.04em; color: var(--accent);
-  }
-  details.answer > summary::-webkit-details-marker { display: none; }
-  details.answer > summary::before { content: "▸ "; }
-  details.answer[open] > summary::before { content: "▾ "; }
-  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
-  .summary-label { text-transform: none; }
-  .answer-body { padding: 0.9em 1em 1em; color: #14202b; }
+  .loesung .answer-head { margin: 0 0 0.35em; }
   .answer-head {
-    margin: 0 0 0.35em; font-size: 0.68em; font-weight: 700;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+    font-size: 0.62em; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
   }
-  .bezug { margin: 0.9em 0 0; font-size: 0.8em; color: var(--muted); }
+  .bezug { margin: 0; font-size: clamp(0.85rem, 1.3vw, 1.05rem); color: var(--muted); }
   .bezug a {
-    color: var(--accent); text-decoration: none; font-weight: 600;
-    border-bottom: 1px solid currentColor;
+    display: inline-block; padding: 0.4em 0.9em; border-radius: 6px;
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--accent); font-weight: 600; text-decoration: none;
   }
-  .bezug a:hover { color: #2f6cb5; }
+  .bezug a:hover { border-color: var(--accent); }
   code {
     background: rgba(90, 143, 214, 0.14); border-radius: 4px;
     padding: 0.05em 0.35em; font-family: "Cascadia Mono", Consolas, monospace;
@@ -273,10 +278,8 @@ TEMPLATE = """<!DOCTYPE html>
       display: flex !important; height: auto; min-height: 0; padding: 1.5cm 1.2cm;
       page-break-after: always; break-after: page;
     }
-    details.answer { display: block; }
-    details.answer::details-content { content-visibility: visible !important; }
-    details.answer > .answer-body { display: block !important; }
-    .bezug a { border-bottom: none; }
+    .next-hint { display: none; }
+    .bezug a { border: none; padding: 0; background: none; }
     .bezug a::after { content: " (" attr(href) ")"; word-break: break-all; font-weight: 400; }
     body { background: #fff; }
   }
@@ -288,7 +291,6 @@ TEMPLATE = """<!DOCTYPE html>
   </main>
   <nav id="ctrl">
     <button id="btn-prev" type="button" title="zurück (Pfeil links)">‹ Zurück</button>
-    <button id="btn-answer" type="button" title="Lösung ein-/ausblenden (A)">Lösung</button>
     <button id="btn-next" type="button" title="weiter (Pfeil rechts)">Weiter ›</button>
     <span id="counter"></span>
     <button id="btn-full" type="button" title="Vollbild (F)">Vollbild</button>
@@ -297,41 +299,22 @@ TEMPLATE = """<!DOCTYPE html>
   (function () {
     var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
     var counter = document.getElementById('counter');
-    var btnAnswer = document.getElementById('btn-answer');
     var index = 0;
 
-    function answerOf(slide) { return slide.querySelector('details.answer'); }
-
     function render() {
-      slides.forEach(function (s, k) {
-        s.classList.toggle('active', k === index);
-        var a = answerOf(s);
-        if (a && a.open && k !== index) a.open = false;
-      });
+      slides.forEach(function (s, k) { s.classList.toggle('active', k === index); });
       counter.textContent = (index + 1) + ' / ' + slides.length;
-      btnAnswer.disabled = !answerOf(slides[index]);
     }
     function go(step) {
       index = Math.max(0, Math.min(slides.length - 1, index + step));
       render();
     }
-    function toggleAnswer() {
-      var a = answerOf(slides[index]);
-      if (a) a.open = !a.open;
-    }
     function toggleFullscreen() {
       if (document.fullscreenElement) { document.exitFullscreen(); }
       else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
     }
-    function openAll() {
-      Array.prototype.forEach.call(document.querySelectorAll('details.answer'), function (d) {
-        d.open = true;
-      });
-    }
 
     document.addEventListener('keydown', function (e) {
-      var onSummary = e.target && e.target.tagName === 'SUMMARY';
-      if (onSummary && (e.key === 'Enter' || e.key === ' ')) return;
       switch (e.key) {
         case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'n':
           e.preventDefault(); go(1); break;
@@ -339,15 +322,12 @@ TEMPLATE = """<!DOCTYPE html>
           e.preventDefault(); go(-1); break;
         case 'Home': index = 0; render(); break;
         case 'End': index = slides.length - 1; render(); break;
-        case 'a': case 'A': case 'Enter': e.preventDefault(); toggleAnswer(); break;
         case 'f': case 'F': toggleFullscreen(); break;
       }
     });
     document.getElementById('btn-prev').addEventListener('click', function () { go(-1); });
     document.getElementById('btn-next').addEventListener('click', function () { go(1); });
-    btnAnswer.addEventListener('click', toggleAnswer);
     document.getElementById('btn-full').addEventListener('click', toggleFullscreen);
-    window.addEventListener('beforeprint', openAll);
     render();
   })();
   </script>
@@ -362,7 +342,9 @@ def build(path: Path) -> Path:
         for problem in lint(question):
             print(f"  Warnung: {path.name}: {problem}", file=sys.stderr)
     slides = [title_slide(meta, len(questions))]
-    slides += [question_slide(meta, len(questions), q) for q in questions]
+    for question in questions:
+        slides.append(question_slide(meta, len(questions), question))
+        slides.append(answer_slide(meta, len(questions), question))
     document = (
         TEMPLATE.replace("__WOCHE__", meta["woche"])
         .replace("__THEMA__", meta["thema"])
@@ -370,7 +352,7 @@ def build(path: Path) -> Path:
     )
     target = path.with_suffix(".html")
     target.write_text(document, encoding="utf-8")
-    print(f"  {path.name} -> {target.name} ({len(questions)} Fragen)")
+    print(f"  {path.name} -> {target.name} ({len(questions)} Fragen, {len(slides)} Folien)")
     return target
 
 

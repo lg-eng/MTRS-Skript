@@ -17,14 +17,14 @@
     font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
     line-height: 1.35;
   }
-  /* Grundzustand ohne JavaScript: alle Fragen untereinander, scrollbar. */
+  /* Grundzustand ohne JavaScript: alle Folien untereinander, scrollbar. */
   #deck { min-height: 100vh; }
   .slide {
     display: flex; flex-direction: column; justify-content: center;
-    gap: clamp(0.8rem, 2vw, 1.6rem); min-height: 100vh;
+    gap: clamp(0.7rem, 1.7vw, 1.3rem); min-height: 100vh;
     padding: clamp(1.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 6rem);
   }
-  /* Mit JavaScript: Folienmodus, eine Frage pro Bildschirm. */
+  /* Mit JavaScript: Folienmodus, eine Folie pro Bildschirm. */
   html.js #deck { height: 100vh; min-height: 0; }
   html.js .slide { display: none; height: 100%; min-height: 0; padding-bottom: 5rem; }
   html.js .slide.active { display: flex; }
@@ -39,33 +39,33 @@
   .title .meta, .title .keys { margin: 0; color: var(--muted); font-size: clamp(0.95rem, 1.6vw, 1.2rem); }
   .title .keys { margin-top: 0.8rem; }
   .frage { font-size: clamp(1.5rem, 3.4vw, 2.8rem); font-weight: 500; }
-  .frage p, .answer-body p { margin: 0 0 0.6em; }
-  .frage ul, .answer-body ul { margin: 0 0 0.6em; padding-left: 1.2em; }
-  details.answer {
+  .frage p, .recap p, .loesung p { margin: 0 0 0.6em; }
+  .frage ul, .loesung ul { margin: 0 0 0.6em; padding-left: 1.2em; }
+  .next-hint {
+    margin: 0; align-self: flex-end; color: var(--muted);
+    font-size: clamp(0.8rem, 1.2vw, 1rem);
+  }
+  .recap {
+    color: var(--muted); font-size: clamp(0.9rem, 1.5vw, 1.15rem);
+    border-left: 3px solid var(--line); padding-left: 0.8em;
+  }
+  .loesung {
     background: var(--answer-bg); border-left: 5px solid var(--accent);
-    border-radius: 0 6px 6px 0; font-size: clamp(1rem, 1.7vw, 1.5rem);
+    border-radius: 0 6px 6px 0; padding: clamp(0.9rem, 1.8vw, 1.5rem) clamp(1rem, 2vw, 1.8rem);
+    font-size: clamp(1.1rem, 2vw, 1.7rem); color: #14202b;
   }
-  details.answer > summary {
-    cursor: pointer; padding: 0.6em 1em; list-style: none;
-    font-size: clamp(0.9rem, 1.4vw, 1.15rem); font-weight: 600;
-    letter-spacing: 0.04em; color: var(--accent);
-  }
-  details.answer > summary::-webkit-details-marker { display: none; }
-  details.answer > summary::before { content: "▸ "; }
-  details.answer[open] > summary::before { content: "▾ "; }
-  details.answer[open] > summary { border-bottom: 1px solid var(--line); }
-  .summary-label { text-transform: none; }
-  .answer-body { padding: 0.9em 1em 1em; color: #14202b; }
+  .loesung .answer-head { margin: 0 0 0.35em; }
   .answer-head {
-    margin: 0 0 0.35em; font-size: 0.68em; font-weight: 700;
-    letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+    font-size: 0.62em; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
   }
-  .bezug { margin: 0.9em 0 0; font-size: 0.8em; color: var(--muted); }
+  .bezug { margin: 0; font-size: clamp(0.85rem, 1.3vw, 1.05rem); color: var(--muted); }
   .bezug a {
-    color: var(--accent); text-decoration: none; font-weight: 600;
-    border-bottom: 1px solid currentColor;
+    display: inline-block; padding: 0.4em 0.9em; border-radius: 6px;
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--accent); font-weight: 600; text-decoration: none;
   }
-  .bezug a:hover { color: #2f6cb5; }
+  .bezug a:hover { border-color: var(--accent); }
   code {
     background: rgba(90, 143, 214, 0.14); border-radius: 4px;
     padding: 0.05em 0.35em; font-family: "Cascadia Mono", Consolas, monospace;
@@ -93,10 +93,8 @@
       display: flex !important; height: auto; min-height: 0; padding: 1.5cm 1.2cm;
       page-break-after: always; break-after: page;
     }
-    details.answer { display: block; }
-    details.answer::details-content { content-visibility: visible !important; }
-    details.answer > .answer-body { display: block !important; }
-    .bezug a { border-bottom: none; }
+    .next-hint { display: none; }
+    .bezug a { border: none; padding: 0; background: none; }
     .bezug a::after { content: " (" attr(href) ")"; word-break: break-all; font-weight: 400; }
     body { background: #fff; }
   }
@@ -107,73 +105,82 @@
     <section class="slide title active">
       <div class="bar"><span class="kicker">Wiederholung · Woche 13</span><span>2. Jahrgang · 2026-12-07</span></div>
       <h1>Elektrische Kennwerte periodischer Signale</h1>
-      <p class="meta">5 Fragen · Skript: <code>Messtechnik/01.04_Kennwerte.qmd</code></p>
-      <p class="keys">→ nächste Frage &nbsp;·&nbsp; A oder Klick auf „Lösung anzeigen" &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
-      <p class="keys">Jede Lösung verlinkt die zugehörige Stelle im Skriptum.</p>
+      <p class="meta">5 Fragen, jede mit eigener Lösungsfolie · Skript: <code>Messtechnik/01.04_Kennwerte.qmd</code></p>
+      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
+      <p class="keys">Jede Lösungsfolie verlinkt die zugehörige Stelle im Skriptum.</p>
     </section>
     <section class="slide" id="frage-1">
       <div class="bar"><span class="kicker">Frage 1 / 5 · Reproduktion</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Eine periodische Spannung u(t) wird über drei Kennwerte beschrieben: arithmetischer Mittelwert ū, Gleichrichtwert und Effektivwert U. Erklären Sie in je einem Satz, was jeder dieser Kennwerte angibt.</p></div>
-      <details class="answer">
-        <summary><span class="summary-label">Lösung anzeigen</span></summary>
-        <div class="answer-body">
-          <p class="answer-head">Lösung</p><ul>
+      <p class="next-hint">→ Lösung</p>
+    </section>
+    <section class="slide" id="loesung-1">
+      <div class="bar"><span class="kicker">Lösung 1 / 5 · Reproduktion</span><span>Elektrische Kennwerte periodischer Signale</span></div>
+      <div class="recap"><p>Eine periodische Spannung u(t) wird über drei Kennwerte beschrieben: arithmetischer Mittelwert ū, Gleichrichtwert und Effektivwert U. Erklären Sie in je einem Satz, was jeder dieser Kennwerte angibt.</p></div>
+      <div class="loesung">
+        <p class="answer-head">Lösung</p><ul>
     <li>ū: Mittelwert über eine volle Periode T — beschreibt den Gleichanteil (Offset), null bei symmetrischen Signalen.</li>
     <li>Gleichrichtwert: Mittelwert des Betrags — Grundlage analoger Gleichrichter-Messwerke.</li>
     <li>U: Effektivwert (RMS) — jene Gleichspannung, die an einem ohmschen Widerstand dieselbe Leistung umsetzt, P = U<sup>2</sup>/R.</li>
     </ul>
-          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#sec-mt-kennwerte" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @sec-mt-kennwerte</a></p>
-        </div>
-      </details>
+      </div>
+      <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#sec-mt-kennwerte" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @sec-mt-kennwerte</a></p>
     </section>
     <section class="slide" id="frage-2">
       <div class="bar"><span class="kicker">Frage 2 / 5 · Verständnis</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Ein analoges Messwerk bildet intern nur den Gleichrichtwert. Warum zeigt es bei einer Sinusspannung trotzdem den Effektivwert an, und wann ist diese Anzeige falsch?</p></div>
-      <details class="answer">
-        <summary><span class="summary-label">Lösung anzeigen</span></summary>
-        <div class="answer-body">
-          <p class="answer-head">Lösung</p><p>Das Messwerk skaliert den Gleichrichtwert mit dem Formfaktor k<sub>f</sub> = (û/√2)/(2û/π) ≈ 1,11 hoch; bei Sinus ist das genau das Verhältnis von Effektivwert zu Gleichrichtwert. Falsch wird die Anzeige bei jedem nicht sinusförmigen Verlauf, weil dort ein anderer Formfaktor gilt (Dreieck ≈ 1,15, Rechteck 1,00).</p>
-          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-formfaktor" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</a></p>
-        </div>
-      </details>
+      <p class="next-hint">→ Lösung</p>
+    </section>
+    <section class="slide" id="loesung-2">
+      <div class="bar"><span class="kicker">Lösung 2 / 5 · Verständnis</span><span>Elektrische Kennwerte periodischer Signale</span></div>
+      <div class="recap"><p>Ein analoges Messwerk bildet intern nur den Gleichrichtwert. Warum zeigt es bei einer Sinusspannung trotzdem den Effektivwert an, und wann ist diese Anzeige falsch?</p></div>
+      <div class="loesung">
+        <p class="answer-head">Lösung</p><p>Das Messwerk skaliert den Gleichrichtwert mit dem Formfaktor k<sub>f</sub> = (û/√2)/(2û/π) ≈ 1,11 hoch; bei Sinus ist das genau das Verhältnis von Effektivwert zu Gleichrichtwert. Falsch wird die Anzeige bei jedem nicht sinusförmigen Verlauf, weil dort ein anderer Formfaktor gilt (Dreieck ≈ 1,15, Rechteck 1,00).</p>
+      </div>
+      <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-formfaktor" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</a></p>
     </section>
     <section class="slide" id="frage-3">
       <div class="bar"><span class="kicker">Frage 3 / 5 · Verständnis (Fehlvorstellung)</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Ein Digitalmultimeter im DC-Bereich zeigt an einer Sinusspannung 0 V an, im AC-Bereich 230 V. Ein Kollege schließt aus den 0 V, dass „keine Spannung anliegt". Nehmen Sie Stellung.</p></div>
-      <details class="answer">
-        <summary><span class="summary-label">Lösung anzeigen</span></summary>
-        <div class="answer-body">
-          <p class="answer-head">Lösung</p><p>Der DC-Bereich zeigt den arithmetischen Mittelwert; bei einer reinen Sinusschwingung ohne Offset ist ū = 0 — die Spannung ist aber vorhanden und pendelt um 0. Ihre Größe liefert der AC-Bereich als Effektivwert (bei nicht sinusförmigen Signalen korrekt nur mit True-RMS-Gerät) oder das Oszilloskop über û und u<sub>ss</sub>.</p>
-          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-mittelwert-int" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-mittelwert-int</a></p>
-        </div>
-      </details>
+      <p class="next-hint">→ Lösung</p>
+    </section>
+    <section class="slide" id="loesung-3">
+      <div class="bar"><span class="kicker">Lösung 3 / 5 · Verständnis (Fehlvorstellung)</span><span>Elektrische Kennwerte periodischer Signale</span></div>
+      <div class="recap"><p>Ein Digitalmultimeter im DC-Bereich zeigt an einer Sinusspannung 0 V an, im AC-Bereich 230 V. Ein Kollege schließt aus den 0 V, dass „keine Spannung anliegt". Nehmen Sie Stellung.</p></div>
+      <div class="loesung">
+        <p class="answer-head">Lösung</p><p>Der DC-Bereich zeigt den arithmetischen Mittelwert; bei einer reinen Sinusschwingung ohne Offset ist ū = 0 — die Spannung ist aber vorhanden und pendelt um 0. Ihre Größe liefert der AC-Bereich als Effektivwert (bei nicht sinusförmigen Signalen korrekt nur mit True-RMS-Gerät) oder das Oszilloskop über û und u<sub>ss</sub>.</p>
+      </div>
+      <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-mittelwert-int" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-mittelwert-int</a></p>
     </section>
     <section class="slide" id="frage-4">
       <div class="bar"><span class="kicker">Frage 4 / 5 · Rechnung</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Die Netzspannung ist sinusförmig mit dem Scheitelwert û = 325 V. Berechnen Sie Effektivwert und Gleichrichtwert.</p></div>
-      <details class="answer">
-        <summary><span class="summary-label">Lösung anzeigen</span></summary>
-        <div class="answer-body">
-          <p class="answer-head">Lösung</p><p>U = û/√2 = 325 V/1,414 ≈ 230 V und Gleichrichtwert = 2û/π = 2 · 325 V/3,142 ≈ 207 V. Der Effektivwert ist der Wert, den das Multimeter im AC-Bereich anzeigt.</p>
-          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-scheitel-rms" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-scheitel-rms</a></p>
-        </div>
-      </details>
+      <p class="next-hint">→ Lösung</p>
+    </section>
+    <section class="slide" id="loesung-4">
+      <div class="bar"><span class="kicker">Lösung 4 / 5 · Rechnung</span><span>Elektrische Kennwerte periodischer Signale</span></div>
+      <div class="recap"><p>Die Netzspannung ist sinusförmig mit dem Scheitelwert û = 325 V. Berechnen Sie Effektivwert und Gleichrichtwert.</p></div>
+      <div class="loesung">
+        <p class="answer-head">Lösung</p><p>U = û/√2 = 325 V/1,414 ≈ 230 V und Gleichrichtwert = 2û/π = 2 · 325 V/3,142 ≈ 207 V. Der Effektivwert ist der Wert, den das Multimeter im AC-Bereich anzeigt.</p>
+      </div>
+      <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-scheitel-rms" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-scheitel-rms</a></p>
     </section>
     <section class="slide" id="frage-5">
       <div class="bar"><span class="kicker">Frage 5 / 5 · Transfer</span><span>Elektrische Kennwerte periodischer Signale</span></div>
       <div class="frage"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (k<sub>f</sub> = 1,11) und wird an ein Dreiecksignal mit û = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
-      <details class="answer">
-        <summary><span class="summary-label">Lösung anzeigen</span></summary>
-        <div class="answer-body">
-          <p class="answer-head">Lösung</p><p>Anzeige = 1,11 · (û/2) = 1,11 · 5,0 V ≈ 5,6 V, tatsächlich U = û/√3 = 10,0 V/1,732 ≈ 5,8 V. Das Gerät zeigt daher rund 4 % zu wenig (Messabweichung ≈ −3,9 %) — die Anzeige hängt von der Kurvenform ab, nicht nur von der Amplitude.</p>
-          <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-formfaktor" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</a></p>
-        </div>
-      </details>
+      <p class="next-hint">→ Lösung</p>
+    </section>
+    <section class="slide" id="loesung-5">
+      <div class="bar"><span class="kicker">Lösung 5 / 5 · Transfer</span><span>Elektrische Kennwerte periodischer Signale</span></div>
+      <div class="recap"><p>Ein Vielfachmessgerät ist auf Sinus kalibriert (k<sub>f</sub> = 1,11) und wird an ein Dreiecksignal mit û = 10,0 V angeschlossen. Welchen Wert zeigt es an, wie groß ist der Effektivwert tatsächlich, und wie groß ist die Messabweichung?</p></div>
+      <div class="loesung">
+        <p class="answer-head">Lösung</p><p>Anzeige = 1,11 · (û/2) = 1,11 · 5,0 V ≈ 5,6 V, tatsächlich U = û/√3 = 10,0 V/1,732 ≈ 5,8 V. Das Gerät zeigt daher rund 4 % zu wenig (Messabweichung ≈ −3,9 %) — die Anzeige hängt von der Kurvenform ab, nicht nur von der Amplitude.</p>
+      </div>
+      <p class="bezug">Im Skriptum nachlesen: <a href="https://lg-eng.github.io/MTRS-Skript/Messtechnik/01.04_Kennwerte.html#eq-formfaktor" target="_blank" rel="noopener"><code>Messtechnik/01.04_Kennwerte.qmd</code> · @eq-formfaktor</a></p>
     </section>
   </main>
   <nav id="ctrl">
     <button id="btn-prev" type="button" title="zurück (Pfeil links)">‹ Zurück</button>
-    <button id="btn-answer" type="button" title="Lösung ein-/ausblenden (A)">Lösung</button>
     <button id="btn-next" type="button" title="weiter (Pfeil rechts)">Weiter ›</button>
     <span id="counter"></span>
     <button id="btn-full" type="button" title="Vollbild (F)">Vollbild</button>
@@ -182,41 +189,22 @@
   (function () {
     var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
     var counter = document.getElementById('counter');
-    var btnAnswer = document.getElementById('btn-answer');
     var index = 0;
 
-    function answerOf(slide) { return slide.querySelector('details.answer'); }
-
     function render() {
-      slides.forEach(function (s, k) {
-        s.classList.toggle('active', k === index);
-        var a = answerOf(s);
-        if (a && a.open && k !== index) a.open = false;
-      });
+      slides.forEach(function (s, k) { s.classList.toggle('active', k === index); });
       counter.textContent = (index + 1) + ' / ' + slides.length;
-      btnAnswer.disabled = !answerOf(slides[index]);
     }
     function go(step) {
       index = Math.max(0, Math.min(slides.length - 1, index + step));
       render();
     }
-    function toggleAnswer() {
-      var a = answerOf(slides[index]);
-      if (a) a.open = !a.open;
-    }
     function toggleFullscreen() {
       if (document.fullscreenElement) { document.exitFullscreen(); }
       else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
     }
-    function openAll() {
-      Array.prototype.forEach.call(document.querySelectorAll('details.answer'), function (d) {
-        d.open = true;
-      });
-    }
 
     document.addEventListener('keydown', function (e) {
-      var onSummary = e.target && e.target.tagName === 'SUMMARY';
-      if (onSummary && (e.key === 'Enter' || e.key === ' ')) return;
       switch (e.key) {
         case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'n':
           e.preventDefault(); go(1); break;
@@ -224,15 +212,12 @@
           e.preventDefault(); go(-1); break;
         case 'Home': index = 0; render(); break;
         case 'End': index = slides.length - 1; render(); break;
-        case 'a': case 'A': case 'Enter': e.preventDefault(); toggleAnswer(); break;
         case 'f': case 'F': toggleFullscreen(); break;
       }
     });
     document.getElementById('btn-prev').addEventListener('click', function () { go(-1); });
     document.getElementById('btn-next').addEventListener('click', function () { go(1); });
-    btnAnswer.addEventListener('click', toggleAnswer);
     document.getElementById('btn-full').addEventListener('click', toggleFullscreen);
-    window.addEventListener('beforeprint', openAll);
     render();
   })();
   </script>
