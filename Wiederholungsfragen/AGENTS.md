@@ -121,9 +121,12 @@ Fragentext, ein Absatz, maximal zwei Sätze, endet mit Fragezeichen.
 - Bedienung: `→`/`Leertaste` weiter, `←` zurück, `F` Vollbild, `Pos1`/`Ende`
   Anfang/Ende; dieselben Aktionen als Buttons unten. `Strg+P` druckt alle
   Folien — Frage und Lösung getrennt, mit ausgeschriebener URL.
-- Bedenkzeit: `T` oder der Button `30 s` startet den Countdown, ab 10 s rot,
-  bei 0 steht „Zeit". Beim Blättern wird er zurückgesetzt. Die Dauer steht als
-  `TIMER_SECONDS` in `build_slides.py` — dort ändern, nicht im HTML.
+- Bedenkzeit: `T` oder der Button `30 s` startet den Countdown, ab 10 s rot;
+  bei 0 steht „Zeit", der Button pulsiert und ein dreifacher Signalton ertönt.
+  Der Ton wird per Web Audio API erzeugt — bewusst **keine Audiodatei**, damit
+  die HTML eigenständig bleibt. Der Audio-Kontext entsteht beim Start des
+  Countdowns, weil Browser Wiedergabe ohne Nutzeraktion blockieren. Beim
+  Blättern wird zurückgesetzt. Dauer: `TIMER_SECONDS` in `build_slides.py`.
 - **Der Inhalt darf nicht an JavaScript hängen.** Fällt das Skript aus, zeigt
   die Seite alle Folien untereinander als Handout (`html:not(.js)`-Regeln im
   Template). Diesen Fallback beim Umbau erhalten — in Ansichten ohne

@@ -90,6 +90,11 @@
   #btn-timer.laeuft { border-color: var(--accent); color: var(--accent); }
   #btn-timer.knapp { border-color: #c0392b; color: #c0392b; }
   #btn-timer.zeit { background: #fdecea; border-color: #c0392b; color: #c0392b; font-weight: 700; }
+  @keyframes timer-alarm {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(192, 57, 43, 0.45); }
+    50% { box-shadow: 0 0 0 10px rgba(192, 57, 43, 0); }
+  }
+  #btn-timer.alarm { animation: timer-alarm 0.7s ease-out 4; }
   @media print {
     #ctrl { display: none !important; }
     #deck, html.js #deck { height: auto; min-height: 0; }
@@ -110,7 +115,7 @@
       <div class="bar"><span class="kicker">Wiederholung · Woche 13</span><span>2. Jahrgang · 2026-12-07</span></div>
       <h1>Elektrische Kennwerte periodischer Signale</h1>
       <p class="meta">5 Fragen, jede mit eigener Lösungsfolie · Skript: <code>Messtechnik/01.04_Kennwerte.qmd</code></p>
-      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; T startet 30 s Bedenkzeit &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
+      <p class="keys">→ weiter &nbsp;·&nbsp; ← zurück &nbsp;·&nbsp; T startet 30 s Bedenkzeit mit Alarm &nbsp;·&nbsp; F Vollbild &nbsp;·&nbsp; Strg+P druckt alles mit Lösungen</p>
       <p class="keys">Jede Lösungsfolie verlinkt die zugehörige Stelle im Skriptum.</p>
     </section>
     <section class="slide" id="frage-1">
@@ -187,7 +192,7 @@
     <button id="btn-prev" type="button" title="zurück (Pfeil links)">‹ Zurück</button>
     <button id="btn-next" type="button" title="weiter (Pfeil rechts)">Weiter ›</button>
     <span id="counter"></span>
-    <button id="btn-timer" type="button" title="30-Sekunden-Countdown (T)">30 s</button>
+    <button id="btn-timer" type="button" title="30-Sekunden-Countdown (T), Alarm bei 0">30 s</button>
     <button id="btn-full" type="button" title="Vollbild (F)">Vollbild</button>
   </nav>
   <script>
@@ -214,6 +219,46 @@
       else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
     }
 
+    /* Alarm ohne Audiodatei: drei kurze Toene per Web Audio API. Der Kontext
+       wird beim Start des Countdowns angelegt (Nutzeraktion), sonst blockieren
+       die Browser die Wiedergabe. */
+    var audioCtx = null;
+    function ensureAudio() {
+      try {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (err) {
+        return null;
+      }
+    }
+    function beep() {
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      [0, 0.3, 0.6].forEach(function (offset) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.0001, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.3, now + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.26);
+      });
+    }
+    function alarm() {
+      beep();
+      btnTimer.classList.remove('alarm');
+      void btnTimer.offsetWidth; /* Animation neu anwerfen */
+      btnTimer.classList.add('alarm');
+    }
+
     function paintTimer() {
       btnTimer.textContent = remaining > 0 ? remaining + ' s' : 'Zeit';
       btnTimer.classList.toggle('laeuft', remaining > 0 && tick !== null);
@@ -223,14 +268,21 @@
     function resetTimer() {
       if (tick !== null) { clearInterval(tick); tick = null; }
       remaining = TIMER_SECONDS;
+      btnTimer.classList.remove('alarm');
       paintTimer();
     }
     function toggleTimer() {
       if (tick !== null) { resetTimer(); return; }
+      ensureAudio();
       remaining = TIMER_SECONDS;
       tick = setInterval(function () {
         remaining -= 1;
-        if (remaining <= 0) { clearInterval(tick); tick = null; remaining = 0; }
+        if (remaining <= 0) {
+          clearInterval(tick);
+          tick = null;
+          remaining = 0;
+          alarm();
+        }
         paintTimer();
       }, 1000);
       paintTimer();
