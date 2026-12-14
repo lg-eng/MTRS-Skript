@@ -20,9 +20,14 @@ steht in `_quarto.yml`, und alle Quellen sind `.md` (nie `.qmd`), damit
 
 ## 2. Dateiname und Ablage
 
-`Woche-NN_<Jg>Jg_<Thema>.md`, z. B. `Woche-13_2Jg_Kennwerte.md`.
+`Woche-NN_<Jg>Jg_<Thema>.md`, z. B. `Woche-13_3Jg_ADW_DAW.md`.
 Mehrere Jahrgänge in derselben Woche → je Jahrgang eine eigene Datei.
 Die Präsentations-HTML heißt gleich wie die Quelle (`.html` statt `.md`).
+
+`NN` und `datum` bezeichnen die Schulwoche, in der der **Stoff behandelt
+wurde** (Datum = Montag dieser Woche) — die Fragen laufen in der Folgewoche.
+Schulwoche = ISO-Kalenderwoche − 37 im Schuljahr 2026/27 (KW 38/2026 = W1),
+Ferienwochen unberücksichtigt.
 
 ## 3. Aufbau der Datei
 
