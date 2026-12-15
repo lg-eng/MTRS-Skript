@@ -30,6 +30,8 @@ book:
         - Messtechnik/01.04_Kennwerte.qmd
         - Messtechnik/01.05_Frequenz_und_Periode.qmd
         - Messtechnik/01.06_ADW_DAW.qmd
+        - Messtechnik/01.07_DAW_Schaltungen.qmd
+        - Messtechnik/01.08_ADW_Schaltungen.qmd
     #- part: Drehstrom/02_Drehstrom.qmd
     #  chapters: 
     #    - Drehstrom/02.01_Grundlagen.qmd

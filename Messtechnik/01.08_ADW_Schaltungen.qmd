@@ -1,5 +1,7 @@
 ## ADW-Schaltungen {#sec-mt-adw-schaltungen}
 
+{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+
 **Verwendete Symbole:**
 
 ```{python}
@@ -52,7 +54,7 @@ f_c_v = MySymbol(r'f_{c}', description='Konversionsrate', unit=u.hertz,
 QBookHelpers.print_values([n_v, T_clk_v, t_sar_v, f_c_v])
 ```
 
-## sukzessive Approximation
+## Sukzessive Approximation
 
 Ein SAR-Wandler (Successive Approximation Register) tastet den Eingang ab und
 setzt probeweise das höchstwertige Bit. Anschließend wird geprüft, ob das
@@ -67,7 +69,7 @@ probeweise gesetzt. Die Schritte wiederholen sich, bis alle Bits entschieden sin
 #| code-fold: true
 #| label: fig-sar
 #| fig-cap: 'Bitentscheidungen eines 4-Bit-SAR-Wandlers für eine Eingangsspannung von 7,3 V bei 10 V Referenzspannung.'
-u_in = 7.3
+u_e = 7.3
 u_ref = 10
 n_sar = 4
 stufen = 2**n_sar
@@ -78,7 +80,7 @@ u_test_values = []
 for bit_index in range(n_sar):
     candidate = code | (1 << (n_sar - 1 - bit_index))
     u_test = u_ref*candidate/stufen
-    accepted = u_test <= u_in
+    accepted = u_test <= u_e
     if accepted:
         code = candidate
     decision.append(accepted)
@@ -87,12 +89,12 @@ for bit_index in range(n_sar):
 fig, ax = plt.subplots()
 ax.step(np.arange(1, n_sar+1), u_test_values, where='mid',
         marker='o', color='navy', label='Vergleichsspannung')
-ax.axhline(u_in, color='crimson', ls='--', label='$U_{in}$')
+ax.axhline(u_e, color='crimson', ls='--', label=r'$U_{e}$')
 for i, (u_test, accepted) in enumerate(zip(u_test_values, decision), 1):
     ax.text(i, u_test + 0.25, '1' if accepted else '0',
             ha='center', color='darkgreen' if accepted else 'darkred')
 ax.set_xlabel('Vergleichsschritt')
-ax.set_ylabel('Spannung in V')
+ax.set_ylabel(r'$U$ in V')
 ax.set_xticks(np.arange(1, n_sar+1))
 ax.set_ylim(0, 10.5)
 ax.grid(True)
@@ -158,16 +160,16 @@ QBookHelpers.print_equation(Eq(M_flash, 2**n_flash-1),
 n_flash_plot = 3
 u_ref_plot = 8
 thresholds = np.arange(1, 2**n_flash_plot)*u_ref_plot/(2**n_flash_plot)
-u_input = 5.2
-code_flash = int(np.sum(u_input >= thresholds))
+u_eingang = 5.2
+code_flash = int(np.sum(u_eingang >= thresholds))
 
 fig, ax = plt.subplots()
 for i, threshold in enumerate(thresholds, 1):
     ax.axhline(threshold, color='gray', lw=1)
-    ax.text(0.05, threshold+0.08, f'$V_{i}$', fontsize=8)
-ax.axhspan(0, u_input, color='tab:blue', alpha=0.12)
-ax.axhline(u_input, color='crimson', lw=2, label=f'$U_{{in}}={u_input:g}$ V')
-ax.plot([0, 1], [u_input, u_input], color='crimson')
+    ax.text(0.05, threshold+0.08, f'$U_{{V,i}}$', fontsize=8)
+ax.axhspan(0, u_eingang, color='tab:blue', alpha=0.12)
+ax.axhline(u_eingang, color='crimson', lw=2, label=f'$U_{{e}}={u_eingang:g}$ V')
+ax.plot([0, 1], [u_eingang, u_eingang], color='crimson')
 ax.text(0.75, u_ref_plot*0.96,
         f'Code = {code_flash:03b}',
         ha='right', va='top', color='navy',
@@ -175,7 +177,7 @@ ax.text(0.75, u_ref_plot*0.96,
 ax.set_xlim(0, 1)
 ax.set_xticks([])
 ax.set_ylim(0, u_ref_plot)
-ax.set_ylabel('Spannung in V')
+ax.set_ylabel(r'$U$ in V')
 ax.grid(False)
 ax.legend(loc='lower left')
 plt.show()
@@ -222,8 +224,8 @@ fig, ax = plt.subplots()
 ax.plot(f_norm, noise_1, color='gray', ls=':', label='1. Ordnung')
 ax.plot(f_norm, noise_2, color='tab:blue', label='2. Ordnung')
 ax.plot(f_norm, noise_4, color='tab:red', label='höhere Ordnung')
-ax.axvspan(0, 0.10, color='tab:green', alpha=0.12, label='Nutznutzband')
-ax.set_xlabel('normierte Frequenz')
+ax.axvspan(0, 0.10, color='tab:green', alpha=0.12, label='Nutzband')
+ax.set_xlabel(r'$f/f_{a}$')
 ax.set_ylabel('normierte Rauschdichte')
 ax.set_ylim(0, 1.05)
 ax.grid(True)
@@ -240,6 +242,6 @@ plt.show()
 | Bauart | Umwandlung | Vorteil | Nachteil |
 |---|---|---|---|
 | Rampenverfahren | Eingangswert gegen lineare Rampe | einfache Logik | langsam, zeitabhängig |
-| sukzessive Approximation | $n$ bitweise Vergleiche | guter Mittelweg | etwa $n$ Vergleichszeiten |
+| Sukzessive Approximation | $n$ bitweise Vergleiche | guter Mittelweg | etwa $n$ Vergleichszeiten |
 | Parallelwandler | alle Stufen gleichzeitig | sehr schnell | exponentiell viele Vergleicher |
 | Sigma-Delta | Überabtastung und Tiefpassfilter | hohe Auflösung | hohe digitale Filterung, geringe Bandbreite |

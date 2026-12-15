@@ -10,14 +10,56 @@
 n_s = MySymbol('n', description='Auflösung des DAW in Bit')
 N_s = MySymbol('N', description='Anzahl der Stufen')
 U_soll_s = MySymbol(r'U_{Soll}', description='Ausgangsspannung des DAW', unit=u.volt)
+R_f_s = MySymbol(r'R_{f}', description='Rückkopplungswiderstand des Summierers', unit=u.ohm)
 U_ref_s = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
 D_s = MySymbol('D', description='Tastgrad (Duty Cycle)')
-QBookHelpers.print_description([n_s, N_s, U_soll_s, U_ref_s, D_s])
+QBookHelpers.print_description([n_s, N_s, U_soll_s, R_f_s, U_ref_s, D_s])
 ```
 
 Ein Digital-Analog-Wandler setzt einen digitalen Zahlenwert in eine analoge
 Ausgangsspannung um. Die digitale Information ist zeitdiskret und quantisiert;
 das Ausgangssignal ist nach dem Abtast-Halteglied treppenförmig.
+
+In allen Schaltbildern dieses Kapitels steht das höchstwertige Bit links und das
+niederwertigste rechts; die Bitnummer zählt von $b_0$ (LSB, niederwertigstes
+Bit) bis $b_{n-1}$ (MSB, höchstwertiges Bit).
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-daw-rekonstruktion
+#| fig-cap: 'Abtastung, Halteglied und Rekonstruktionstiefpass: Das Halteglied hält jeden Abtastwert bis zum nächsten Abtastzeitpunkt, erst der Tiefpass bildet daraus den glatten Verlauf.'
+f_sig, T_a = 1.0, 0.1                       # Signal 1 kHz, Abtastung alle 100 µs
+t_ms = np.linspace(0, 2, 4001)              # Zeit in ms
+u_sig = 0.5 + 0.45 * np.sin(2 * np.pi * f_sig * t_ms)
+t_s = np.arange(0, 2.0001, T_a)
+u_s = 0.5 + 0.45 * np.sin(2 * np.pi * f_sig * t_s)
+u_halten = u_s[np.minimum((t_ms / T_a).astype(int), len(u_s) - 1)]
+
+f_c, dt = 4.0, t_ms[1] - t_ms[0]            # Rekonstruktionstiefpass 4 kHz
+alpha = dt / (1 / (2 * np.pi * f_c) + dt)
+u_glatt = np.zeros_like(u_halten)
+u_acc = u_halten[0]
+for i, wert in enumerate(u_halten):
+    u_acc += alpha * (wert - u_acc)
+    u_glatt[i] = u_acc
+
+fig, ax = plt.subplots(figsize=(8.0, 3.4))
+ax.plot(t_ms, u_sig, color='0.6', lw=2.2, label='analoges Signal')
+ax.step(t_ms, u_halten, where='post', color='navy', lw=1.2, label='nach Halteglied')
+ax.plot(t_ms, u_glatt, color='darkred', lw=1.9, label='nach Rekonstruktionstiefpass')
+ax.plot(t_s, u_s, 'o', ms=3.5, color='navy')
+ax.annotate('', xy=(0.2, 0.1), xytext=(0.3, 0.1),
+            arrowprops=dict(arrowstyle='<->', lw=1.0))
+ax.text(0.25, 0.03, r'$T_a$', ha='center', fontsize=9)
+ax.set_xlabel(r'$t$ in ms')
+ax.set_ylabel(r'$U$ in V')
+ax.set_xlim(0, 2)
+ax.set_ylim(0, 1.08)
+ax.legend(loc='upper right', fontsize=8.5, framealpha=0.95)
+ax.grid(True, alpha=0.25)
+plt.show()
+```
 
 ## Gewichteter Widerstands-DAW
 
@@ -28,10 +70,15 @@ Leitwert entsprechend dem Stellenwert des Bits:
 |---|---:|
 | höchstwertiges Bit | $2^{n-1}$ |
 | nächstes Bit | $2^{n-2}$ |
-| niedrigstwertiges Bit | $1$ |
+| niederwertigstes Bit | $1$ |
 
-Die Ausgangsspannung eines idealen Wandlernetzes folgt aus dem normierten
-Digitalcode:
+![Gewichteter Widerstands-DAW: Jede Bitstelle schaltet die Referenzspannung über ihren binär gewichteten Widerstand $R$ bis $8R$ auf den Summierknoten ($b_i=1$ auf $U_{Ref}$, $b_i=0$ auf Masse); $b_3$ ist das höchstwertige Bit (MSB, links), $b_0$ das niederwertigste (LSB, rechts). Der Operationsverstärker arbeitet als invertierender Summierer, $R_f$ ist sein Rückkopplungswiderstand; mit $R_f = R/2$ folgt der Betrag der Ausgangsspannung aus @eq-daw-ausgang.](images/daw-gewichtet.svg){#fig-daw-gewichteter-aufbau width=100%}
+
+Bei $b_i=1$ führt jeder Zweig den Strom $U_{Ref}/R_i$ in den Summierknoten, bei
+$b_i=0$ liegt er auf Masse. Der Operationsverstärker arbeitet als
+invertierender Summierer: der Rückkopplungswiderstand $R_f$ zwischen Ausgang
+und Summierknoten wandelt die Summe der Ströme in den Betrag der
+Ausgangsspannung um.
 
 ```{python}
 #| echo: true
@@ -41,13 +88,29 @@ N = MySymbol('N', description='Anzahl der Stufen')
 U_ref = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
 U_soll = MySymbol(r'U_{Soll}', description='Ausgangsspannung', unit=u.volt)
 k = MySymbol('k', description='Digitalcode', )
-QBookHelpers.print_description([n, N, U_ref, U_soll, k])
+R_f = MySymbol(r'R_{f}', description='Rückkopplungswiderstand des Summierers',
+               unit=u.ohm)
+R = MySymbol('R', description='Widerstand der höchstwertigen Bitstelle',
+             unit=u.ohm)
+QBookHelpers.print_description([n, N, U_ref, U_soll, k, R_f, R])
 QBookHelpers.print_equation(Eq(N, 2**n), label='eq-daw-stufen')
-QBookHelpers.print_equation(Eq(U_soll, U_ref*k/N), label='eq-daw-ausgang')
+QBookHelpers.print_equation(Eq(U_soll, 2*R_f/R*U_ref*k/N),
+                            label='eq-daw-ausgang-allgemein')
 ```
 
-Mit $n=3$, $N=8$ und $U_{Ref}=5\,\mathrm{V}$ ergibt sich für den Code
-$k=5$:
+Der Faktor 2 stammt aus dem Widerstandsverhältnis: allein das höchstwertige Bit
+soll $U_{Ref}/2$ liefern, und allgemein soll $U_{Soll} = U_{Ref}\,k/N$ gelten.
+Beides erfüllt erst die Wahl $R_f = R/2$ — dann hebt sich der Faktor auf:
+
+```{python}
+#| echo: true
+#| code-fold: true
+QBookHelpers.print_equation(
+    Eq(U_soll, (2*R_f/R*U_ref*k/N).subs(R_f, R/2)), label='eq-daw-ausgang')
+```
+
+Mit $n=3$, $N=8$, $R = 10\,\mathrm{k\Omega}$, $R_f = R/2 = 5\,\mathrm{k\Omega}$
+und $U_{Ref}=5\,\mathrm{V}$ ergibt sich für den Code $k=5$:
 
 ```{python}
 #| echo: true
@@ -55,9 +118,13 @@ $k=5$:
 U_ref_v = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt, value=5)
 k_v = MySymbol('k', description='Digitalcode', value=5)
 N_v = MySymbol('N', description='Anzahl der Stufen', value=8)
+R_f_v = MySymbol(r'R_{f}', description='Rückkopplungswiderstand', unit=u.ohm,
+                 value=5e3)
+R_v = MySymbol('R', description='Widerstand der höchstwertigen Bitstelle',
+               unit=u.ohm, value=10e3)
 U_soll_v = MySymbol(r'U_{Soll}', description='Ausgangsspannung', unit=u.volt,
                     value=5*5/8)
-QBookHelpers.print_values([U_ref_v, k_v, N_v, U_soll_v])
+QBookHelpers.print_values([U_ref_v, k_v, N_v, R_f_v, R_v, U_soll_v])
 ```
 
 - Der gewichtete Aufbau benötigt für hohe Auflösungen sehr unterschiedliche
@@ -72,37 +139,88 @@ QBookHelpers.print_values([U_ref_v, k_v, N_v, U_soll_v])
 Das R-2R-Netzwerk verwendet nur die Widerstandswerte $R$ und $2R$. Dadurch
 werden Fertigung und Abgleich bei integrierten DAW einfacher.
 
-![R-2R-Netzwerk mit $n$ Bit-Eingängen (Lsibilla, [CC BY-SA 2.0 BE](https://creativecommons.org/licenses/by-sa/2.0/be/deed.de), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:R2r-ladder.png))](images/R2r-ladder_CC-BY-SA-2.0-be.png){#fig-r2r-schaltung width=720px}
+![R-2R-Netzwerk mit vier Bit: Zwischen den Knoten liegt $R$, jeder Knoten ist über $2R$ auf die Referenzspannung oder auf Masse geschaltet, das rechte Ende ist über $2R$ gegen Masse abgeschlossen. $b_3$ ist das höchstwertige Bit (MSB, links), $b_0$ das niederwertigste (LSB, rechts); der Ausgangsknoten liegt links, dort steht $U_a = U_{Ref} \cdot k/2^{4}$, in der Praxis folgt ein Puffer.](images/daw-r2r.svg){#fig-r2r-netzwerk width=100%}
 
-```{python}
-#| echo: true
-#| code-fold: true
-#| label: fig-r2r
-#| fig-cap: 'Prinzip des R-2R-Netzwerks: Drei gewichtete Bits erzeugen acht Ausgangsstufen.'
-codes = np.arange(8)
-u_out = 5*codes/8
+Im R-2R-Netzwerk entsteht die binäre Gewichtung aus der Geometrie der Kette,
+nicht aus verschiedenen Widerstandswerten. Blickt man von einem Knoten in
+Richtung Abschlusswiderstand, sieht man den Ersatzwiderstand $R$: die
+Querwiderstände $R$ und die jeweils parallelen $2R$-Zweige ergänzen sich an
+jedem Knoten wieder zu $R$. Der aktive $2R$-Zweig teilt daher den Strom im
+Verhältnis 1 zu 1, und der Beitrag eines Knotens halbiert sich von Knoten zu
+Knoten bis zum Ausgang.
 
-plt.plot(codes, u_out, 'o-', color='navy')
-plt.xticks(codes, [format(code, '03b') for code in codes])
-plt.xlabel('3-Bit-Code')
-plt.ylabel('Ausgangsspannung in V')
-plt.title('Ideale DAW-Kennlinie')
-plt.grid(True)
-plt.ylim(-0.2, 5.2)
-plt.show()
-```
-
-Jeder Stufenschritt entspricht einem 1-LSB-Wert:
+Damit folgen Stufenspannung und Ausgangsspannung direkt aus der
+Referenzspannung und der Auflösung:
 
 ```{python}
 #| echo: true
 #| code-fold: true
 U_ref_r2r = MySymbol(r'U_{Ref}', description='Referenzspannung', unit=u.volt)
 n_r2r = MySymbol('n', description='Auflösung in Bit')
+k_r2r = MySymbol('k', description='Digitalcode')
+U_a_r2r = MySymbol(r'U_a', description='Ausgangsspannung', unit=u.volt)
 dU_r2r = MySymbol(r'\Delta U', description='Stufenspannung (1 LSB)', unit=u.volt)
-QBookHelpers.print_description([U_ref_r2r, n_r2r, dU_r2r])
+QBookHelpers.print_description([U_ref_r2r, n_r2r, k_r2r, U_a_r2r, dU_r2r])
 QBookHelpers.print_equation(Eq(dU_r2r, U_ref_r2r/2**n_r2r),
                            label='eq-r2r-lsb')
+QBookHelpers.print_equation(Eq(U_a_r2r, U_ref_r2r*k_r2r/2**n_r2r),
+                           label='eq-r2r-ausgang')
+```
+
+Das höchstwertige Bit allein liefert $U_{Ref}/2$, das nächstniedrigere
+$U_{Ref}/4$ und so weiter: jedes Bit wiegt die Hälfte des nächsthöheren
+(@fig-r2r, rechts). Weil alle Stufen gleich hoch sind, ist die Kennlinie
+linear (@fig-r2r, links). Der Sprung zwischen zwei benachbarten Codes ist die
+Stufenspannung $\Delta U$, also der Wert von einem LSB (@eq-r2r-lsb):
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-r2r
+#| fig-cap: 'R-2R-Netzwerk nach @fig-r2r-netzwerk mit $U_{Ref} = 5\,V$: links die ideale Kennlinie über alle 16 Codes, rechts der Beitrag, den ein einzelnes Bit zur Ausgangsspannung liefert. Jedes Bit trägt halb so viel bei wie das nächsthöhere — deshalb genügen im Netzwerk die beiden Werte $R$ und $2R$. Die hervorgehobene Stufe zwischen zwei Codes ist die Stufenspannung $\Delta U$ = 1 LSB = $U_{Ref}/2^{n}$ = 0,3125 V nach @eq-r2r-lsb.'
+n_fig, u_ref_fig = 4, 5.0
+N_fig = 2 ** n_fig
+k_fig = np.arange(N_fig)
+u_a_fig = u_ref_fig * k_fig / N_fig
+lsb_fig = u_ref_fig / N_fig
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.3),
+                               gridspec_kw={'width_ratios': [1.75, 1]})
+
+ax1.step(k_fig, u_a_fig, where='post', color='navy', lw=1.4)
+ax1.plot(k_fig, u_a_fig, 'o', ms=3.2, color='navy')
+# Stufenspannung: Hilfslinien auf den Niveaus zweier Nachbarcodes, dazwischen
+# der Hoehenpfeil; der Wert steht als Text daneben.
+ax1.hlines(u_a_fig[4:6], 4.3, 6.6, color='darkred', lw=0.8, ls=(0, (2, 2)))
+ax1.plot([5.45, 5.45], u_a_fig[4:6], color='darkred', lw=0.9)
+ax1.text(6.45, (u_a_fig[4] + u_a_fig[5]) / 2,
+         '1 LSB = ' + ('%.4g' % lsb_fig).replace('.', ',') + ' V',
+         color='darkred', fontsize=9, va='center')
+ax1.axhline(u_ref_fig, color='0.55', lw=0.9, ls='--')
+ax1.text(0.2, u_ref_fig - 0.18, r'$U_{Ref}$', color='0.45', fontsize=8)
+ax1.set_xlim(-0.6, 15.6)
+ax1.set_ylim(0, 5.0)
+ax1.set_xticks([0, 5, 10, 15])
+ax1.set_xticklabels(['0000', '0101', '1010', '1111'])
+ax1.set_xlabel(r'Digitalcode $k$')
+ax1.set_ylabel(r'$U_a$ in V')
+ax1.set_title(r'$U_a = U_{Ref} \cdot k/2^{4}$, $U_{Ref} = 5$ V', fontsize=10)
+ax1.grid(True, alpha=0.25)
+
+beitrag = u_ref_fig / 2.0 ** np.arange(1, n_fig + 1)
+ax2.bar(np.arange(n_fig), beitrag, width=0.62, edgecolor='k', lw=0.6,
+        color=['#1f3b73', '#4a6fae', '#89a6d0', '#c2d1e6'])
+for i, w in enumerate(beitrag):
+    ax2.text(i, w + 0.07, ('%.4g' % w).replace('.', ','), ha='center', fontsize=8)
+ax2.set_xticks(np.arange(n_fig))
+ax2.set_xticklabels(['$b_3$ (MSB)', '$b_2$', '$b_1$', '$b_0$ (LSB)'], fontsize=8)
+ax2.set_ylim(0, 2.95)
+ax2.set_ylabel(r'Beitrag zu $U_a$ in V')
+ax2.set_title('Beitrag je Bit', fontsize=10)
+ax2.grid(True, axis='y', alpha=0.25)
+
+plt.tight_layout()
+plt.show()
 ```
 
 - Alle Knoten sind nur mit $R$ oder $2R$ verbunden.
@@ -110,12 +228,16 @@ QBookHelpers.print_equation(Eq(dU_r2r, U_ref_r2r/2**n_r2r),
   Referenzzweige ausführen.
 - Stromquellen-, Referenz- und Operationsverstärkerfehler beeinflussen die
   Gesamtgenauigkeit.
+- Der Ausgangsknoten ist hochohmig und muss gepuffert werden; eine Belastung
+  verfälscht die Stufenspannung.
 
 ## Interpolierender DAW
 
 Ein interpolierender DAW setzt die grobe Auflösung aus Widerstands- oder
 Stromquellenstufen um und steigert die Feinauflösung durch einen zweiten
 Wandlerabschnitt.
+
+![Interpolierender DAW mit zwei Grob- und zwei Feinbits: Die Grobzweige $b_3$ und $b_2$ schalten $U_{Ref}$ über $R$ bzw. $2R$ auf den Summierknoten, die Feinbit-Zweige $b_1$ und $b_0$ arbeiten mit denselben Widerstandswerten, hängen aber an der Grobstufe $U_{Ref}/4$ statt an $U_{Ref}$. Mit $R_f = R/2$ gilt $U_{Soll} = U_{Ref} \cdot k/2^{4}$, also dieselbe Kennlinie wie in @fig-r2r.](images/daw-interpolierend.svg){#fig-daw-interpolierend width=100%}
 
 ```{python}
 #| echo: true
@@ -127,6 +249,14 @@ QBookHelpers.print_description([n_grob, n_fein, n_interp])
 QBookHelpers.print_equation(Eq(n_interp, n_grob+n_fein),
                            label='eq-interpolierende-auflösung')
 ```
+
+Grob- und Feinteil sind gleich aufgebaut; der Unterschied ist die Referenz: Die
+Feinbits werden von einer Grobstufe gespeist, nicht von $U_{Ref}$. Damit trägt
+$b_1$ als höchstwertiges Feinbit eine halbe Grobstufe bei ($U_{Ref}/8$), $b_0$
+eine viertel ($U_{Ref}/16$), und der Feinwandler überstreicht insgesamt nur eine
+Grobstufe. Er muss deshalb nur den Bruchteil $U_{Ref}/2^{n_{grob}}$ auflösen;
+seine Widerstands- und Offsetfehler wirken entsprechend kleiner, und die
+Widerstandswerte bleiben bei $R$ und $2R$.
 
 Ein 6-Bit-Grobsegment und ein 4-Bit-Feinsegment ergeben daher:
 
@@ -142,11 +272,71 @@ QBookHelpers.print_values([n_grob_v, n_fein_v, n_interp_v])
 Der Vorteil entsteht durch die Trennung von grober und feiner Stufung:
 weniger parallel geschaltete Bauelemente bei gleicher Gesamtauflösung.
 
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-interpolierender-daw
+#| fig-cap: 'Interpolierender DAW: Der Grobwandler liefert die großen Stufen, der Feinwandler unterteilt jede Grobstufe; rechts ist ein Grobsegment vergrößert.'
+n_grob_i, n_fein_i = 3, 2
+N_i = 2 ** (n_grob_i + n_fein_i)
+k_i = np.arange(N_i + 1)
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.5), gridspec_kw={'width_ratios': [1.15, 1]})
+ax1.step(k_i, k_i / N_i, where='post', color='navy', lw=1.3)
+for i in range(2 ** n_grob_i + 1):
+    ax1.axhline(i / 2 ** n_grob_i, color='0.75', lw=0.6, ls=':', zorder=0)
+ax1.set_xlabel(r'Digitalcode $k$')
+ax1.set_ylabel(r'$U/U_{Ref}$')
+ax1.set_title(f'{n_grob_i}-Bit-Grobwandler plus Feinstufen', fontsize=10)
+ax1.set_xticks([0, N_i // 2, N_i])
+ax1.set_yticks([0, 0.5, 1])
+
+ax2.step(k_i, k_i / N_i, where='post', color='navy', lw=1.6)
+ax2.axhline(8 / N_i, color='0.6', lw=0.8, ls='--')
+ax2.axhline(12 / N_i, color='0.6', lw=0.8, ls='--')
+ax2.annotate('', xy=(15.5, 12 / N_i), xytext=(15.5, 8 / N_i),
+             arrowprops=dict(arrowstyle='<->', color='darkred', lw=1.1))
+ax2.text(16.2, 10 / N_i, f'ein Grobsegment\n= {n_fein_i} Bit fein',
+         color='darkred', fontsize=8.5, va='center')
+ax2.set_xlim(7.5, 20.5)
+ax2.set_xlabel('Ausschnitt')
+ax2.set_ylabel(r'$U/U_{Ref}$')
+ax2.set_title(r'$n_{ges} = n_{grob} + n_{fein}$', fontsize=10)
+plt.tight_layout()
+plt.show()
+```
+
 ## PWM als Digital-Analog-Wandlung
 
 Bei einer pulsweitenmodulierten Ausgangsspannung wird eine Rechteckspannung
 mit konstanter Periodendauer $T$ erzeugt. Der Tastgrad $D$ bestimmt den
-zeitlichen Mittelwert:
+zeitlichen Mittelwert.
+
+![PWM-Stufe mit MOSFET als Schalter: Der Digitalausgang steuert über den Gate-Widerstand $R_g$ das Gate des MOSFET $T$, der Pulldown $R_{gs}$ hält das Gate ohne Signal auf 0. Der Motor liegt mit dem Pluspol an $U_B$ und mit dem Minuspol am Drain, die Freilaufdiode $D$ führt beim Ausschalten den Strom der Motorwicklung weiter. Kleine Kreise kennzeichnen Leitungsenden, die aus dem Bild hinausführen.](images/daw-pwm.svg){#fig-daw-pwm width=100%}
+
+Der Leistungsteil ist ein Low-Side-Schalter: der MOSFET zieht den Minuspol
+des Motors auf Masse, der Pluspol liegt an der Versorgungsspannung $U_B$. Für $R_g$ und $R_{gs}$ dienen die folgenden Werte als
+Anhaltspunkt.
+
+- $R_g$ begrenzt den Umladestrom des Gates: das Gate wirkt als Kondensator
+  ($C_{iss}$ typisch 1 nF bis 10 nF), beim Einschalten fließt deshalb
+  kurzzeitig ein Stromstoß, der ohne ihn nur vom Ausgangstreiber begrenzt
+  wird. Zusammen mit der Induktivität der Zuleitung bildet der Gate-Kreis
+  einen Schwingkreis; der Widerstand dämpft ihn und verhindert, dass die
+  Gate-Spannung über die zulässige Grenze schwingt.
+- Der Preis dafür ist langsameres Schalten mit höheren Schaltverlusten; üblich
+  sind $10\,\Omega$ bis $100\,\Omega$.
+- $R_{gs}$ hält das Gate bei hochohmigem Digitalausgang auf 0 V; ohne ihn
+  würde der MOSFET bei offenem Eingang unkontrolliert einschalten, üblich sind
+  $10\,\mathrm{k\Omega}$ bis $100\,\mathrm{k\Omega}$.
+- Die Freilaufdiode übernimmt beim Öffnen des MOSFET den Strom der
+  Motorwicklung und verhindert die sonst entstehende Abschaltspannungsspitze,
+  die den MOSFET zerstören würde. Als Schottky-Diode hat sie eine kleine
+  Durchlassspannung und eine kurze Sperrerholzeit.
+
+Der Tastgrad stellt damit den Mittelwert der Lastspannung ein: bei
+$D=1$ liegt dauerhaft $U_B$ an der Last, bei $D=0$ gar nichts, dazwischen gilt
+@eq-pwm-mittelwert.
 
 ```{python}
 #| echo: true
@@ -154,8 +344,8 @@ zeitlichen Mittelwert:
 T_pwm = MySymbol('T', description='PWM-Periode', unit=u.second)
 t_ein = MySymbol(r't_{ein}', description='Einschaltdauer', unit=u.second)
 D_pwm = MySymbol('D', description='Tastgrad')
-U_pwm = MySymbol(r'\bar{U}', description='gemittelter Ausgang', unit=u.volt)
-U_v = MySymbol(r'U_{0}', description='Pegel der eingeschalteten Spannung', unit=u.volt)
+U_pwm = MySymbol(r'\bar{U}', description='Mittelwert der Lastspannung', unit=u.volt)
+U_v = MySymbol(r'U_{B}', description='Versorgungsspannung der Last', unit=u.volt)
 QBookHelpers.print_description([T_pwm, t_ein, D_pwm, U_pwm, U_v])
 QBookHelpers.print_equation(Eq(D_pwm, t_ein/T_pwm),
                            label='eq-pwm-tastgrad')
@@ -179,7 +369,7 @@ for ax, D in zip(axes, (0.25, 0.50, 0.75)):
     ax.set_yticks([])
     ax.set_ylabel(f'$D={D:.2f}$', rotation=0, ha='right', va='center')
     ax.grid(True, alpha=0.3)
-axes[-1].set_xlabel('Zeit in s')
+axes[-1].set_xlabel(r'$t$ in s')
 plt.tight_layout()
 plt.show()
 ```
@@ -191,11 +381,121 @@ plt.show()
 - PWM eignet sich besonders für Leistungssteller, Motoren und
   leistungssensitive Digitalausgänge.
 
+### Sinus mit PWM
+
+Ein Sinus entsteht, indem der Tastgrad langsam dem gewünschten Verlauf folgt:
+Der Sinus wird mit der Dreieckspannung des Taktgebers verglichen, der Ausgang
+ist so lange auf $U_B$, wie der Sinus über dem Dreieck liegt. Dieses Verfahren
+heißt natürliche Abtastung; die Einschaltdauer wird in jedem Takt neu aus dem
+Momentanwert berechnet. Mit der Kreisfrequenz $\omega = 2\pi f_S$ des
+Sollverlaufs gilt für Tastgrad und Mittelwert:
+
+```{python}
+#| echo: true
+#| code-fold: true
+t_sym = MySymbol('t', description='Zeit', unit=u.second)
+f_sig = MySymbol(r'f_{S}', description='Frequenz des erzeugten Sinus', unit=u.hertz)
+omega_sig = MySymbol(r'\omega', description='Kreisfrequenz des erzeugten Sinus',
+                     unit=u.radian/u.second)
+U_hat = MySymbol(r'\hat{U}', description='Amplitude des erzeugten Sinus', unit=u.volt)
+D_t = MySymbol(r'D(t)', description='Tastgrad als Zeitfunktion')
+QBookHelpers.print_description([t_sym, f_sig, omega_sig, U_hat, D_t])
+QBookHelpers.print_equation(
+    Eq(D_t, Rational(1, 2) + U_hat/U_v*sin(omega_sig*t_sym)),
+    label='eq-pwm-sinus-tastgrad')
+QBookHelpers.print_equation(
+    Eq(U_pwm, U_v/2 + U_hat*sin(omega_sig*t_sym)),
+    label='eq-pwm-sinus-ausgang')
+```
+
+Damit der Tastgrad zwischen 0 und 1 bleibt, darf die Amplitude höchstens
+$U_B/2$ betragen. Der Ausgang schwankt zwischen 0 und $U_B$; für einen reinen
+Wechselanteil muss der Gleichanteil $U_B/2$ danach entfernt werden.
+
+```{python}
+#| echo: true
+#| code-fold: true
+#| label: fig-pwm-sinus
+#| fig-cap: 'Sinus aus PWM, beide Bilder über dieselben 20 ms: Oben wird der Sinus (blau) mit der Dreieckspannung des Taktgebers (grau) verglichen, die Einschaltdauer folgt dem Schnittpunkt beider Kurven; bei 2 kHz erscheint der Takt in diesem Maßstab als dichtes Dreieck. Unten die daraus entstehende Pulsfolge (grau) und nach dem Tiefpass der Sinus (rot). Der Takt liegt beim Vierzigfachen der Signalfrequenz von 50 Hz, deshalb folgt der Mittelwert dem Sollverlauf; übrig bleibt eine Restwelligkeit mit der Taktfrequenz.'
+f_s, f_takt = 50.0, 2000.0                  # Signal 50 Hz, Takt 2 kHz
+u_b, u_hat_p = 10.0, 4.0                    # Versorgung 10 V, Amplitude 4 V
+t_ms = np.linspace(0, 20, 20001)            # eine Periode des Sinus
+t_pwm = t_ms / 1000
+
+soll = u_b/2 + u_hat_p*np.sin(2*np.pi*f_s*t_pwm)
+phase = f_takt*t_pwm
+dreieck = 2*np.abs(2*(phase - np.floor(phase + 0.5))) - 1   # -1 bis 1
+traeger = u_b/2*(1 + dreieck)               # 0 bis U_B
+puls = np.where(soll > traeger, u_b, 0.0)
+
+f_c = 250.0                                 # Tiefpass zwischen 50 Hz und 2 kHz
+rc, dt = 1/(2*np.pi*f_c), t_pwm[1] - t_pwm[0]
+alpha = dt/(rc + dt)
+u_glatt = np.zeros_like(puls)
+u_acc = u_b/2                               # eingeschwungen starten
+for i, wert in enumerate(puls):
+    u_acc += alpha*(wert - u_acc)
+    u_glatt[i] = u_acc
+
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(8.0, 5.4), sharex=True)
+
+ax1.plot(t_ms, traeger, color='0.65', lw=0.9,
+         label='Dreieckspannung des Taktgebers')
+ax1.plot(t_ms, soll, color='navy', lw=1.8, label='Sollverlauf Sinus')
+ax1.set_ylabel(r'$U$ in V')
+ax1.set_xlim(0, 20)
+ax1.set_ylim(-0.6, 12.5)
+ax1.legend(loc='upper right', fontsize=8.5, ncol=2, framealpha=0.95)
+ax1.grid(True, alpha=0.25)
+ax1.set_title('Sinus und Dreieck ergeben die Einschaltdauer', fontsize=10)
+
+ax2.plot(t_ms, puls, color='0.65', lw=0.8, drawstyle='steps-post',
+         label='PWM-Ausgang')
+ax2.plot(t_ms, u_glatt, color='darkred', lw=1.9, label='nach Tiefpass')
+ax2.plot(t_ms, soll, color='navy', lw=1.0, ls='--', label='Sollverlauf')
+ax2.set_xlabel(r'$t$ in ms')
+ax2.set_ylabel(r'$U$ in V')
+ax2.set_xlim(0, 20)
+ax2.set_ylim(-0.6, 12.5)
+ax2.legend(loc='upper right', fontsize=8.5, ncol=3, framealpha=0.95)
+ax2.grid(True, alpha=0.25)
+ax2.set_title('Pulsfolge und gefilterter Ausgang', fontsize=10)
+
+plt.tight_layout()
+plt.show()
+```
+
+In @fig-pwm-sinus liegt der Takt mit 2 kHz beim Vierzigfachen der
+Signalfrequenz von 50 Hz. Was das Verhältnis bestimmt:
+
+- Die Taktfrequenz muss deutlich über der Signalfrequenz liegen: mindestens
+  etwa das Zehnfache, in der Tontechnik über der Hörgrenze (über 20 kHz),
+  damit der Tiefpass den Takt sicher unterdrückt.
+- Die Grenzfrequenz des Tiefpasses liegt zwischen beiden: hoch genug, um dem
+  Sinus zu folgen, tief genug, um den Takt zu dämpfen. Übrig bleibt eine
+  Restwelligkeit mit der Taktfrequenz und ihren Seitenbändern.
+- Die Genauigkeit hängt am Taktzähler: mit $n$ Bit stehen $2^n$ Stufen zur
+  Verfügung. Jitter, Totzeit und die Nichtlinearität der Schaltstufe erzeugen
+  Oberschwingungen des Sinus.
+- Mehrere Pulse je Signalperiode mit langsam verändertem Tastgrad ergeben
+  denselben Mittelwert wie ein echter DAW; deshalb wird dieses Verfahren in
+  Wechselrichtern für Motoren (U/f-Steuerung) und in Class-D-Verstärkern
+  verwendet.
+
 ## Anwendung und Auswahl
 
-| DAW-Bauart | Vorteile | Grenzen |
-|---|---|---|
-| Gewichtetes Widerstandsnetzwerk | einfach verständlich | stark unterschiedliche Widerstände |
-| R-2R-Netzwerk | nur zwei Widerstandswerte, gut integrierbar | Referenz- und Operationsverstärkerfehler |
-| Interpolierender DAW | hohe Auflösung bei weniger Bauelementen | zweistufige Kennlinien müssen abgestimmt sein |
-| PWM | einfach digital steuerbar, leistungsstark | erfordert Tiefpass bzw. träges System |
+In der Praxis entscheidet nicht die Bauart allein, sondern die Aufgabe: ein
+Sollwert in einer Steuerung braucht vor allem Monotonie und kleine
+Offsetdrift, ein Tonsignal Linearität und Rauschen, eine Motorwicklung
+dagegen Leistung und Wirkungsgrad. Daraus ergibt sich die Zuordnung:
+
+| DAW-Bauart | typische Auflösung | typische Anwendung | Vorteile | Grenzen |
+|---|---|---|---|---|
+| Gewichtetes Widerstandsnetzwerk | 6 bis 10 Bit | Abgleich von Verstärkung und Offset (Trimmnetzwerk), einfache 8-Bit-Wandler, multiplizierende Anwendungen (Pegelstellung, Amplitudenmodulation) | einfach verständlich | stark unterschiedliche Widerstände |
+| R-2R-Netzwerk | 8 bis 16 Bit | Analogausgänge für $0\,\mathrm{V}$ bis $10\,\mathrm{V}$ und $4\,\mathrm{mA}$ bis $20\,\mathrm{mA}$, Sollwerte für Antriebe, Ton-DAW älterer Bauart, Wandler aus Portpins eines Mikrocontrollers | nur zwei Widerstandswerte, gut integrierbar | Referenz- und Operationsverstärkerfehler |
+| Interpolierender (segmentierter) DAW | 12 bis 20 Bit | Präzisions-Messtechnik, Kalibrierquellen, Signalgeneratoren, hochauflösende Ton-DAW | hohe Auflösung bei wenigen Bauelementen | zweistufige Kennlinien müssen abgestimmt sein |
+| PWM | 8 bis 12 Bit, je nach Taktzähler | Drehzahl von Motoren und Servoantrieben, LED-Helligkeit, Heizung und Magnetventile, Class-D-Tonverstärker, Schaltnetzteile | einfach digital steuerbar, leistungsstark | erfordert Tiefpass bzw. träges System |
+
+In integrierten Schaltungen werden diese Grundformen kombiniert: hochauflösende
+Wandler arbeiten häufig segmentiert, also mit einem groben R-2R- oder
+Stromquellenteil und einer feineren Stufe dahinter (@fig-daw-interpolierend).

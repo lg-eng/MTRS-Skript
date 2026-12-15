@@ -60,10 +60,10 @@ europäische Kalenderwochen nach ISO 8601.
 | W10 (KW 47/2026) | Mitte November | |
 | W11 (KW 48/2026) | Ende November | |
 | W12 (KW 49/2026) | Anfang Dezember | |
-| W13 (KW 50/2026) | Mitte Dezember | letzter Stoffblock vor Weihnachten |
-| W14 (KW 51/2026) | Ende Dezember | **Weihnachtsferien** (ab 24. Dezember 2026) |
-| W15 (KW 52/2026) | Ende Dezember | **Weihnachtsferien** (bis 6. Jänner 2027) |
-| W16 (KW 1/2027) | Jänner | Unterrichtsbeginn nach Weihnachten am 7. Jänner |
+| W13 (KW 50/2026) | Mitte Dezember | letzter Stoffblock, Test Nr. 2 (Semester 1) |
+| W14 (KW 51/2026) | Mitte Dezember | letzte volle Unterrichtswoche vor Weihnachten: Abschluss und Anwendung, kein neuer Stoff |
+| W15 (KW 52/2026) | Ende Dezember | **Weihnachtsferien** ab 24. Dezember; 21.–23. Dezember noch Unterricht (Abschluss) |
+| W16 (KW 1/2027) | Jänner | **Weihnachtsferien** bis 6. Jänner; Unterrichtsbeginn am 7. Jänner |
 | W17 (KW 2/2027) | Mitte Jänner | Stichtage (Zwischeninformationen, Kollegium) |
 | W18 (KW 3/2027) | Ende Jänner | |
 | W19 (KW 5/2027) | Anfang Februar | |
@@ -118,7 +118,7 @@ nennen nur die themenspezifischen Tests.
 | W1–W4 (KW 38/2026–KW 41/2026) | **Einführung Messtechnik**: SI-Einheiten; Messunsicherheit; Analog- und Digitalanzeige, Auflösung, Genauigkeit (Kapitel @sec-mt-einfuehrung). W4 (KW 41/2026): Wiederholung + Test Nr. 1 |
 | W5–W7 (KW 42/2026–KW 44/2026) | **Strom-, Spannungs- und Widerstandsmessung**: Innenwiderstand der Messgeräte, strom- und spannungsrichtige Schaltung, Rechenbeispiele; Labor-Messübungen (Kapitel @sec-mt-strom-spannung) |
 | W8–W10 (KW 45/2026–KW 47/2026) | **Digitale Multimeter**: Blockschaltbild, Messwerke (Grundlagen), Funktionsweise (Kapitel @sec-mt-dmm) |
-| W12–W13 (KW 49/2026–KW 50/2026) | **Elektrische Kennwerte**: arithmetischer Mittelwert, quadratischer Mittelwert, Effektivwert, Gleichrichtwert — rechnerisch und grafisch (Kapitel @sec-mt-kennwerte). W13 (KW 50/2026): Wiederholung + Test Nr. 2 |
+| W12–W14 (KW 49/2026–KW 51/2026) | **Elektrische Kennwerte**: arithmetischer Mittelwert, quadratischer Mittelwert, Effektivwert, Gleichrichtwert — rechnerisch und grafisch (Kapitel @sec-mt-kennwerte). W13 (KW 50/2026): Test Nr. 2; W14 (KW 51/2026): Rechenbeispiele und Abschluss, kein neuer Stoff |
 | W16–W18 (KW 1/2027–KW 3/2027) | **Analogoszilloskop**: grundlegende Funktionsweise, Baugruppen, y-t- und x-y-Betrieb, Anwendungsbeispiele |
 | W19 (KW 5/2027) + W21 (KW 8/2027) | **Digitales Speicheroszilloskop**: Funktionsweise, Baugruppen, Betriebsarten, Sampling, Anwendungen; Zubehör (Tastkopf); Oszilloskop-Labor |
 | W22–W24 (KW 9/2027–KW 11/2027) | **Messbrücken**: Funktionsweise, Vor- und Nachteile, Arten, Anwendungen, Rechenbeispiele. W24 (KW 11/2027): Test Nr. 3 (vor Ostern) |
@@ -133,7 +133,7 @@ nennen nur die themenspezifischen Tests.
 | W1–W4 (KW 38/2026–KW 41/2026) | **Frequenzmessung**: Messprinzipien, Absolut- und Vergleichsmessung, Messabweichungen, Genauigkeit, Baugruppen. W4 (KW 41/2026): Test Nr. 1 |
 | W5–W7 (KW 42/2026–KW 44/2026) | **Periodendauermessung**: Messprinzipien, Blockschaltbild, Messabweichungen, Genauigkeit; Zusammenspiel Frequenz/Periode praktisch |
 | W8–W10 (KW 45/2026–KW 47/2026) | **ADW–DAW — Grundlagen** (optional CLIL): Kenngrößen: Auflösung, Genauigkeit, Quantisierungsfehler, Linearität, … |
-| W12–W13 (KW 49/2026–KW 50/2026) | **DAW-Schaltungen**: R-2R-Netzwerk, interpolierender DAW, PWM. W13 (KW 50/2026): Wiederholung + Test Nr. 2 |
+| W12–W14 (KW 49/2026–KW 51/2026) | **DAW-Schaltungen**: R-2R-Netzwerk, interpolierender DAW, PWM. W13 (KW 50/2026): Test Nr. 2; W14 (KW 51/2026): Anwendung und Abschluss, kein neuer Stoff |
 | W16–W18 (KW 1/2027–KW 3/2027) | **ADW-Schaltungen** (CLIL-Vertiefung): sukzessive Approximation, Sigma-Delta-Verfahren, Rampenverfahren, Parallelwandler |
 | W19 (KW 5/2027) + W21 (KW 8/2027) | **Drehstrom**: Erzeugung (PV), Verbraucher, Verkettungsfaktor, Leistungen, Stern-Dreieck-Schaltung |
 | W22–W24 (KW 9/2027–KW 11/2027) | **Antriebstechnik I**: theoretische Grundlagen, Übersicht Bauarten, DC-Motor (bürstenlos und bürstenbehaftet), Schrittmotoren. W24 (KW 11/2027): Test Nr. 3 |
@@ -148,7 +148,7 @@ nennen nur die themenspezifischen Tests.
 | W1–W4 (KW 38/2026–KW 41/2026) | **Maschinensicherheit**: Begriff „sicher", Redundanz, Eigensicherheit (Fail-Safe), Anwendungsbeispiele, Sicherheitseinrichtungen, Risikoanalyse. W4 (KW 41/2026): Test Nr. 1 |
 | W5–W7 (KW 42/2026–KW 44/2026) | **SPS I**: Einführung, steuerungstechnische Grundlagen, Zyklusaufbau, Programmiersprachen |
 | W8–W10 (KW 45/2026–KW 47/2026) | **SPS II**: Anwendungsbeispiel, Signalbehandlung (Peripherie), Soft-SPS (Industrie-PC), Embedded Systems |
-| W12–W13 (KW 49/2026–KW 50/2026) | **Feldbussysteme I**: Grundlagen, Auswahlkriterien (Topologie, Verbreitung, Teilnehmerzahl, …), Eigenschaften, Hardware. W13 (KW 50/2026): Wiederholung + Test Nr. 2 |
+| W12–W14 (KW 49/2026–KW 51/2026) | **Feldbussysteme I**: Grundlagen, Auswahlkriterien (Topologie, Verbreitung, Teilnehmerzahl, …), Eigenschaften, Hardware. W13 (KW 50/2026): Test Nr. 2; W14 (KW 51/2026): Anwendung und Abschluss, kein neuer Stoff |
 | W16–W18 (KW 1/2027–KW 3/2027) | **Feldbussysteme II**: konkrete Systeme (AS-i, CAN-Bus, Interbus, Profibus, Ethernet-basierende Systeme), Übertragungseigenschaften |
 | W19 (KW 5/2027) + W21 (KW 8/2027) | **Industrielle Bildverarbeitung I**: Einführung, Kamerasysteme (digital/analog), Beleuchtung, optische Grundlagen (Wiederholung), Bildvorverarbeitung |
 | W22–W24 (KW 9/2027–KW 11/2027) | **Industrielle Bildverarbeitung II**: Anwendungen (Objekterkennung, Maßprüfung, Klartexterkennung, Strichcodes, …). W24 (KW 11/2027): Test Nr. 3 |
@@ -166,7 +166,7 @@ Test Nr. 1–3 plus schriftliche/mündliche Matura.
 | W1–W4 (KW 38/2026–KW 41/2026) | **Digitale Regelkreise I**: mathematische Behandlung, Wiederholung ADW–DAW, Anwendungsbeispiel, eingesetzte Rechner |
 | W5–W7 (KW 42/2026–KW 44/2026) | **Digitale Regelkreise II**: Vertiefung mathematische Behandlung, Anwendungen; Labor: digitale/diskrete Regler. W7 (KW 44/2026): Test Nr. 1 |
 | W8–W10 (KW 45/2026–KW 47/2026) | **Simulation und Modellierung**: Regelsysteme modellieren und simulieren |
-| W12–W13 (KW 49/2026–KW 50/2026) | **Computerunterstützte Messsysteme / IoT**. W13 (KW 50/2026): Test Nr. 2 |
+| W12–W14 (KW 49/2026–KW 51/2026) | **Computerunterstützte Messsysteme / IoT**. W13 (KW 50/2026): Test Nr. 2; W14 (KW 51/2026): Anwendung und Abschluss, kein neuer Stoff |
 | W16–W18 (KW 1/2027–KW 3/2027) | **Automatisierungstechnik — Anwendungsbeispiel I**: Zusammenspiel der kennengelernten Komponenten (SPS + Feldbus + Sensorik + Regler) |
 | W19 (KW 5/2027) + W21 (KW 8/2027) | **Automatisierungstechnik — Anwendungsbeispiel II**: Vertiefung, Erweiterung des Beispiels |
 | W22–W24 (KW 9/2027–KW 11/2027) | **Automatisierungstechnik — Projekt**: Labor-/Projektarbeit als zusammenfassende Anwendung. W24 (KW 11/2027): Test Nr. 3 |
