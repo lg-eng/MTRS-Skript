@@ -373,6 +373,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Speicherprogrammierbare Steuerung (SPS)</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../SteuerRegel/01.04_Feldbus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Feldbussysteme</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -387,19 +393,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Anhang/xx_Anhang_RLC_Analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Appendix A: RLC Circuit Analysis: Series CLR with Output across R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Appendix A: RLC Circuit Analysis: Series CLR with Output across R</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Anhang/xx_Weiterfuehrende_Themen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Weiterführende Themen</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Weiterführende Themen</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Anhang/xx_Jahresplanung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Jahresplan: Wochenweise Lehrstoffverteilung MTRS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Jahresplan: Wochenweise Lehrstoffverteilung MTRS</span></span></a>
   </div>
 </li>
       </ul>
@@ -463,7 +469,7 @@ window.Quarto = {
 
 
 <p><strong>Verwendete Symbole:</strong></p>
-<div id="07eff426" class="cell" data-execution_count="2">
+<div id="7f64f352" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display cell-output-markdown">
 <p><span class="math inline">\(f_{a}\)</span> … Abtastfrequenz</p>
 </div>
@@ -507,7 +513,7 @@ window.Quarto = {
 <section id="abtastung" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="abtastung"><span class="header-section-number">6.1</span> Abtastung</h2>
 <p>Ein kontinuierliches Signal <span class="math inline">\(u(t)\)</span> wird alle <span class="math inline">\(T_{a}\)</span> Sekunden abgetastet (Abtastperiode). Für die Amplitude zählt nur der Momentanwert zum Abtastzeitpunkt:</p>
-<div id="647faded" class="cell" data-execution_count="3">
+<div id="1e8e86f5" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>f_a <span class="op">=</span> MySymbol(<span class="vs">r'f_{a}'</span>, description<span class="op">=</span><span class="st">'Abtastfrequenz'</span>, unit<span class="op">=</span>u.hertz)</span>
@@ -634,7 +640,7 @@ Abbildung&nbsp;6.1: Wandlung eines analogen Signals: Abtastzeitpunkte am Origina
 <section id="quantisierung" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="quantisierung"><span class="header-section-number">6.2</span> Quantisierung</h2>
 <p>Für <span class="math inline">\(n\)</span> Bit stehen <span class="math inline">\(2^{n}\)</span> Stufen über der Messbereichsspannbreite <span class="math inline">\(U_{ms}\)</span> zur Verfügung:</p>
-<div id="1a76662e" class="cell" data-execution_count="5">
+<div id="1cff1eec" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>n_bit <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung des Wandlers in Bit'</span>)</span>
@@ -649,7 +655,7 @@ Abbildung&nbsp;6.1: Wandlung eines analogen Signals: Abtastzeitpunkte am Origina
 </div>
 </div>
 <p>Die Rundung auf die nächste Stufe verursacht den <strong>Quantisierungsfehler</strong> — maximal eine halbe Stufe:</p>
-<div id="0f6ba29b" class="cell" data-execution_count="6">
+<div id="3505493d" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>dQ <span class="op">=</span> MySymbol(<span class="vs">r'</span><span class="dv">\D</span><span class="vs">elta Q'</span>, description<span class="op">=</span><span class="st">'maximaler Quantisierungsfehler'</span>, unit<span class="op">=</span>u.volt)</span>
@@ -662,7 +668,7 @@ Abbildung&nbsp;6.1: Wandlung eines analogen Signals: Abtastzeitpunkte am Origina
 </div>
 </div>
 <p>Beispiel 8-Bit-Wandler mit Messbereich <span class="math inline">\(0\,\mathrm{V} \ldots 10\,\mathrm{V}\)</span>:</p>
-<div id="1ac44aba" class="cell" data-execution_count="7">
+<div id="b2c74a64" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>U_ms_ex <span class="op">=</span> MySymbol(<span class="vs">r'U_{ms}'</span>, description<span class="op">=</span><span class="st">'Messbereichsspannbreite'</span>, unit<span class="op">=</span>u.volt,</span>
@@ -788,7 +794,7 @@ Abbildung&nbsp;6.2: Ideale und reale DAW-Kennlinie: Offset und Verstärkungsabwe
 <section id="sec-mt-daw-schaltungen" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="sec-mt-daw-schaltungen"><span class="header-section-number">6.5</span> DAW-Schaltungen</h2>
 <p><strong>Verwendete Symbole:</strong></p>
-<div id="56a74de5" class="cell" data-execution_count="10">
+<div id="1b900261" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>n_s <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung des DAW in Bit'</span>)</span>
@@ -904,7 +910,7 @@ Abbildung&nbsp;6.4: Gewichteter Widerstands-DAW: Jede Bitstelle schaltet die Ref
 </figure>
 </div>
 <p>Bei <span class="math inline">\(b_i=1\)</span> führt jeder Zweig den Strom <span class="math inline">\(U_{Ref}/R_i\)</span> in den Summierknoten, bei <span class="math inline">\(b_i=0\)</span> liegt er auf Masse. Der Operationsverstärker arbeitet als invertierender Summierer: der Rückkopplungswiderstand <span class="math inline">\(R_f\)</span> zwischen Ausgang und Summierknoten wandelt die Summe der Ströme in den Betrag der Ausgangsspannung um.</p>
-<div id="02fdcc9b" class="cell" data-execution_count="12">
+<div id="c78fc372" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -954,7 +960,7 @@ U_{Soll} = \frac{2 R_{f} U_{Ref} k}{N R}
 </div>
 </div>
 <p>Der Faktor 2 stammt aus dem Widerstandsverhältnis: allein das höchstwertige Bit soll <span class="math inline">\(U_{Ref}/2\)</span> liefern, und allgemein soll <span class="math inline">\(U_{Soll} = U_{Ref}\,k/N\)</span> gelten. Beides erfüllt erst die Wahl <span class="math inline">\(R_f = R/2\)</span> — dann hebt sich der Faktor auf:</p>
-<div id="4cd82ef0" class="cell" data-execution_count="13">
+<div id="d329b46f" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>QBookHelpers.print_equation(</span>
@@ -967,7 +973,7 @@ U_{Soll} = \frac{U_{Ref} k}{N}
 </div>
 </div>
 <p>Mit <span class="math inline">\(n=3\)</span>, <span class="math inline">\(N=8\)</span>, <span class="math inline">\(R = 10\,\mathrm{k\Omega}\)</span>, <span class="math inline">\(R_f = R/2 = 5\,\mathrm{k\Omega}\)</span> und <span class="math inline">\(U_{Ref}=5\,\mathrm{V}\)</span> ergibt sich für den Code <span class="math inline">\(k=5\)</span>:</p>
-<div id="5b39f6d3" class="cell" data-execution_count="14">
+<div id="a2029689" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>U_ref_v <span class="op">=</span> MySymbol(<span class="vs">r'U_{Ref}'</span>, description<span class="op">=</span><span class="st">'Referenzspannung'</span>, unit<span class="op">=</span>u.volt, value<span class="op">=</span><span class="dv">5</span>)</span>
@@ -1021,7 +1027,7 @@ Abbildung&nbsp;6.5: R-2R-Netzwerk mit vier Bit: Zwischen den Knoten liegt <span 
 </div>
 <p>Im R-2R-Netzwerk entsteht die binäre Gewichtung aus der Geometrie der Kette, nicht aus verschiedenen Widerstandswerten. Blickt man von einem Knoten in Richtung Abschlusswiderstand, sieht man den Ersatzwiderstand <span class="math inline">\(R\)</span>: die Querwiderstände <span class="math inline">\(R\)</span> und die jeweils parallelen <span class="math inline">\(2R\)</span>-Zweige ergänzen sich an jedem Knoten wieder zu <span class="math inline">\(R\)</span>. Der aktive <span class="math inline">\(2R\)</span>-Zweig teilt daher den Strom im Verhältnis 1 zu 1, und der Beitrag eines Knotens halbiert sich von Knoten zu Knoten bis zum Ausgang.</p>
 <p>Damit folgen Stufenspannung und Ausgangsspannung direkt aus der Referenzspannung und der Auflösung:</p>
-<div id="e31050c9" class="cell" data-execution_count="15">
+<div id="5632ef14" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>U_ref_r2r <span class="op">=</span> MySymbol(<span class="vs">r'U_{Ref}'</span>, description<span class="op">=</span><span class="st">'Referenzspannung'</span>, unit<span class="op">=</span>u.volt)</span>
@@ -1142,7 +1148,7 @@ Abbildung&nbsp;6.7: Interpolierender DAW mit zwei Grob- und zwei Feinbits: Die G
 </figcaption>
 </figure>
 </div>
-<div id="953869ff" class="cell" data-execution_count="17">
+<div id="aff16fb0" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>n_grob <span class="op">=</span> MySymbol(<span class="vs">r'n_{grob}'</span>, description<span class="op">=</span><span class="st">'grobe Auflösung in Bit'</span>)</span>
@@ -1169,7 +1175,7 @@ n_{ges} = n_{fein} + n_{grob}
 </div>
 <p>Grob- und Feinteil sind gleich aufgebaut; der Unterschied ist die Referenz: Die Feinbits werden von einer Grobstufe gespeist, nicht von <span class="math inline">\(U_{Ref}\)</span>. Damit trägt <span class="math inline">\(b_1\)</span> als höchstwertiges Feinbit eine halbe Grobstufe bei (<span class="math inline">\(U_{Ref}/8\)</span>), <span class="math inline">\(b_0\)</span> eine viertel (<span class="math inline">\(U_{Ref}/16\)</span>), und der Feinwandler überstreicht insgesamt nur eine Grobstufe. Er muss deshalb nur den Bruchteil <span class="math inline">\(U_{Ref}/2^{n_{grob}}\)</span> auflösen; seine Widerstands- und Offsetfehler wirken entsprechend kleiner, und die Widerstandswerte bleiben bei <span class="math inline">\(R\)</span> und <span class="math inline">\(2R\)</span>.</p>
 <p>Ein 6-Bit-Grobsegment und ein 4-Bit-Feinsegment ergeben daher:</p>
-<div id="eca354da" class="cell" data-execution_count="18">
+<div id="f908c3ac" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>n_grob_v <span class="op">=</span> MySymbol(<span class="vs">r'n_{grob}'</span>, description<span class="op">=</span><span class="st">'grobe Auflösung in Bit'</span>, value<span class="op">=</span><span class="dv">6</span>)</span>
@@ -1254,7 +1260,7 @@ Abbildung&nbsp;6.9: PWM-Stufe mit MOSFET als Schalter: Der Digitalausgang steuer
 <li>Die Freilaufdiode übernimmt beim Öffnen des MOSFET den Strom der Motorwicklung und verhindert die sonst entstehende Abschaltspannungsspitze, die den MOSFET zerstören würde. Als Schottky-Diode hat sie eine kleine Durchlassspannung und eine kurze Sperrerholzeit.</li>
 </ul>
 <p>Der Tastgrad stellt damit den Mittelwert der Lastspannung ein: bei <span class="math inline">\(D=1\)</span> liegt dauerhaft <span class="math inline">\(U_B\)</span> an der Last, bei <span class="math inline">\(D=0\)</span> gar nichts, dazwischen gilt <a href="01.07_DAW_Schaltungen.html#eq-pwm-mittelwert" class="quarto-xref">Gleichung&nbsp;<span>7.8</span></a>.</p>
-<div id="11b4ca93" class="cell" data-execution_count="20">
+<div id="cdc87da1" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>T_pwm <span class="op">=</span> MySymbol(<span class="st">'T'</span>, description<span class="op">=</span><span class="st">'PWM-Periode'</span>, unit<span class="op">=</span>u.second)</span>
@@ -1333,7 +1339,7 @@ Abbildung&nbsp;6.10: PWM-Signale mit 25, 50 und 75 Prozent Tastgrad.
 <section id="sinus-mit-pwm" class="level3" data-number="6.9.1">
 <h3 data-number="6.9.1" class="anchored" data-anchor-id="sinus-mit-pwm"><span class="header-section-number">6.9.1</span> Sinus mit PWM</h3>
 <p>Ein Sinus entsteht, indem der Tastgrad langsam dem gewünschten Verlauf folgt: Der Sinus wird mit der Dreieckspannung des Taktgebers verglichen, der Ausgang ist so lange auf <span class="math inline">\(U_B\)</span>, wie der Sinus über dem Dreieck liegt. Dieses Verfahren heißt natürliche Abtastung; die Einschaltdauer wird in jedem Takt neu aus dem Momentanwert berechnet. Mit der Kreisfrequenz <span class="math inline">\(\omega = 2\pi f_S\)</span> des Sollverlaufs gilt für Tastgrad und Mittelwert:</p>
-<div id="6511f536" class="cell" data-execution_count="22">
+<div id="89e5191d" class="cell" data-execution_count="22">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>t_sym <span class="op">=</span> MySymbol(<span class="st">'t'</span>, description<span class="op">=</span><span class="st">'Zeit'</span>, unit<span class="op">=</span>u.second)</span>
@@ -1505,7 +1511,7 @@ Abbildung&nbsp;6.11: Sinus aus PWM, beide Bilder über dieselben 20 ms: Oben wir
 <section id="sec-mt-adw-schaltungen" class="level2" data-number="6.11">
 <h2 data-number="6.11" class="anchored" data-anchor-id="sec-mt-adw-schaltungen"><span class="header-section-number">6.11</span> ADW-Schaltungen</h2>
 <p><strong>Verwendete Symbole:</strong></p>
-<div id="8ce9a904" class="cell" data-execution_count="25">
+<div id="5f04b01e" class="cell" data-execution_count="25">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>n_s <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung des ADW in Bit'</span>)</span>
@@ -1536,7 +1542,7 @@ Abbildung&nbsp;6.11: Sinus aus PWM, beide Bilder über dieselben 20 ms: Oben wir
 <section id="messende-verfahren" class="level2" data-number="6.12">
 <h2 data-number="6.12" class="anchored" data-anchor-id="messende-verfahren"><span class="header-section-number">6.12</span> Messende Verfahren</h2>
 <p>Beim Vergleichsverfahren wird der Eingangswert wiederholt mit einer bekannten Spannung verglichen. Die Konversionsdauer steigt je nach Verfahren mit der Auflösung oder bleibt für alle Eingangswerte gleich.</p>
-<div id="ef778a43" class="cell" data-execution_count="26">
+<div id="373defed" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -1577,7 +1583,7 @@ f_{c} = \frac{1}{t_{c}}
 </div>
 </div>
 <p>Für <span class="math inline">\(n=12\)</span> Bit und <span class="math inline">\(T_{clk}=100\,\mathrm{ns}\)</span> ergibt der SAR-Algorithmus:</p>
-<div id="8ee53202" class="cell" data-execution_count="27">
+<div id="1282ba97" class="cell" data-execution_count="27">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>n_v <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>, value<span class="op">=</span><span class="dv">12</span>)</span>
@@ -1682,7 +1688,7 @@ Abbildung&nbsp;6.14: Kondensatorspannung beim Doppelrampen-ADW (Sigmundg, <a hre
 </figcaption>
 </figure>
 </div>
-<div id="eba1b6ff" class="cell" data-execution_count="29">
+<div id="55da2ad4" class="cell" data-execution_count="29">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>n_rampe <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -1722,7 +1728,7 @@ t_{Rampe} = \frac{2^{n} T_{clk} U_{in}}{U_{Ref}}
 <p>Ein Parallelwandler oder Flash-Wandler vergleicht den Eingang gleichzeitig mit allen Stufen eines Widerstandsnetzwerks. Ein Prioritätskodierer erzeugt den Code.</p>
 <p>Die folgende Abbildung zeigt den Aufbau als Stufen- und Prioritätsvergleich. Der gewählte Eingangswert wird mit jeder Referenzschwelle verglichen.</p>
 <p>Für <span class="math inline">\(n\)</span> Bit werden ideal <span class="math inline">\(2^{n}-1\)</span> Vergleichsstufen benötigt:</p>
-<div id="7ec72364" class="cell" data-execution_count="30">
+<div id="6f069292" class="cell" data-execution_count="30">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>n_flash <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -1803,7 +1809,7 @@ Abbildung&nbsp;6.16: Blockschaltbild eines Sigma-Delta-Wandlers (Em3rgent0rdr, <
 </figcaption>
 </figure>
 </div>
-<div id="8176ee61" class="cell" data-execution_count="32">
+<div id="33131c04" class="cell" data-execution_count="32">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>M_s <span class="op">=</span> MySymbol(<span class="st">'M'</span>, description<span class="op">=</span><span class="st">'Überabtastungsfaktor'</span>)</span>

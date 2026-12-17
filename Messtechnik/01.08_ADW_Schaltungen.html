@@ -354,6 +354,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Speicherprogrammierbare Steuerung (SPS)</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../SteuerRegel/01.04_Feldbus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Feldbussysteme</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -368,19 +374,19 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Anhang/xx_Anhang_RLC_Analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Appendix A: RLC Circuit Analysis: Series CLR with Output across R</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Appendix A: RLC Circuit Analysis: Series CLR with Output across R</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Anhang/xx_Weiterfuehrende_Themen.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Weiterführende Themen</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Weiterführende Themen</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../Anhang/xx_Jahresplanung.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Jahresplan: Wochenweise Lehrstoffverteilung MTRS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Jahresplan: Wochenweise Lehrstoffverteilung MTRS</span></span></a>
   </div>
 </li>
       </ul>
@@ -427,7 +433,7 @@ window.Quarto = {
 
 
 <p><strong>Verwendete Symbole:</strong></p>
-<div id="910f7c55" class="cell" data-execution_count="2">
+<div id="7eece792" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>n_s <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung des ADW in Bit'</span>)</span>
@@ -457,7 +463,7 @@ window.Quarto = {
 <section id="messende-verfahren" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="messende-verfahren"><span class="header-section-number">8.1</span> Messende Verfahren</h2>
 <p>Beim Vergleichsverfahren wird der Eingangswert wiederholt mit einer bekannten Spannung verglichen. Die Konversionsdauer steigt je nach Verfahren mit der Auflösung oder bleibt für alle Eingangswerte gleich.</p>
-<div id="e2f8218f" class="cell" data-execution_count="3">
+<div id="84d1ad6e" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -498,7 +504,7 @@ f_{c} = \frac{1}{t_{c}}
 </div>
 </div>
 <p>Für <span class="math inline">\(n=12\)</span> Bit und <span class="math inline">\(T_{clk}=100\,\mathrm{ns}\)</span> ergibt der SAR-Algorithmus:</p>
-<div id="aa452660" class="cell" data-execution_count="4">
+<div id="bd297409" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>n_v <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>, value<span class="op">=</span><span class="dv">12</span>)</span>
@@ -603,7 +609,7 @@ Abbildung&nbsp;8.3: Kondensatorspannung beim Doppelrampen-ADW (Sigmundg, <a href
 </figcaption>
 </figure>
 </div>
-<div id="36071eb6" class="cell" data-execution_count="6">
+<div id="da415331" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>n_rampe <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -643,7 +649,7 @@ t_{Rampe} = \frac{2^{n} T_{clk} U_{in}}{U_{Ref}}
 <p>Ein Parallelwandler oder Flash-Wandler vergleicht den Eingang gleichzeitig mit allen Stufen eines Widerstandsnetzwerks. Ein Prioritätskodierer erzeugt den Code.</p>
 <p>Die folgende Abbildung zeigt den Aufbau als Stufen- und Prioritätsvergleich. Der gewählte Eingangswert wird mit jeder Referenzschwelle verglichen.</p>
 <p>Für <span class="math inline">\(n\)</span> Bit werden ideal <span class="math inline">\(2^{n}-1\)</span> Vergleichsstufen benötigt:</p>
-<div id="74903825" class="cell" data-execution_count="7">
+<div id="351651a1" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>n_flash <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -724,7 +730,7 @@ Abbildung&nbsp;8.5: Blockschaltbild eines Sigma-Delta-Wandlers (Em3rgent0rdr, <a
 </figcaption>
 </figure>
 </div>
-<div id="f5b3d3b5" class="cell" data-execution_count="9">
+<div id="d698f60a" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>M_s <span class="op">=</span> MySymbol(<span class="st">'M'</span>, description<span class="op">=</span><span class="st">'Überabtastungsfaktor'</span>)</span>
