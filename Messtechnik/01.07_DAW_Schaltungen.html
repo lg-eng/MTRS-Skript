@@ -435,7 +435,7 @@ window.Quarto = {
 
 
 <p><strong>Verwendete Symbole:</strong></p>
-<div id="3d7ecd6f" class="cell" data-execution_count="2">
+<div id="ea8f0eb2" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>n_s <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung des DAW in Bit'</span>)</span>
@@ -550,7 +550,7 @@ Abbildung&nbsp;7.2: Gewichteter Widerstands-DAW: Jede Bitstelle schaltet die Ref
 </figure>
 </div>
 <p>Bei <span class="math inline">\(b_i=1\)</span> führt jeder Zweig den Strom <span class="math inline">\(U_{Ref}/R_i\)</span> in den Summierknoten, bei <span class="math inline">\(b_i=0\)</span> liegt er auf Masse. Der Operationsverstärker arbeitet als invertierender Summierer: der Rückkopplungswiderstand <span class="math inline">\(R_f\)</span> zwischen Ausgang und Summierknoten wandelt die Summe der Ströme in den Betrag der Ausgangsspannung um.</p>
-<div id="8e465709" class="cell" data-execution_count="4">
+<div id="0366a23c" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> MySymbol(<span class="st">'n'</span>, description<span class="op">=</span><span class="st">'Auflösung in Bit'</span>)</span>
@@ -600,7 +600,7 @@ U_{Soll} = \frac{2 R_{f} U_{Ref} k}{N R}
 </div>
 </div>
 <p>Der Faktor 2 stammt aus dem Widerstandsverhältnis: allein das höchstwertige Bit soll <span class="math inline">\(U_{Ref}/2\)</span> liefern, und allgemein soll <span class="math inline">\(U_{Soll} = U_{Ref}\,k/N\)</span> gelten. Beides erfüllt erst die Wahl <span class="math inline">\(R_f = R/2\)</span> — dann hebt sich der Faktor auf:</p>
-<div id="4a153503" class="cell" data-execution_count="5">
+<div id="cc7cea62" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>QBookHelpers.print_equation(</span>
@@ -613,7 +613,7 @@ U_{Soll} = \frac{U_{Ref} k}{N}
 </div>
 </div>
 <p>Mit <span class="math inline">\(n=3\)</span>, <span class="math inline">\(N=8\)</span>, <span class="math inline">\(R = 10\,\mathrm{k\Omega}\)</span>, <span class="math inline">\(R_f = R/2 = 5\,\mathrm{k\Omega}\)</span> und <span class="math inline">\(U_{Ref}=5\,\mathrm{V}\)</span> ergibt sich für den Code <span class="math inline">\(k=5\)</span>:</p>
-<div id="e566a1c5" class="cell" data-execution_count="6">
+<div id="7db12210" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>U_ref_v <span class="op">=</span> MySymbol(<span class="vs">r'U_{Ref}'</span>, description<span class="op">=</span><span class="st">'Referenzspannung'</span>, unit<span class="op">=</span>u.volt, value<span class="op">=</span><span class="dv">5</span>)</span>
@@ -667,7 +667,7 @@ Abbildung&nbsp;7.3: R-2R-Netzwerk mit vier Bit: Zwischen den Knoten liegt <span 
 </div>
 <p>Im R-2R-Netzwerk entsteht die binäre Gewichtung aus der Geometrie der Kette, nicht aus verschiedenen Widerstandswerten. Blickt man von einem Knoten in Richtung Abschlusswiderstand, sieht man den Ersatzwiderstand <span class="math inline">\(R\)</span>: die Querwiderstände <span class="math inline">\(R\)</span> und die jeweils parallelen <span class="math inline">\(2R\)</span>-Zweige ergänzen sich an jedem Knoten wieder zu <span class="math inline">\(R\)</span>. Der aktive <span class="math inline">\(2R\)</span>-Zweig teilt daher den Strom im Verhältnis 1 zu 1, und der Beitrag eines Knotens halbiert sich von Knoten zu Knoten bis zum Ausgang.</p>
 <p>Damit folgen Stufenspannung und Ausgangsspannung direkt aus der Referenzspannung und der Auflösung:</p>
-<div id="37ee7caa" class="cell" data-execution_count="7">
+<div id="17ca8538" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>U_ref_r2r <span class="op">=</span> MySymbol(<span class="vs">r'U_{Ref}'</span>, description<span class="op">=</span><span class="st">'Referenzspannung'</span>, unit<span class="op">=</span>u.volt)</span>
@@ -788,7 +788,7 @@ Abbildung&nbsp;7.5: Interpolierender DAW mit zwei Grob- und zwei Feinbits: Die G
 </figcaption>
 </figure>
 </div>
-<div id="a1cd02f6" class="cell" data-execution_count="9">
+<div id="a265f6af" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n_grob <span class="op">=</span> MySymbol(<span class="vs">r'n_{grob}'</span>, description<span class="op">=</span><span class="st">'grobe Auflösung in Bit'</span>)</span>
@@ -815,7 +815,7 @@ n_{ges} = n_{fein} + n_{grob}
 </div>
 <p>Grob- und Feinteil sind gleich aufgebaut; der Unterschied ist die Referenz: Die Feinbits werden von einer Grobstufe gespeist, nicht von <span class="math inline">\(U_{Ref}\)</span>. Damit trägt <span class="math inline">\(b_1\)</span> als höchstwertiges Feinbit eine halbe Grobstufe bei (<span class="math inline">\(U_{Ref}/8\)</span>), <span class="math inline">\(b_0\)</span> eine viertel (<span class="math inline">\(U_{Ref}/16\)</span>), und der Feinwandler überstreicht insgesamt nur eine Grobstufe. Er muss deshalb nur den Bruchteil <span class="math inline">\(U_{Ref}/2^{n_{grob}}\)</span> auflösen; seine Widerstands- und Offsetfehler wirken entsprechend kleiner, und die Widerstandswerte bleiben bei <span class="math inline">\(R\)</span> und <span class="math inline">\(2R\)</span>.</p>
 <p>Ein 6-Bit-Grobsegment und ein 4-Bit-Feinsegment ergeben daher:</p>
-<div id="0f882c68" class="cell" data-execution_count="10">
+<div id="fbb5b377" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>n_grob_v <span class="op">=</span> MySymbol(<span class="vs">r'n_{grob}'</span>, description<span class="op">=</span><span class="st">'grobe Auflösung in Bit'</span>, value<span class="op">=</span><span class="dv">6</span>)</span>
@@ -900,7 +900,7 @@ Abbildung&nbsp;7.7: PWM-Stufe mit MOSFET als Schalter: Der Digitalausgang steuer
 <li>Die Freilaufdiode übernimmt beim Öffnen des MOSFET den Strom der Motorwicklung und verhindert die sonst entstehende Abschaltspannungsspitze, die den MOSFET zerstören würde. Als Schottky-Diode hat sie eine kleine Durchlassspannung und eine kurze Sperrerholzeit.</li>
 </ul>
 <p>Der Tastgrad stellt damit den Mittelwert der Lastspannung ein: bei <span class="math inline">\(D=1\)</span> liegt dauerhaft <span class="math inline">\(U_B\)</span> an der Last, bei <span class="math inline">\(D=0\)</span> gar nichts, dazwischen gilt <a href="#eq-pwm-mittelwert" class="quarto-xref">Gleichung&nbsp;<span>7.8</span></a>.</p>
-<div id="5c094d66" class="cell" data-execution_count="12">
+<div id="960fc386" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>T_pwm <span class="op">=</span> MySymbol(<span class="st">'T'</span>, description<span class="op">=</span><span class="st">'PWM-Periode'</span>, unit<span class="op">=</span>u.second)</span>
@@ -979,7 +979,7 @@ Abbildung&nbsp;7.8: PWM-Signale mit 25, 50 und 75 Prozent Tastgrad.
 <section id="sinus-mit-pwm" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="sinus-mit-pwm"><span class="header-section-number">7.4.1</span> Sinus mit PWM</h3>
 <p>Ein Sinus entsteht, indem der Tastgrad langsam dem gewünschten Verlauf folgt: Der Sinus wird mit der Dreieckspannung des Taktgebers verglichen, der Ausgang ist so lange auf <span class="math inline">\(U_B\)</span>, wie der Sinus über dem Dreieck liegt. Dieses Verfahren heißt natürliche Abtastung; die Einschaltdauer wird in jedem Takt neu aus dem Momentanwert berechnet. Mit der Kreisfrequenz <span class="math inline">\(\omega = 2\pi f_S\)</span> des Sollverlaufs gilt für Tastgrad und Mittelwert:</p>
-<div id="89915e11" class="cell" data-execution_count="14">
+<div id="8b528cd6" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>t_sym <span class="op">=</span> MySymbol(<span class="st">'t'</span>, description<span class="op">=</span><span class="st">'Zeit'</span>, unit<span class="op">=</span>u.second)</span>
