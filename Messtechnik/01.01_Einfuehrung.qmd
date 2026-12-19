@@ -72,24 +72,25 @@ QBookHelpers.print_equation(Eq(U_sym, 10*V_s), label='eq-u-volt')
 QBookHelpers.print_equation(Eq(U_sym, 0.01*kV_s), label='eq-u-kilovolt')
 ```
 
-### Warum »U [V]« falsch ist und wie es richtig geht {#sec-mt-klammern}
+### Größen und Einheiten normgerecht anschreiben {#sec-mt-klammern}
 
-In Laborpraxis und Tabellen sieht man oft „U [V]“ oder „l [m]“. In diesem
-Buch wird diese Schreibweise nach ISO 80000-1:2022
-[@iso80000_1_2022] (Österreich: ÖNORM EN ISO 80000-1:2023
-[@oenorm80000_1_2023]) durch die Quotientenform beziehungsweise die
-Formulierung „Größe in Einheit“ ersetzt. Die Norm definiert die eckige
-Klammer als Einheitsoperator und bevorzugt für Zahlenwertangaben die
-Quotientenform
-(Beispiel: $\lambda/\mathrm{nm} \approx 589{,}6$):
+Hier steht, wie Größen, Zahlenwerte und Einheiten in Text, Tabellen und Diagrammen normgerecht geschrieben werden.
+
+In Laborpraxis und Tabellen sieht man oft „U [V]“ oder „l [m]“. Diese Schreibweise wird seit ISO 31-0:1992 [@iso31_0_1992] nicht mehr empfohlen; DIN 1313 untersagt ausdrücklich, Einheitenzeichen in eckige Klammern zu setzen [@din1313_1998; @austrianstandards_fi23], sie ist damit ein Normverstoß. Sie ist außerdem mathematisch nicht korrekt, weil die eckige Klammer als Einheitsoperator auf Größen wirkt: $[U]$ ist die Einheit der Größe $U$.
+Die geltende Norm ISO 80000-1:2022 [@iso80000_1_2022] (Österreich: ÖNORM EN ISO 80000-1:2023 [@oenorm80000_1_2023]) ist einzuhalten.
+
+In diesem Buch wird sie durch die Quotientenform beziehungsweise die
+Formulierung „Größe in Einheit“ ersetzt. Für Zahlenwertangaben bevorzugt
+die Norm die Quotientenform
+(Beispiel: $\lambda/\mathrm{nm} \approx 589{,}6$).
 
 - **Normativ** ist die eckige Klammer ein Operator auf Größen: $[x]$ liest
-  sich als „Einheit von $x$". Sie gehört immer zum Größensymbol —
+  sich als „Einheit von $x$“. Sie gehört immer zum Größensymbol —
   $[U] = \mathrm{V}$ ist eine vollständige Aussage, aber $[\mathrm{V}]$ ist
   nicht definiert, denn $\mathrm{V}$ ist eine Einheit, keine Größe.
   Tabellen- und Achsenbeschriftungen tragen deshalb den Quotienten
   $U/\mathrm{V}$ (das ist der Zahlenwert $\{U\}$) oder die Umschreibung
-  „$U$ in V".
+  „$U$ in V“.
 - **Mathematisch** gilt $x = \{x\}\cdot[x]$ als echtes Produkt. Eine Zahl
   wie $10$ hat keine Einheit — $[10]$ ist bedeutungslos. Eine Tabellenspalte
   mit der Überschrift „$U$ [V]“ folgt dagegen nicht automatisch der
@@ -101,12 +102,12 @@ Korrekt ist im Fließtext $U = 10\ \mathrm{V}$. Für Tabellen und Grafiken
 empfiehlt ISO 80000-1:2022 die Quotientenform
 $U/\mathrm{V}$ (liefert
 direkt den Zahlenwert $\{U\}$); daneben ist im deutschsprachigen Raum die
-Umschreibung „$U$ in V" üblich — in diesem
-Buch wird durchgängig **„$U$ in V"** verwendet:
+Umschreibung „$U$ in V“ üblich — in diesem
+Buch wird durchgängig **„$U$ in V“** verwendet:
 
 | Kontext | falsch | richtig |
 |---|---|---|
-| Fließtext | „$U\ [\mathrm{V}] = 10$" | $U = 10\ \mathrm{V}$ |
+| Fließtext | „$U\ [\mathrm{V}] = 10$“ | $U = 10\ \mathrm{V}$ |
 | Tabellenkopf | U [V] | $U$ in V |
 | Achsenbeschriftung | U [V] | $U$ in V |
 | Messreihe mit Zahlenwerten | U [V] | $U$ in V (Spalte enthält 10; z. B. 10,2; 9,8) |
@@ -194,7 +195,7 @@ QBookHelpers.print_equation(Eq(V_u, kg_u*m_u**2*s_u**-3*A_u**-1), label='eq-volt
   $\mathrm{V} = \mathrm{W/A} = \mathrm{J/(s\,A)} = \mathrm{N\,m/(s\,A)} = \mathrm{kg\,m^2/(s^3\,A)}$.
 - Merkregel: In einer Einheitengleichung steht niemals ein Größensymbol wie
   $U$. Denselben Inhalt hat die Aussage $[U] = \mathrm{kg\,m^2\,s^{-3}\,A^{-1}}$
-  — gelesen: „Die Einheit von $U$ ist $\mathrm{kg\,m^2\,s^{-3}\,A^{-1}}$".
+  — gelesen: „Die Einheit von $U$ ist $\mathrm{kg\,m^2\,s^{-3}\,A^{-1}}$“.
 
 ### Einheitenvorsätze
 
@@ -220,7 +221,7 @@ QBookHelpers.print_equation(Eq(V_u, kg_u*m_u**2*s_u**-3*A_u**-1), label='eq-volt
 Die moderne Behandlung von Messungen folgt dem *Guide to the Expression of
 Uncertainty in Measurement* (GUM, JCGM 100:2008 [@jcgm100_2008]; deutsche
 Einführung: JCGM 104 [@jcgm104_2011de]). Kerngedanke: Es gibt nicht den
-„wahren Wert plus Fehler", sondern einen **Schätzwert** und eine
+„wahren Wert plus Fehler“, sondern einen **Schätzwert** und eine
 **Messunsicherheit**, die die Streuung der plausiblen Werte der Messgröße
 kennzeichnet.
 
@@ -250,8 +251,8 @@ QBookHelpers.print_equation(Eq(Y_ms, f_func(*X_in)), label='eq-messmodell')
 ## Begriffe abgrenzen: Messabweichung und Messunsicherheit
 
 In älterer Fachliteratur und Datenblättern begegnet man stattdessen auch
-heute noch „Messfehler", „zufälliger Fehler", „grober Fehler" oder der
-„Fehlergrenze". Diese Ausdrücke sind in der gültigen Terminologie durch
+heute noch „Messfehler“, „zufälliger Fehler“, „grober Fehler“ oder der
+„Fehlergrenze“. Diese Ausdrücke sind in der gültigen Terminologie durch
 schärfere Begriffe ersetzt — wer heute normgerecht über Messungen spricht,
 trennt drei Dinge, die früher in einem Wort zusammenfielen:
 
@@ -380,13 +381,13 @@ einzubeziehen.
 #| echo: true
 #| code-fold: true
 N_k = Symbol('N', integer=True, positive=True)
-k_i = Symbol('k', integer=True, positive=True)
+i_k = Symbol('i', integer=True, positive=True)
 c_ib = IndexedBase('c')
 u_ib = IndexedBase('u')
 u_c = Symbol('u_c')
 K_k = Symbol('k')
 U_e = Symbol('U')
-QBookHelpers.print_equation(Eq(u_c, sqrt(Sum((c_ib[k_i]*u_ib[k_i])**2, (k_i, 1, N_k)))), label='eq-kombiniert')
+QBookHelpers.print_equation(Eq(u_c, sqrt(Sum((c_ib[i_k]*u_ib[i_k])**2, (i_k, 1, N_k)))), label='eq-kombiniert')
 QBookHelpers.print_equation(Eq(U_e, K_k*u_c), label='eq-erweitert')
 ```
 
@@ -496,7 +497,7 @@ Messwert für Messwert per Hand ab, sondern nimmt sie automatisch auf.
 
 **Auswertung:** Messreihe wie im Abschnitt Typ-A-Bewertung (400
 Messwerte, simuliert als DAQ-Aufnahme einer 10-V-Referenz): daraus
-$u_A = 0{,}0025\ \mathrm{V}$; aus der Herstellerangabe wie in Beispiel 1
+$u_A = 0{,}0024\ \mathrm{V}$; aus der Herstellerangabe wie in Beispiel 1
 $u_B = 0{,}058\ \mathrm{V}$. Mit $c_1 = c_2 = 1$:
 
 ```{python}

@@ -303,8 +303,8 @@ for name, df in loaded_data.items():
                  alpha=0.9)
 
 ax1.set_title('Input Signal', fontsize=14)
-ax1.set_xlabel('Time / s', fontsize=12)
-ax1.set_ylabel('Input Voltage / V', fontsize=12)
+ax1.set_xlabel('Time $t$ in s', fontsize=12)
+ax1.set_ylabel('Input voltage in V', fontsize=12)
 ax1.grid(True, which='both', linestyle='--', alpha=0.6)
 ax1.legend(fontsize=10, framealpha=0.9)
 
@@ -322,8 +322,8 @@ for name, df in loaded_data.items():
                  alpha=0.9)
 
 ax2.set_title('Output Signal', fontsize=14)
-ax2.set_xlabel('Time / s', fontsize=12)
-ax2.set_ylabel('Output Voltage / V', fontsize=12)
+ax2.set_xlabel('Time $t$ in s', fontsize=12)
+ax2.set_ylabel('Output voltage in V', fontsize=12)
 ax2.grid(True, which='both', linestyle='--', alpha=0.6)
 ax2.legend(fontsize=10, framealpha=0.9)
 
@@ -458,14 +458,14 @@ for name, df in loaded_data.items():
                      alpha=0.9)
 
 ax1.set_title('Normalized Input Signal (Scaled to 1 V)', fontsize=14)
-ax1.set_xlabel('Time / s', fontsize=12)
-ax1.set_ylabel('Input Voltage / V', fontsize=12)
+ax1.set_xlabel('Time $t$ in s', fontsize=12)
+ax1.set_ylabel('Input voltage in V', fontsize=12)
 ax1.grid(True, which='both', linestyle='--', alpha=0.6)
 ax1.legend(fontsize=10, framealpha=0.9)
 
 ax2.set_title('Normalized Output Signal (Scaled to 1 V Input)', fontsize=14)
-ax2.set_xlabel('Time / s', fontsize=12)
-ax2.set_ylabel('Output Voltage / V', fontsize=12)
+ax2.set_xlabel('Time $t$ in s', fontsize=12)
+ax2.set_ylabel('Output voltage in V', fontsize=12)
 ax2.grid(True, which='both', linestyle='--', alpha=0.6)
 ax2.legend(fontsize=10, framealpha=0.9)
 
