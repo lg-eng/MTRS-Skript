@@ -31,6 +31,7 @@ FILES = [
     "../Antriebstechnik/02.01_Antriebstechnik_I.qmd",
     "../Antriebstechnik/02.02_Antriebstechnik_II.qmd",
     "../SteuerRegel/01.01_Maschinensicherheit.qmd",
+    "../SteuerRegel/01.04_Feldbus.qmd",
     "../Anhang/xx_Weiterfuehrende_Themen.qmd",
 ]
 

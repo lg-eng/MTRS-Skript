@@ -51,6 +51,7 @@ book:
         - SteuerRegel/01.01_Maschinensicherheit.qmd
         - SteuerRegel/01.02_Regelungstechnik.qmd
         - SteuerRegel/01.03_SPS.qmd
+        - SteuerRegel/01.04_Feldbus.qmd
     - part: Anhang/xx_Appendix.qmd
       chapters: 
         - Anhang/xx_Anhang_RLC_Analysis.qmd 

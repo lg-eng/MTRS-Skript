@@ -1,0 +1,395 @@
+# Feldbussysteme {#sec-feldbus}
+{{< include ../../../../Common/QuartoBookHelpers/QuartoBookHelpers.qmd >}}
+
+Ein Feldbus ist ein serielles, digitales Übertragungssystem, das Sensoren,
+Aktoren, Steuerungen und Bediengeräte über eine gemeinsame Leitung verbindet.
+Alle Teilnehmer benutzen dasselbe Medium; die Zuordnung der Daten erfolgt über
+Adressen im Telegramm statt über eine eigene Ader. Der Feldbus ersetzt damit
+einen großen Teil der Parallelverdrahtung zwischen Schaltschrank und Maschine.
+
+::: {.callout-tip}
+## Merke
+
+Der Feldbus überträgt **Prozessdaten digital über eine gemeinsame Leitung**.
+Was bei der Parallelverdrahtung eine eigene Ader je Signal war, wird zur
+Adresse im Telegramm: weniger Leitungen und Klemmen, dafür Protokoll,
+Konfiguration und Diagnose.
+:::
+
+## Von der Parallelverdrahtung zum Feldbus {#sec-feldbus-grundlagen}
+
+> **Platzhalter — Parallelverdrahtung und Feldbus im Vergleich:** Foto eines
+> Schaltschranks mit klassischer Parallelverdrahtung (Klemmenreihen, Kabelbaum
+> zur Maschine) neben einem Feldbusknoten mit einer einzigen durchgehenden
+> Busleitung.
+
+Gegenüberstellung:
+
+| Kriterium | Parallelverdrahtung | Feldbus |
+|---|---|---|
+| Leitungen | eine Ader je Signal, dazu Rückleiter | eine Busleitung für alle Teilnehmer |
+| Erweiterung | neue Ader bis in den Schaltschrank | neuer Teilnehmer an der Leitung, Adresse vergeben |
+| Informationsgehalt | nur der Signalzustand | Signalzustand, Status, Parameter und Diagnose |
+| Übertragungszeit | praktisch die Leitungslaufzeit | Telegramm- und Zykluszeit müssen zur Aufgabe passen |
+| Fehlererkennung | keine; ein Fehler wirkt als falscher Zustand | Prüfsumme, Fehlerzähler, Diagnosemeldung |
+| Kosten | bei vielen Signalen und weiten Wegen hoch | Leitungskosten sinken, Konfigurationsaufwand steigt |
+
+Grundbegriffe:
+
+- **Teilnehmer (Knoten):** jedes Gerät, das am Bus sendet oder empfängt.
+- **Master:** startet den Datenaustausch; **Slave** antwortet auf seine
+  Anfrage. In Multimaster-Systemen dürfen mehrere Teilnehmer von sich aus
+  senden (CAN).
+- **Segment:** Leitungsabschnitt zwischen zwei Repeatern; der
+  **Abschlusswiderstand** schließt beide Enden ab.
+- **Telegramm (Frame):** abgegrenzte Übertragungseinheit aus Start, Adresse,
+  Steueranteil, Nutzdaten und Prüfsumme.
+- **Zykluszeit:** Zeit, in der jeder Teilnehmer einmal seine Prozessdaten
+  austauscht.
+- **Gerätebeschreibung:** Datei mit den Eigenschaften eines Geräts (GSD bei
+  PROFIBUS, GSDML bei PROFINET, EDS bei CANopen und EtherNet/IP); die
+  Engineering-Software baut daraus die Konfiguration.
+- **Profil:** Festlegung, welche Dienste und Bitraten ein System verwendet
+  (IEC 61784).
+
+Schichtenmodell:
+
+- Feldbusse nutzen nach IEC 61158 nur die **physikalische Schicht (1)**, die
+  **Sicherungsschicht (2)** und die **Anwendungsschicht (7)**. Die
+  Vermittlungsschichten entfallen; dadurch bleiben die Telegramme kurz und die
+  Reaktionszeit klein.
+- Die Anwendungsschicht ist auf einen kleinen, festen Dienstumfang
+  zugeschnitten: Übertragung von Prozessdaten fester Länge, zyklisch oder auf
+  Anfrage.
+- **Zyklischer Datenaustausch:** Soll- und Istwerte, Schaltzustände. Er läuft
+  in jedem Buszyklus, ist planbar und muss schnell genug für die Steuerung
+  sein.
+- **Azyklischer Datenaustausch:** Parameter, Rezepte, Projektierung und
+  Diagnose. Er läuft bei Bedarf und darf später ankommen; in einem gemeinsamen
+  Telegrammverbund hat der zyklische Anteil Vorrang.
+
+## Topologien {#sec-feldbus-topologien}
+
+![Netzwerktopologien im Vergleich: Ring, Mesh, Stern, vollvermascht, Linie, Baum und Bus (Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NetworkTopologies.png))](images/NetworkTopologies.png){#fig-feldbus-topologien width=560px}
+
+![Abschlusswiderstände am PROFIBUS-Segment: $390\ \Omega$ und $220\ \Omega$ in den beiden Steckern an den Enden; die Teilnehmer dazwischen schalten ihren Abschluss ab (VamosSandor, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rs485_profibus_2_station.png))](images/Rs485_profibus_2_station.png){#fig-feldbus-abschluss width=560px}
+
+- **Linie (Bus):** Alle Teilnehmer liegen an einer durchgehenden Leitung, an
+  beiden Enden sitzt ein Abschlusswiderstand (@fig-feldbus-abschluss). Verbreitet
+  bei PROFIBUS DP, CAN und AS-i. Kurzschluss oder Unterbrechung legen häufig das
+  ganze Segment still.
+- **Stern:** Jeder Teilnehmer hat eine eigene Leitung zu einem Switch
+  (Ethernet-basierte Systeme). Ein Leitungsfehler betrifft nur einen
+  Teilnehmer, die Ausdehnung ist ohne Verstärker größer.
+- **Ring:** Die Leitung läuft von Teilnehmer zu Teilnehmer und zurück zum
+  Anfang (Interbus, EtherCAT als logischer Ring). Bei EtherCAT kann ein
+  Kabelbruch über den Rückweg aufgefangen werden, sofern die Redundanz
+  konfiguriert ist.
+- **Baum und Stichleitung:** Stichleitungen zweigen von der Hauptlinie ab. Ihre
+  zulässige Länge ist begrenzt, weil Reflexionen und Signalverfälschung
+  zunehmen.
+- **Reflexionen:** Am offenen Leitungsende wird das Signal zurückgeworfen und
+  überlagert sich mit dem Nutzsignal. Der **Abschlusswiderstand** nimmt die
+  Energie auf — bei verdrillter Leitung sind das häufig $120\ \Omega$.
+- **Repeater** teilen die Leitung in Segmente, frischen das Signal auf und
+  erhöhen die Reichweite; sie kosten zusätzliche Übertragungszeit.
+
+## Telegramm, Übertragungszeit und Determinismus {#sec-feldbus-telegramm}
+
+Jedes Telegramm trägt neben den Nutzdaten den Adress- und Prüfanteil:
+
+| Feld | Funktion |
+|---|---|
+| Start (Anfangskennung) | Rahmenbeginn, je nach System auch die Telegrammart |
+| Adresse oder Kennung | Ziel- und Sendeadresse; bei CAN ersetzt der Identifier die Adressierung und legt gleichzeitig die Priorität fest |
+| Steueranteil | Art des Dienstes (Lesen, Schreiben, Diagnose) und Länge der Nutzdaten |
+| Nutzdaten | die eigentlichen Prozess- oder Parameterdaten |
+| Prüfsumme (CRC) | Fehlererkennung über Kopf, Adresse und Nutzdaten |
+| Ende (Stoppkennung) | Rahmenende |
+
+Die Übertragungszeit eines Telegramms folgt aus seiner Länge und der Bitrate:
+
+```{python}
+#| echo: true
+#| code-fold: true
+n_B = Symbol('n_B')
+v_B = Symbol('v_B')
+t_T = Symbol('t_T')
+n_N = Symbol('n_N')
+v_N = Symbol('v_N')
+QBookHelpers.print_equation(Eq(t_T, n_B/v_B), label='eq-feldbus-uebertragungszeit')
+QBookHelpers.print_equation(Eq(v_N, n_N/t_T), label='eq-feldbus-nutzdatenrate')
+
+def zahl(x):
+    return f'{x:g}'.replace('.', ',')
+
+n_tele, v_bit = 240, 500e3
+n_nutz = 16*8
+t_tele = n_tele/v_bit
+v_nutz = n_nutz/t_tele
+zeilen = [
+    f'| Telegrammlänge $n_B$ | {zahl(n_tele)} bit |',
+    f'| Bitrate $v_B$ | {zahl(v_bit/1e3)} kbit/s |',
+    f'| Übertragungszeit $t_T$ | {zahl(round(t_tele*1e6, 1))} µs |',
+    f'| Nutzdaten $n_N$ | {zahl(n_nutz//8)} Byte = {zahl(n_nutz)} bit |',
+    f'| Nutzdatenrate $v_N$ | {zahl(round(v_nutz/1e3, 1))} kbit/s |',
+    f'| Nutzanteil an der Bitrate | {zahl(round(100*v_nutz/v_bit))} % |',
+]
+display(Markdown('| Größe | Wert |\n|---|---|\n' + '\n'.join(zeilen)))
+```
+
+- Die **Nutzlast** eines Feldbustelegramms ist klein gegenüber Rahmen, Adresse
+  und Prüfsumme. Die nutzbare Datenrate liegt deshalb deutlich unter der
+  Bitrate — bei kurzen Telegrammen häufig unter der Hälfte.
+- Die **Zykluszeit** ergibt sich aus der Summe der Telegrammzeiten aller
+  Teilnehmer plus der Bearbeitungszeit in Steuerung und Geräten. Sie steigt mit
+  der Teilnehmerzahl und sinkt mit der Bitrate.
+- Mit der Leitungslänge sinkt die mögliche Bitrate, weil Laufzeit, Dämpfung und
+  Reflexionen die Flanken verschlechtern.
+
+Verhalten im Buszugriff:
+
+- **Master-Slave (Polling):** Der Master fragt die Teilnehmer der Reihe nach
+  ab. Die Reihenfolge ist fest, die Antwortzeit damit berechenbar (PROFIBUS DP,
+  AS-i, Modbus RTU).
+- **CSMA/CR (CAN):** Jeder Teilnehmer darf senden, sobald der Bus frei ist.
+  Kollidieren zwei Telegramme, setzt sich das mit der höheren Priorität
+  bitweise durch; das unterlegene wird wiederholt. Deterministisch ist die
+  Prioritätsordnung, nicht aber die Wartezeit eines Telegramms niedriger
+  Priorität.
+- **Geswitchtes Ethernet:** Voll-Duplex-Betrieb ohne Kollisionen. Echtzeit
+  entsteht über Priorisierung (PROFINET RT) oder reservierte Zeitfenster
+  (PROFINET IRT, EtherCAT).
+- **Jitter:** Schwankung der tatsächlichen Übertragungszeit. Für Regelkreise
+  muss die Zykluszeit deutlich unter der dominanten Zeitkonstante der Strecke
+  liegen.
+- **Watchdog:** Jeder Teilnehmer überwacht den Busverkehr. Bleibt der zyklische
+  Datenaustausch aus, geht er in einen definierten Ersatz- oder sicheren
+  Zustand (vgl. @sec-maschinensicherheit).
+- **Fehlererkennung:** Prüfsumme (CRC), festgelegte Hamming-Distanz,
+  Wiederholungsversuche und Fehlerzähler. Ein Busfehler wird damit gemeldet,
+  statt als falscher Signalzustand wirksam zu werden.
+- **Sicherheitsübertragung:** Safety-Profile wie PROFIsafe oder CIP Safety
+  führen Sicherheitsdaten im **Schwarzkanalprinzip** über denselben Feldbus.
+  Fortlaufende Nummer, Zeitüberwachung und eine eigene Adresse im Telegramm
+  sichern sie gegen Verfälschung, Verzögerung, Verlust und Verwechslung.
+
+## Auswahlkriterien {#sec-feldbus-auswahl}
+
+| Kriterium | Leitfrage | Auswirkung |
+|---|---|---|
+| Topologie und Leitungsweg | Linie, Stern, Ring oder Stichleitungen? | Leitungstyp, Repeater, Abschluss |
+| Teilnehmerzahl | Wie viele Geräte, wie viel Reserve? | Adressraum, Segmentierung, Zykluszeit |
+| Datenmenge je Teilnehmer | Wenige Bit oder mehrere Byte? | Telegrammlänge, nutzbare Datenrate |
+| Zykluszeit und Jitter | Wie schnell muss die Anlage reagieren? | Bitrate, Zugriffsverfahren, Segmentanzahl |
+| Determinismus | Sind feste Zeiten erforderlich? | Polling oder reservierte Zeitfenster |
+| Leitungslänge | Länge je Segment und insgesamt? | Bitrate sinkt mit der Länge; Repeater oder Lichtwellenleiter |
+| Umgebung | EMV, Feuchte, Staub, Ex-Bereich? | Schirmung, Potenzialausgleich, Lichtwellenleiter, eigensichere Variante |
+| Verbreitung und Werkzeug | Welche Systeme beherrscht der Betrieb? | Ersatzteile, Schulung, Diagnosesoftware |
+| Sicherheitsfunktion | Werden Sicherheitsfunktionen über den Bus geführt? | Safety-Profil und zertifizierte Geräte nötig |
+| Lebenszyklus | Wie lange wird das System unterstützt? | Auslaufmodelle meiden |
+
+::: {.callout-tip}
+## Auswahlregel
+
+- Binäre Sensorik und Aktorik in Maschinennähe: **AS-i**; einzelne Sensoren:
+  **IO-Link**.
+- Maschinensteuerung mit festem Zyklus: **PROFIBUS DP** im Bestand,
+  **PROFINET** in neuen Anlagen.
+- Sehr kurze Zyklen mit vielen Teilnehmern, Bewegung und Regelung:
+  **EtherCAT**.
+- Einfache Geräteanbindung über kurze Distanz: **Modbus RTU**.
+- Neue Anlagen werden Ethernet-basiert aufgebaut; klassische Feldbusse werden
+  über Koppler oder Gateways angebunden.
+- Im deutschsprachigen Raum stehen **PROFINET** (Siemens), **EtherCAT**
+  (Beckhoff) und **POWERLINK** (B&R, heute ABB) im Vordergrund; **EtherNet/IP**
+  (Rockwell) prägt nordamerikanische Projekte.
+:::
+
+## Hardware und Inbetriebnahme {#sec-feldbus-hardware}
+
+![Geöffneter PROFIBUS-Stecker: Klemmen A1/B1/A2/B2 für die Busadern und die Schirmauflage auf dem Gehäuse (Oxensepp, [CC BY-SA 2.0 de](https://creativecommons.org/licenses/by-sa/2.0/de/deed.en), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:0x-pb-stecker-offen.jpg))](images/0x-pb-stecker-offen.jpg){#fig-profibus-stecker width=460px}
+
+- **Teilnehmer:** Sensoren, Aktoren, Umrichter, Ventilinseln, Bediengeräte und
+  Steuerungen mit eigener Busschnittstelle. Die Schnittstelle ist häufig im
+  Gerät, sonst sitzt sie in einem Feldbusmodul oder Koppler.
+- **Koppler und Gateway:** Sie verbinden zwei Systeme, beispielsweise
+  PROFIBUS DP und PROFINET, oder schließen ein Gerät ohne eigene Schnittstelle
+  an. Sie setzen die Telegramme des einen Systems in das andere um;
+  Zeitverhalten und Adressräume bleiben getrennt.
+- **Repeater und Switch:** Repeater verlängern ein Segment, Switches bauen
+  Ethernet-Netze mit eigenen Kollisionsdomänen auf.
+- **Abschlusswiderstand:** Nur an den beiden Enden eines Segments aktiv. Ein
+  zugeschalteter Abschluss in der Mitte oder ein fehlender am Ende macht den
+  Bus unbrauchbar.
+- **Steckverbinder:** Sub-D 9 bei PROFIBUS DP (@fig-profibus-stecker), M12 bei
+  Geräten der Schutzart IP67, RJ45 bei Ethernet, Flachleitung mit
+  Durchdringtechnik bei AS-i.
+- **Leitungen:** verdrillt und geschirmt; bei großen Entfernungen, starken
+  Störfeldern oder Potenzialtrennung Lichtwellenleiter.
+
+Inbetriebnahme:
+
+1. Topologie und Leitungslängen prüfen; Abschlusswiderstände nur an den
+   Segmentenden aktivieren.
+2. Adressen eindeutig vergeben, ohne Lücken und ohne die von der
+   Engineering-Software belegten Bereiche.
+3. Bitrate für alle Teilnehmer gleich einstellen; sie folgt der zulässigen
+   Leitungslänge.
+4. Gerätebeschreibung einbinden (GSD, GSDML, EDS) und die Konfiguration mit der
+   realen Anlage vergleichen.
+5. Schirm beidseitig auflegen, Potenzialausgleich herstellen, Busleitung
+   getrennt von Leistungsleitungen führen.
+6. Diagnose abrufen: Stationsstatus, Fehlerzähler, Ersatzwertverhalten bei
+   Busausfall.
+
+## Systeme im Vergleich {#sec-feldbus-systeme}
+
+| System | Norm | Ursprung | Topologie und Medium | Bitrate | Teilnehmer | Typische Anwendung |
+|---|---|---|---|---|---|---|
+| AS-i | IEC 62026-2 | Konsortium, u. a. Siemens, Festo, Pepperl+Fuchs | Linie oder Baum, zwei Adern für Daten und Versorgung | 167 kbit/s | 31, mit AS-i 3.0 62 | binäre Sensorik und Aktorik in Maschinennähe |
+| CAN | ISO 11898-1/-2 | Bosch | Linie, verdrillt, $120\ \Omega$ Abschluss | 1 Mbit/s bis 40 m, 125 kbit/s bis 500 m | Multimaster, viele Geräte | Fahrzeug- und Mobilbau, Maschinenbau (CANopen, J1939) |
+| Interbus | IEC 61158 | Phoenix Contact | Ring, verdrillt | 500 kbit/s | bis 512 | Bestandsanlagen im Fahrzeug- und Anlagenbau |
+| PROFIBUS DP | IEC 61158/61784 | Siemens, PNO | Linie, RS-485 | 9,6 kbit/s bis 12 Mbit/s | 126, davon 32 je Segment | Maschinen- und Anlagenbau, Bestand |
+| PROFIBUS PA | IEC 61158 | Siemens, PNO | Linie, MBP, eigensicher | 31,25 kbit/s | 31 | Prozessautomation, Ex-Bereich |
+| PROFINET | IEC 61158/61784 | Siemens, PI | Stern und Baum, Ethernet, geswitcht | 100 Mbit/s | über Switches erweiterbar | Anlagen- und Maschinenbau, HMI, Safety |
+| EtherCAT | IEC 61158/61784 | Beckhoff | Linie im logischen Ring, Ethernet | 100 Mbit/s | bis 65535 | Bewegungssteuerung, kurze Zyklen |
+| EtherNet/IP | IEC 61158/61784 | Rockwell, ODVA | Stern und Baum, Ethernet, geswitcht | 100 Mbit/s | über Switches erweiterbar | Anlagenbau in US-geprägten Projekten |
+| Ethernet POWERLINK | IEC 61158/61784 | B&R, heute ABB | Linie und Stern, Ethernet | 100 Mbit/s | 240 je Segment | Bewegungssteuerung, Maschinenbau |
+| Modbus RTU | offener Standard | Modicon, heute Schneider Electric | Linie, RS-485 | bis 115,2 kbit/s | 247 Adressen | Zähler, Umrichter, einfache Geräte |
+| IO-Link | IEC 61131-9 | Siemens und Partner | Punkt-zu-Punkt, drei Adern | 230,4 kbit/s | ein Gerät je Port | Sensoren und Aktoren mit Parametern |
+
+Hinter fast jedem System steht ein Hersteller, der es für die eigenen Geräte
+entwickelt hat. Genormt und weiterentwickelt wird es heute meist von einem
+Verband: **PROFIBUS & PROFINET International (PI)** für PROFIBUS, PROFINET und
+IO-Link, **ODVA** für EtherNet/IP, **EtherCAT Technology Group (ETG)**,
+**Ethernet POWERLINK Standardization Group (EPSG)**, **CiA** für CANopen und die
+**Modbus Organization**.
+
+Für die Auswahl zählt neben der Norm die Verbreitung in der eigenen Branche:
+Siemens prägt mit PROFIBUS und PROFINET den Anlagen- und Maschinenbau,
+Beckhoff mit EtherCAT und B&R (seit 2017 zu ABB) mit POWERLINK die
+Bewegungssteuerung, Rockwell mit EtherNet/IP den nordamerikanischen Markt.
+
+Für die Bitrate gilt: Sie steigt mit kürzerem Segment. Die genannten
+Reichweiten sind Richtwerte der jeweiligen Norm.
+
+### AS-i {#sec-feldbus-as-i}
+
+- **Actuator Sensor Interface**, entwickelt von einem Herstellerkonsortium
+  (u. a. Siemens, Festo, Pepperl+Fuchs), als einfachster Feldbus: ein Master,
+  der die Teilnehmer zyklisch abfragt.
+- Daten und Versorgung laufen über dieselbe zweiadrige Leitung; die
+  Durchdringtechnik erlaubt das Anklemmen ohne Abschalten.
+- Jeder Teilnehmer überträgt 4 Bit Nutzdaten in jede Richtung, dazu
+  Parameterbits. Das genügt für binäre Sensoren und Ventile.
+- Zykluszeit rund 5 ms bei 31 und rund 10 ms bei 62 Teilnehmern.
+- Kein Ersatz für die Maschinensteuerung: AS-i bindet die Feldebene an und
+  hängt über einen Koppler an der Steuerung.
+
+### CAN-Bus {#sec-feldbus-can}
+
+- **Controller Area Network**, entwickelt von Bosch, als Multimaster-System:
+  ursprünglich für das Fahrzeug, heute auch in Mobilmaschinen und im
+  Maschinenbau.
+- Arbitrierung über den Identifier: Die Nachricht mit der höchsten Priorität
+  setzt sich durch, ohne dass Daten verloren gehen.
+- Differenzielle, verdrillte Leitung mit $120\ \Omega$ Abschluss an beiden
+  Enden; jeder Teilnehmer darf ohne Aufforderung senden.
+- **CANopen** und **J1939** legen fest, welche Bedeutung die Nutzdaten haben;
+  ohne Profil bleiben sie herstellerabhängig.
+- Begrenzte Nutzlast von 8 Byte je Telegramm (CAN FD: bis 64 Byte).
+
+### Interbus {#sec-feldbus-interbus}
+
+- **Interbus** von Phoenix Contact: Ringstruktur mit Hin- und Rückleitung; alle
+  Teilnehmer liegen in einem **Schieberegister**, das der Master mit einem
+  Summenrahmen füllt und liest.
+- 500 kbit/s, bis 512 Teilnehmer, Gesamtlänge bis einige Kilometer durch
+  Segmentierung.
+- Die Adressierung ergibt sich aus der Position im Ring — Gerätetausch ohne
+  Adressvergabe, aber Verkabelungsfehler wirken auf den ganzen Ring.
+- In neuen Anlagen durch Ethernet-basierte Systeme ersetzt; in Bestandsanlagen
+  weiterhin in Betrieb.
+
+### PROFIBUS DP und PA {#sec-feldbus-profibus}
+
+- **DP (Decentralized Periphery)**, entstanden in der PROFIBUS-Nutzerorganisation
+  unter maßgeblicher Beteiligung von Siemens: RS-485-Linie, Master-Slave mit
+  zyklischem Datenaustausch; bis 12 Mbit/s und 126 Teilnehmer, 32 je Segment
+  ohne Repeater.
+- Die zulässige Segmentlänge hängt von der Bitrate ab: bei 12 Mbit/s etwa
+  100 m, bei 93,75 kbit/s und darunter bis 1200 m.
+- Geräte beschreiben sich über eine **GSD-Datei**; Diagnose und azyklische
+  Parameter laufen neben dem zyklischen Verkehr.
+- **PA (Process Automation):** eigensichere Variante mit 31,25 kbit/s für den
+  Ex-Bereich, angebunden über einen DP/PA-Koppler.
+- Neuanlagen werden überwiegend mit PROFINET aufgebaut; PROFIBUS DP bleibt
+  über Koppler und Gateways eingebunden.
+
+### Ethernet-basierte Systeme {#sec-feldbus-ethernet}
+
+- **PROFINET** (Siemens, PI): Ethernet mit 100 Mbit/s im Voll-Duplex-Betrieb an
+  Switches. **RT** priorisiert die Echtzeit-Telegramme, **IRT** reserviert
+  Zeitfenster für taktsynchrone Antriebe. Gerätebeschreibung über **GSDML**.
+- **EtherCAT** (Beckhoff, ETG): Das Telegramm durchläuft alle Teilnehmer und
+  wird unterwegs gelesen und beschrieben (*Processing on the fly*). Dadurch
+  bleiben die Zykluszeiten sehr kurz, obwohl die Übertragung selbst auf
+  Standard-Ethernet beruht.
+- **Ethernet POWERLINK** (B&R, heute ABB): Ein Master fragt die Teilnehmer
+  reihum ab, die Antworten laufen in einem geschützten Zeitfenster. Verbreitet
+  in der Bewegungssteuerung; die Pflege liegt bei der EPSG.
+- **EtherNet/IP** (Rockwell, ODVA) und **Modbus TCP** (Modicon, heute Schneider
+  Electric) nutzen TCP/IP und damit die üblichen Netzwerkdienste; die
+  Echtzeitfähigkeit ist geringer als bei RT und IRT.
+- Gemeinsam ist allen: Standardverkabelung, große Teilnehmerzahl, Ferndiagnose
+  und die Verbindung zur Leitebene. Preis dafür sind Switches, Konfiguration
+  und ein höherer Aufwand bei der Absicherung des Netzes.
+
+### Sensoranschluss IO-Link {#sec-feldbus-iolink}
+
+- **IO-Link** (IEC 61131-9), angestoßen von Siemens und Partnern, ist kein
+  Feldbus, sondern eine Punkt-zu-Punkt-Verbindung vom Sensor oder Aktor zur
+  IO-Link-Master-Baugruppe; diese hängt am Feldbus.
+- 230,4 kbit/s, Leitungslänge bis 20 m, ungeschirmte dreiadrige Leitung.
+- Nutzen: Parametersätze, Diagnose und Identifikation bis in den Sensor, ohne
+  zusätzliche Adern.
+
+## Beispiel: Feldbus für eine Förderstrecke {#sec-feldbus-beispiel}
+
+Eine Förderstrecke soll 12 Lichtschranken, 6 Magnetventile, 2 Umrichter und ein
+Bediengerät an eine Steuerung anbinden. Die Signale liegen über die Anlage
+verteilt, die Umrichter stehen im Schaltschrank, das Bediengerät an der
+Bedienfront.
+
+- **Binäre Sensorik und Ventile:** AS-i, weil 4 Bit je Teilnehmer genügen, die
+  Flachleitung ohne Abschalten angeklemmt wird und der Verdrahtungsaufwand
+  entfällt.
+- **Umrichter und Bediengerät:** PROFINET, weil Sollwerte, Statuswörter und
+  Diagnose mehr Daten brauchen und das Netz ohnehin zur Leitebene führt.
+- **Anbindung der Steuerung:** Der AS-i-Master hängt als Teilnehmer am
+  PROFINET-Netz; die Steuerung führt beide Ebenen in einem Programm zusammen.
+- **Sicherheitsfunktionen:** Not-Halt und Schutztüren laufen nicht über den
+  Standard-Feldbus, sondern über Sicherheitsrelais oder ein Safety-Profil mit
+  zertifizierten Geräten (vgl. @sec-maschinensicherheit).
+
+## Zusammenfassung {#sec-feldbus-zusammenfassung}
+
+- Ein Feldbus überträgt Prozessdaten seriell und digital zwischen vielen
+  Teilnehmern über eine gemeinsame Leitung.
+- Feldbusprofile nutzen die Schichten 1, 2 und 7; kurze Telegramme halten die
+  Reaktionszeit klein.
+- Topologie, Abschlusswiderstände und Segmentierung entscheiden über die
+  Funktion; Stichleitungen und Reflexionen begrenzen Bitrate und Reichweite.
+- Übertragungszeit und nutzbare Datenrate folgen aus Telegrammlänge und
+  Bitrate; Rahmen und Prüfsumme kosten einen erheblichen Anteil.
+- Master-Slave-Polling und reservierte Zeitfenster liefern feste Zeiten, CAN
+  ordnet nach Priorität.
+- Die Auswahl richtet sich nach Teilnehmerzahl, Datenmenge, Zykluszeit,
+  Leitungslänge, Umgebung, Sicherheitsfunktion und Verbreitung.
+- Jedes System hat einen Hersteller im Hintergrund — Bosch (CAN), Phoenix
+  Contact (Interbus), Siemens (PROFIBUS, PROFINET, IO-Link), Beckhoff
+  (EtherCAT), B&R (POWERLINK), Rockwell (EtherNet/IP), Modicon (Modbus) — und
+  wird heute von einem Verband gepflegt.
+- In neuen Anlagen dominieren Ethernet-basierte Systeme; klassische Feldbusse
+  und IO-Link bleiben über Koppler und Master eingebunden.
